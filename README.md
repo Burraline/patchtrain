@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/patchtrain-lockup-on-dark.svg">
+    <img src="docs/images/patchtrain-lockup-on-light.svg" alt="Patchtrain by Burraline" width="263" height="64">
+  </picture>
+</p>
+
 # Patchtrain
 
 Context-driven vulnerability triage and routing. Scanner output goes in. Out comes a prioritized list of what to fix, who fixes it, by when, and which version to move to.
