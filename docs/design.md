@@ -501,6 +501,7 @@ CREATE TABLE decisions (
     upgrade_path                  VARCHAR,             -- JSON list of [line, newest release, still vulnerable] (V4-D6) for a target two or more lines away; NULL otherwise
     parent_bumps                  VARCHAR,             -- JSON list of [parent, installed, version or null, reason] for an npm package target (V4-D11, decision 0028); NULL otherwise
     target_evidence               VARCHAR,             -- JSON [advisory IDs that set the target, floor, registry checked, aligned]; NULL when it says nothing
+    owner_source                  VARCHAR,             -- OS-D18: asset_override, ownership_rule, domain_owner, ecosystem_owner, team_registry or none; NULL before it was recorded
     remediation_domain            VARCHAR DEFAULT 'UNKNOWN', -- what kind of change fixes it (V2-D5, V2B-D4, V2B-D10): 'OS_PACKAGE', 'APPLIANCE', 'INSTALLED_SOFTWARE', 'APPLICATION_DEPENDENCY', 'APPLICATION_CODE', 'CONTAINER_IMAGE', 'UNKNOWN', plus any domain a `domains.yaml` adds; never changes tier, lifecycle, queue or SLA
     domain_evidence               VARCHAR DEFAULT '',  -- the classifier rule that placed it and the input it read
     evaluated_cluster             VARCHAR,             -- the asset's cluster (application name) the decision used, frozen as evaluated_owner is (V2-D17); NULL when the asset had none
@@ -742,7 +743,7 @@ Priority says how urgent a finding is. The remediation domain says what kind of 
 * **Images and parents (HI-D2 to HI-D5).** A finding a host row places on an image is classified by the image rules (`CONTAINER_IMAGE` for its OS packages, `APPLICATION_DEPENDENCY` for language packages), never by the host's. A row that names a parent component puts the finding in the parent's domain (`APPLIANCE` on an appliance asset, else `INSTALLED_SOFTWARE`) and makes the parent `vendor/product` the action's component, with the parent's fixed version or `none` as the fix; an appliance asset's own product still wins (V2-D12).
 * **Not here.** Cloud configuration is not a domain. Repository and filesystem findings are placed by the same rules (a language package gives `APPLICATION_DEPENDENCY`). Version selection and the upgrade ceiling are section 5.6.
 
-### 5.8. Output Standard (`patchtrain-output/1`, OS-D1 to OS-D13)
+### 5.8. Output Standard (`patchtrain-output/1`, OS-D1 to OS-D18)
 
 Status 2026-12-24: the owner answered questions 2 and 3, and the status of each row is recorded with the OS rows; for OS-D13 and the table below, the owner's "yes bring plan in line as well" answers the `plan` question, and its covering the rest of the table is a reading of that answer, not a separate question, which the owner was told of and has not objected to (decision 0030). Source: SV-D9 of the `patchtrain-server` design, accepted 2026-12-24.
 
@@ -813,6 +814,7 @@ Status 2026-12-24: the owner answered questions 2 and 3, and the status of each 
   | `plan` | no fixed versions | `packages[].own_target` and `packages[].findings[].fixed_version` (OS-D15) |
 
   Fields not in the table keep their names and meanings. `advisory` holds an advisory ID such as a CVE and stays; `context-coverage`'s `skipped_provider_ids` is a count and stays. In `plan`, a stage's `id` is the stage key of OS-D14, not a stored record, and stays; so does `run.fleet_rules_hash`. In the repository, the readers of the old forms are the tests of each command and the guide's lines on `report`'s `asset_name` and `vex_files` and on `actions`' `changes` (`commands.md`, `how-it-works.md`); they change in the same pull request as the document. `plan`'s tidy to `upgrade-plan/3` is built with its common start, with OS-D14 and OS-D15; the `--emit` files (OpenRewrite, Renovate, brief) are not JSON documents of the standard and do not change.
+* **Why a finding is where it is (OS-D16 to OS-D18).** `report/1` adds three fields to each finding, so its number stays (OS-D2). `first_seen_at` is the earliest `finding_history.observed_at` with status `open` or `reopened` for the finding, read when the report is made (`store/runs.first_seen`). `compensating_control_required` is `decisions.requires_compensating_control`. `steps` is built by `policy/decision_steps` from what the decision stored: the lifecycle state and reason, the remediation domain and its evidence, the owner and `decisions.owner_source` (migration 0005), the tier and rule (the rule's description from Stage 2's table, and the held note), the queue the matrix cell gave (read from the rationale's `action` part, so an exception's queue does not hide it), and the exception's note. `policy/fleet_context.resolve` records which layer named the owner, and `assign_team` sets `team_registry` when it moves a finding to `unassigned`. A dry run builds the same rows in memory.
 * **Not here.** The other documents of SV-D9, such as `assets/1`, `change/1` and `feeds/1`, come later, each on this standard.
 
 ## 6. Security, Concurrency & Operational Model

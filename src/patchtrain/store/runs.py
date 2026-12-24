@@ -1,5 +1,6 @@
 """Reads and writes evaluation runs and their decisions."""
 
+import datetime
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from typing import NamedTuple
@@ -58,6 +59,7 @@ def _decision_row(d: records.DecisionRecord) -> list[object]:
         path_json(d.upgrade_path),
         bumps_json(d.parent_bumps),
         evidence_json(d.target_evidence),
+        d.owner_source.value if d.owner_source else None,
     ]
 
 
@@ -116,7 +118,7 @@ def save_run(
             " domain_evidence, evaluated_cluster, min_safe_version,"
             " upgrade_ceiling, upgrade_class, upgrade_warnings, package_target,"
             " package_target_reason, upgrade_path, parent_bumps,"
-            " target_evidence)"
+            " target_evidence, owner_source)"
             " VALUES",
             [_decision_row(d) for d in decisions],
         )
@@ -447,6 +449,36 @@ def report_rows(
     )
 
 
+def first_seen(
+    con: duckdb.DuckDBPyConnection, finding_ids: Iterable[object]
+) -> dict[str, datetime.datetime]:
+    """When a stored scan first reported each finding open (OS-D16).
+
+    The first time ever counts, also for a finding that was closed and
+    reopened since; the reopening shows in its history.
+
+    Args:
+        con: An open connection.
+        finding_ids: The findings, as UUIDs or their text.
+
+    Returns:
+        Each finding's first time, by its ID as text, in UTC; a finding no
+        scan reported open is left out.
+    """
+    ids = sorted({str(finding_id) for finding_id in finding_ids})
+    if not ids:
+        return {}
+    rows = con.execute(
+        "SELECT CAST(finding_id AS VARCHAR), MIN(observed_at)"
+        " FROM finding_history WHERE status IN ('open', 'reopened')"
+        " AND observed_at IS NOT NULL"
+        " AND CAST(finding_id AS VARCHAR) IN (SELECT UNNEST(?))"
+        " GROUP BY finding_id",
+        [ids],
+    ).fetchall()
+    return {row[0]: timeutil.from_db(row[1]) for row in rows}
+
+
 def _stored_rows(
     con: duckdb.DuckDBPyConnection, run_id: str
 ) -> list[records.ReportRow]:
@@ -462,7 +494,8 @@ def _stored_rows(
         " d.evaluated_installed_version, d.package_target,"
         " d.package_target_reason, f.direct_parents, f.package_ecosystem,"
         " d.upgrade_path, d.parent_bumps, d.target_evidence,"
-        " f.dependency, f.dev_only, f.dev_parents"
+        " f.dependency, f.dev_only, f.dev_parents, d.remediation_domain,"
+        " d.domain_evidence, d.owner_source"
         " FROM decisions d JOIN findings f ON f.finding_id = d.finding_id"
         " WHERE d.run_id = ?",
         [run_id],
@@ -472,6 +505,7 @@ def _stored_rows(
     ids = [str(row[7]) for row in rows]
     built_into, built_from = links.built_counts(con, ids)
     deployed_to, deployed_from = links.deployed_counts(con, ids)
+    seen = first_seen(con, (row[0] for row in rows))
     return [
         records.ReportRow(
             finding_id=row[0],
@@ -509,6 +543,10 @@ def _stored_rows(
             dependency=row[30],
             dev_only=row[31],
             dev_parents=tuple((row[32] or "").split()),
+            remediation_domain=enums.RemediationDomain(row[33] or "UNKNOWN"),
+            domain_evidence=row[34] or "",
+            owner_source=enums.OwnerSource(row[35]) if row[35] else None,
+            first_seen_at=seen.get(str(row[0])),
             asset_name=names.get(row[7], ""),
             runs_on_hosts=hosts.get(row[7], 0),
             built_into_images=built_into.get(row[7], 0),

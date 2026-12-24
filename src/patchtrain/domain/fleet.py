@@ -352,7 +352,8 @@ class FleetContext:
     `cluster` is the asset's application name, which Stage 4 matches a
     cluster-scoped exception against. `owner_pinned` is True when a person
     chose the owner for this asset in `asset_overrides` (V2-D10). Neither
-    is stored on the decision.
+    is stored on the decision. `owner_source` says which layer chose the
+    owner, and is stored (OS-D18).
     """
 
     environment: enums.Environment = enums.Environment.UNKNOWN
@@ -360,6 +361,9 @@ class FleetContext:
     owner: str = UNKNOWN_OWNER
     cluster: str | None = None
     owner_pinned: bool = dataclasses.field(default=False, compare=False)
+    owner_source: enums.OwnerSource = dataclasses.field(
+        default=enums.OwnerSource.NONE, compare=False
+    )
 
     @property
     def has_unknown(self) -> bool:

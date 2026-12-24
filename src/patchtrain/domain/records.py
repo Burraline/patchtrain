@@ -816,6 +816,8 @@ class DecisionRecord:
         target_evidence: What set the package target.
         parent_bumps: For an npm package with a target, one per direct
             parent (ADR 0028, V4-D11); empty otherwise.
+        owner_source: Which layer of the fleet rules chose the owner
+            (OS-D18); None for a decision stored before it was recorded.
     """
 
     decision_id: str
@@ -858,6 +860,7 @@ class DecisionRecord:
     upgrade_path: tuple[PathStep, ...] = ()
     parent_bumps: tuple[ParentBump, ...] = ()
     target_evidence: TargetEvidence = TargetEvidence()
+    owner_source: enums.OwnerSource | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -936,6 +939,12 @@ class ReportRow:
             it.
         dev_parents: The direct parents the lockfile marks
             development-only, or empty.
+        remediation_domain: What kind of change fixes the finding (V2-D5).
+        domain_evidence: The rule that placed it, and the input it read.
+        owner_source: Which layer chose the owner (OS-D18), or None for a
+            decision stored before it was recorded.
+        first_seen_at: When a stored scan first reported the finding
+            open (OS-D16), or None when no scan did.
     """
 
     finding_id: uuid.UUID
@@ -981,6 +990,12 @@ class ReportRow:
     dependency: str | None = None
     dev_only: bool | None = None
     dev_parents: tuple[str, ...] = ()
+    remediation_domain: enums.RemediationDomain = (
+        enums.RemediationDomain.UNKNOWN
+    )
+    domain_evidence: str = ""
+    owner_source: enums.OwnerSource | None = None
+    first_seen_at: datetime.datetime | None = None
 
 
 @dataclasses.dataclass(frozen=True)

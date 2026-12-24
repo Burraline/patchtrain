@@ -18,6 +18,7 @@ from patchtrain.domain import ranking
 from patchtrain.domain import records
 from patchtrain.domain import text as text_util
 from patchtrain.policy import changes
+from patchtrain.policy import decision_steps
 from patchtrain.policy import upgrade_plan
 from patchtrain.services import errors
 from patchtrain.services import evaluate as evaluate_service
@@ -673,6 +674,13 @@ def _json(
                 "owner": _owner(row),
                 "exception_id": row.exception_id,
                 "sla_due_at": _time(row.sla_due_at),
+                "first_seen_at": _time(row.first_seen_at),
+                "compensating_control_required": (
+                    row.requires_compensating_control
+                ),
+                "steps": decision_steps.steps(
+                    row, _owner(row), lifecycle_reason(row), held_rule(row)
+                ),
                 "title": row.title,
                 "asset": _asset(data, row.asset_id),
                 "runs_on_hosts": row.runs_on_hosts,

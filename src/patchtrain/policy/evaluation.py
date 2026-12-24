@@ -261,9 +261,8 @@ def decide(
             all unknown). Required, so a caller cannot forget it.
         stage1: The finding's lifecycle result (`lifecycle.classify`).
             Required for the same reason.
-        domain: The finding's remediation domain (`domain.classify`),
-            frozen on the decision. It never changes a stage's result.
-            Required for the same reason.
+        domain: The finding's remediation domain (`domain.classify`), frozen
+            on the decision; it changes no stage's result. Required too.
         clock: The run time, SLA baseline, and reopen time for Stage 3.
         finding_root_id: The finding's root after merges, as text, for
             finding-scoped exceptions.
@@ -303,6 +302,7 @@ def decide(
         evaluated_env=context.environment,
         evaluated_exposure=context.exposure,
         evaluated_owner=context.owner,
+        owner_source=context.owner_source,
         evaluated_kev=kev,
         evaluated_epss=epss,
         evaluated_cvss=finding.cvss_score,
