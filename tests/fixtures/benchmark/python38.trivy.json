@@ -1,0 +1,57 @@
+{
+ "ArtifactName": "python:3.8-slim-buster",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:addd6962740ab9fd79a788945daa24348c11adcec97d47a647e0a61c86cc9f60",
+  "OS": {
+   "EOSL": true,
+   "Family": "debian",
+   "Name": "10.13"
+  },
+  "RepoDigests": [
+   "python@sha256:8799b0564103a9f36cfb8a8e1c562e11a9a6f2e3bb214e2adc23982b36a04511"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pip@23.0.1",
+      "UID": "33584964b40b0b72"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/setuptools@57.5.0",
+      "UID": "2ed806757bac89e2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/wheel@0.40.0",
+      "UID": "6f9add14e411aa53"
+     }
+    }
+   ],
+   "Target": "Python",
+   "Type": "python-pkg",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "83.0.0",
+     "InstalledVersion": "57.5.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/setuptools@57.5.0",
+      "UID": "2ed806757bac89e2"
+     },
+     "PkgName": "setuptools",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-59890"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

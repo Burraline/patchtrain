@@ -1,0 +1,5 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Report name="truncated">
+<ReportHost name="host-004.example.test">
+<HostProperties>

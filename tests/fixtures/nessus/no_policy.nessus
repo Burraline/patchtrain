@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Report name="no policy block">
+<ReportHost name="host-002.example.test">
+<HostProperties>
+<tag name="host-fqdn">host-002.example.test</tag>
+</HostProperties>
+<ReportItem port="0" severity="1" pluginID="900005" pluginName="Example low finding" pluginFamily="General">
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

@@ -1,0 +1,251 @@
+id,lifecycle,fix,owner,queue,tier,ceiling,suppressed,source,note
+S001,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2010-4756,bookworm open unimportant
+S002,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2015-3276,bookworm open unimportant
+S003,PATCH_AVAILABLE,3.1.2-1+deb9u2,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2016-9843,
+S004,UPSTREAM_UNPATCHED,,team-legacy,SUPPRESSED,TRACK,,true,https://security-tracker.debian.org/tracker/CVE-2017-7189,php7.0 never fixed; not in bookworm; exception risk_accepted
+S005,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2017-8923,php7.0 never fixed; not in bookworm
+S006,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2017-9118,php7.0 never fixed; not in bookworm
+S007,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2017-9119,php7.0 never fixed; not in bookworm
+S008,PATCH_AVAILABLE,2:1.6.4-3+deb9u1,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2018-14600,
+S009,PATCH_AVAILABLE,7.0.33-0+deb9u1,team-legacy,PATCH,ACT_NOW,,false,https://security-tracker.debian.org/tracker/CVE-2018-19518,
+S010,PATCH_AVAILABLE,10.1.37-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-2562,
+S011,PATCH_AVAILABLE,10.1.37-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-2640,
+S012,PATCH_AVAILABLE,10.1.37-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-2755,
+S013,PATCH_AVAILABLE,10.1.37-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-2817,
+S014,PATCH_AVAILABLE,10.1.37-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-3064,
+S015,PATCH_AVAILABLE,1.15-1+deb9u3,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2018-5730,
+S016,PATCH_AVAILABLE,2.4.25-3+deb9u7,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2019-0217,
+S017,PATCH_AVAILABLE,7.0.33-0+deb9u5,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-11041,
+S018,PATCH_AVAILABLE,7.0.33-0+deb9u7,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2019-11045,
+S019,PATCH_AVAILABLE,7.0.33-0+deb9u7,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-11046,
+S020,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-11048,
+S021,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-25013,2.31-9
+S022,PATCH_AVAILABLE,10.1.38-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-2537,
+S023,PATCH_AVAILABLE,10.1.38-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-2537,
+S024,PATCH_AVAILABLE,10.1.41-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-2627,
+S025,PATCH_AVAILABLE,10.1.41-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-2627,
+S026,PATCH_AVAILABLE,10.1.41-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-2805,
+S027,PATCH_AVAILABLE,3.16.2-5+deb9u2,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-5827,
+S028,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,ACT_NOW,,false,https://security-tracker.debian.org/tracker/CVE-2019-6977,php7.0 never fixed; not in bookworm
+S029,PATCH_AVAILABLE,7.0.33-0+deb9u2,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2019-9020,
+S030,PATCH_AVAILABLE,7.0.33-0+deb9u2,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-9022,
+S031,PATCH_AVAILABLE,7.0.33-0+deb9u3,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-9640,
+S032,PATCH_AVAILABLE,7.0.33-0+deb9u3,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2019-9675,
+S033,PATCH_AVAILABLE,5.24.1-3+deb9u7,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-10878,
+S034,PATCH_AVAILABLE,2:1.6.4-3+deb9u3,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-14363,
+S035,PATCH_AVAILABLE,10.1.48-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-14812,
+S036,PATCH_AVAILABLE,4.0.8-2+deb9u7,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-19131,
+S037,PATCH_AVAILABLE,10.1.45-0+deb9u1,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-2752,
+S038,PATCH_AVAILABLE,2.4.44+dfsg-5+deb9u7,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-36226,
+S039,PATCH_AVAILABLE,7.0.33-0+deb9u7,team-legacy,PATCH,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2020-7060,
+S040,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7062,
+S041,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7062,
+S042,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7063,
+S043,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7064,
+S044,PATCH_AVAILABLE,7.0.33-0+deb9u8,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7066,
+S045,PATCH_AVAILABLE,7.0.33-0+deb9u9,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7068,
+S046,PATCH_AVAILABLE,7.0.33-0+deb9u9,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7068,
+S047,PATCH_AVAILABLE,7.0.33-0+deb9u10,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2020-7070,
+S048,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,ACT_NOW,,false,https://security-tracker.debian.org/tracker/CVE-2020-9490,2.4.46-1
+S049,PATCH_AVAILABLE,7.0.33-0+deb9u11,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2021-21704,
+S050,PATCH_AVAILABLE,2.9.4+dfsg1-2.2+deb9u5,team-legacy,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2021-3541,
+S051,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2021-37600,2.36.1-8
+S052,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2021-40812,2.3.3-1
+S053,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2021-4160,1.1.1m-1
+S054,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,ACT_SOON,,false,https://security-tracker.debian.org/tracker/CVE-2022-26377,2.4.54-1
+S055,VENDOR_NOT_AFFECTED,,team-legacy,SUPPRESSED,TRACK,,true,https://security-tracker.debian.org/tracker/CVE-2022-27377,tracker: not affected
+S056,UPSTREAM_UNPATCHED,,team-legacy,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2022-27384,mariadb-10.1 never fixed; not in bookworm
+S057,VENDOR_NOT_AFFECTED,,team-legacy,SUPPRESSED,TRACK,,true,https://security-tracker.debian.org/tracker/CVE-2022-27385,tracker: not affected
+S058,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2022-27406,2.11.1+dfsg-2
+S059,VENDOR_NOT_AFFECTED,,team-legacy,SUPPRESSED,TRACK,,true,https://security-tracker.debian.org/tracker/CVE-2022-27455,tracker: not affected
+S060,VENDOR_NOT_AFFECTED,,team-legacy,SUPPRESSED,TRACK,,true,https://security-tracker.debian.org/tracker/CVE-2022-27456,tracker: not affected
+S061,MAJOR_UPGRADE_REQUIRED,bookworm,team-legacy,MODERNIZATION,ACT_NOW,,false,https://security-tracker.debian.org/tracker/CVE-2022-30522,2.4.54-1
+S062,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2010-4756,bookworm open unimportant
+S063,MAJOR_UPGRADE_REQUIRED,2.0.2,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-fjgf-rc76-4x9p,
+S064,MAJOR_UPGRADE_REQUIRED,bookworm,image-platform,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2026-136270,2.36-9+deb12u15
+S065,MAJOR_UPGRADE_REQUIRED,6.6.12,team-web,MODERNIZATION,TRACK,4.1.2,false,https://osv.dev/vulnerability/GHSA-v775-f652-7rv6,
+S066,MAJOR_UPGRADE_REQUIRED,8.0.0,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-xm6h-2993-3ch9,
+S067,MAJOR_UPGRADE_REQUIRED,7.5.8,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-83g3-92jg-28cx,
+S068,PATCH_AVAILABLE,3.1.3,team-web,PATCH,TRACK,3.1.5,false,https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26,
+S069,PATCH_AVAILABLE,1.1.1w-0+deb11u7,image-platform,PATCH,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2026-28390,
+S070,MAJOR_UPGRADE_REQUIRED,bookworm,image-platform,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2026-35190,not-affected
+S071,MAJOR_UPGRADE_REQUIRED,0.5.0,team-web,MODERNIZATION,TRACK,0.2.2,false,https://osv.dev/vulnerability/GHSA-vcc3-ghjq-m6fr,
+S072,PATCH_AVAILABLE,4.18.0,team-web,SUPPRESSED,TRACK,4.18.1,true,https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc,exception false_positive
+S073,PATCH_AVAILABLE,7.5.11,team-web,PATCH,TRACK,7.5.15,false,https://osv.dev/vulnerability/GHSA-96hv-2xvq-fx4p,
+S074,UPSTREAM_UNPATCHED,,team-web,COMPENSATING_CONTROL,TRACK,4.2.1,false,https://osv.dev/vulnerability/GHSA-mp2f-45pm-3cg9,
+S075,MAJOR_UPGRADE_REQUIRED,7.5.16,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-vmf3-w455-68vh,
+S076,MAJOR_UPGRADE_REQUIRED,bookworm,image-platform,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2026-54872,3.0.22-1~deb12u2
+S077,MAJOR_UPGRADE_REQUIRED,bookworm,image-platform,MODERNIZATION,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2026-75806,3.0.22-1~deb12u2
+S078,PATCH_AVAILABLE,0.8.15,team-web,PATCH,TRACK,0.8.15,false,https://osv.dev/vulnerability/GHSA-6h8r-xr42-gp59,
+S079,PATCH_AVAILABLE,2.0.8,team-web,PATCH,TRACK,2.0.8,false,https://osv.dev/vulnerability/GHSA-jqcg-44mw-7w3h,
+S080,PATCH_AVAILABLE,3.11.8,team-web,PATCH,TRACK,3.12.2,false,https://osv.dev/vulnerability/GHSA-r273-hxvj-fxhp,
+S081,UPSTREAM_UNPATCHED,,team-web,TRIAGE_REVIEW,UNSCORED,n/a,false,https://osv.dev/vulnerability/MAL-2022-4691,
+S082,MAJOR_UPGRADE_REQUIRED,v3.24,image-platform,MODERNIZATION,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2022-48174,1.36.1-r2
+S083,PATCH_AVAILABLE,3.0.8-r4,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-1255,
+S084,PATCH_AVAILABLE,3.0.9-r2,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-2975,
+S085,PATCH_AVAILABLE,3.0.9-r2,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-2975,
+S086,PATCH_AVAILABLE,3.0.9-r3,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-3446,
+S087,PATCH_AVAILABLE,3.0.10-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-3817,
+S088,PATCH_AVAILABLE,1.35.0-r31,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-42364,
+S089,PATCH_AVAILABLE,3.0.12-r3,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2023-6237,
+S090,PATCH_AVAILABLE,3.0.14-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2024-4741,
+S091,MAJOR_UPGRADE_REQUIRED,v3.24,image-platform,MODERNIZATION,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2024-58251,1.37.0-r24
+S092,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2025-60876,no secfix in v3.17 or v3.24
+S093,PATCH_AVAILABLE,3.0.19-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2025-69419,
+S094,PATCH_AVAILABLE,3.0.19-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2025-69420,
+S095,PATCH_AVAILABLE,3.0.19-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2025-69421,
+S096,PATCH_AVAILABLE,3.0.19-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2025-9232,
+S097,PATCH_AVAILABLE,3.0.19-r0,image-platform,PATCH,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2026-22796,
+S098,MAJOR_UPGRADE_REQUIRED,v3.24,image-platform,MODERNIZATION,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2026-45447,3.5.7-r0
+S099,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2026-54872,no secfix in v3.17 or v3.24
+S100,MAJOR_UPGRADE_REQUIRED,v3.24,image-platform,MODERNIZATION,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2026-7383,3.5.7-r0
+S101,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://security.alpinelinux.org/vuln/CVE-2026-75805,no secfix in v3.17 or v3.24
+S102,PATCH_AVAILABLE,2.6.0,team-web,PATCH,TRACK,2.8.29,false,https://osv.dev/vulnerability/GHSA-c9f4-xj24-8jqx,
+S103,MAJOR_UPGRADE_REQUIRED,2.0.0,team-web,MODERNIZATION,TRACK,0.7.3,false,https://osv.dev/vulnerability/GHSA-w9mr-4mfr-499f,
+S104,PATCH_AVAILABLE,0.0.6,team-web,PATCH,TRACK,0.0.6,false,https://osv.dev/vulnerability/GHSA-mf6x-7mm4-x2g7,
+S105,PATCH_AVAILABLE,1.3.6,team-web,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-qqgx-2p2h-9c37,
+S106,PATCH_AVAILABLE,4.17.19,team-web,PATCH,TRACK,4.18.1,false,https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw,
+S107,PATCH_AVAILABLE,4.17.21,team-web,PATCH,ACT_SOON,4.18.1,false,https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm,
+S108,PATCH_AVAILABLE,2.0.1,team-web,PATCH,TRACK,2.0.1,false,https://osv.dev/vulnerability/GHSA-4jqc-8m5r-9rpr,
+S109,PATCH_AVAILABLE,2.6.4,team-web,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-fwr7-v2mv-hh25,
+S110,MAJOR_UPGRADE_REQUIRED,4.0.10,team-web,MODERNIZATION,TRACK,0.3.19,false,https://osv.dev/vulnerability/GHSA-rrrm-qjm4-v8hf,
+S111,PATCH_AVAILABLE,0.1.10,team-web,PATCH,TRACK,0.1.13,false,https://osv.dev/vulnerability/GHSA-37ch-88jc-xwx2,
+S112,PATCH_AVAILABLE,4.17.23,team-web,PATCH,TRACK,4.18.1,false,https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg,
+S113,MAJOR_UPGRADE_REQUIRED,0.2.4,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-52f5-9888-hmc6,
+S114,PATCH_AVAILABLE,4.7.10,team-web,PATCH,TRACK,4.7.10,false,https://osv.dev/vulnerability/GHSA-8r5x-fm3f-whwj,
+S115,PATCH_AVAILABLE,2.5.6,team-web,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-hmw2-7cc7-3qxx,
+S116,PATCH_AVAILABLE,1.20.6,team-web,PATCH,TRACK,1.20.9,false,https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6,
+S117,MAJOR_UPGRADE_REQUIRED,6.0.8,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f,
+S118,MAJOR_UPGRADE_REQUIRED,0.8.0,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-9g4r-f5gq-qjrr,
+S119,MAJOR_UPGRADE_REQUIRED,8.0.0,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-9hmx-4f52-v64x,
+S120,MAJOR_UPGRADE_REQUIRED,14.0.6,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g,
+S121,MAJOR_UPGRADE_REQUIRED,14.0.6,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g,
+S122,MAJOR_UPGRADE_REQUIRED,7.5.16,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-vmf3-w455-68vh,
+S123,PATCH_AVAILABLE,0.7.5,team-web,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-mp7j-qc5w-4988,
+S124,PATCH_AVAILABLE,1.1.18,team-web,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895,
+S125,MAJOR_UPGRADE_REQUIRED,7.5.21,team-web,MODERNIZATION,TRACK,,false,https://osv.dev/vulnerability/GHSA-r292-9mhp-454m,
+S126,MAJOR_UPGRADE_REQUIRED,0.6.1,team-web,MODERNIZATION,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-7q85-xj36-vmfc,
+S127,PATCH_AVAILABLE,6.16.0,team-web,PATCH,TRACK,6.17.2,false,https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g,
+S128,PATCH_AVAILABLE,1.2.11,team-web,TRIAGE_REVIEW,UNSCORED,,false,https://osv.dev/vulnerability/MAL-2023-462,
+S129,PATCH_AVAILABLE,5.2b1,team-data,PATCH,ACT_SOON,5.4.1,false,https://osv.dev/vulnerability/GHSA-3pqx-4fqf-j49f,
+S130,PATCH_AVAILABLE,2.1.1,team-data,PATCH,ACT_SOON,2.3.8,false,https://osv.dev/vulnerability/PYSEC-2022-203,
+S131,PATCH_AVAILABLE,2.2.5,team-data,PATCH,TRACK,2.3.3,false,https://osv.dev/vulnerability/GHSA-m2qf-hxjv-5gpq,
+S132,PATCH_AVAILABLE,4.2.5,team-data,PATCH,TRACK,4.2.30,false,https://osv.dev/vulnerability/GHSA-7h4p-27mh-hmrw,
+S133,MAJOR_UPGRADE_REQUIRED,42.0.2,team-data,MODERNIZATION,TRACK,39.0.2,false,https://osv.dev/vulnerability/GHSA-9v9h-cgj8-h64p,
+S134,MAJOR_UPGRADE_REQUIRED,2024.7.4,team-data,MODERNIZATION,TRACK,2022.12.7,false,https://osv.dev/vulnerability/GHSA-248v-346w-9cwc,
+S135,MAJOR_UPGRADE_REQUIRED,0.5.0,team-data,MODERNIZATION,TRACK,0.3.1,false,https://osv.dev/vulnerability/GHSA-2m57-hf25-phgg,
+S136,MAJOR_UPGRADE_REQUIRED,4.2.16,team-data,MODERNIZATION,TRACK,3.2.25,false,https://osv.dev/vulnerability/GHSA-rrqc-c2jx-6jgv,
+S137,PATCH_AVAILABLE,4.2.16,team-data,PATCH,TRACK,4.2.30,false,https://osv.dev/vulnerability/GHSA-rrqc-c2jx-6jgv,
+S138,MAJOR_UPGRADE_REQUIRED,3.0.6,team-data,MODERNIZATION,TRACK,2.3.8,false,https://osv.dev/vulnerability/GHSA-q34m-jh98-gwm2,
+S139,PATCH_AVAILABLE,3.1.5,team-data,PATCH,TRACK,3.1.6,false,https://osv.dev/vulnerability/GHSA-gmj6-6f8f-6699,
+S140,MAJOR_UPGRADE_REQUIRED,2.6.0,team-data,MODERNIZATION,TRACK,1.26.20,false,https://osv.dev/vulnerability/GHSA-2xpw-w6gg-jr37,
+S141,PATCH_AVAILABLE,2.14.0,team-data,PATCH,TRACK,2.15.1,false,https://osv.dev/vulnerability/GHSA-p4g4-x82p-q773,
+S142,MAJOR_UPGRADE_REQUIRED,3.1.9,team-data,MODERNIZATION,TRACK,2.3.8,false,https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m,
+S143,MAJOR_UPGRADE_REQUIRED,13.0.0,team-data,MODERNIZATION,TRACK,8.4.0,false,https://osv.dev/vulnerability/GHSA-254f-3936-288h,
+S144,PATCH_AVAILABLE,21.14.9,team-data,PATCH,TRACK,n/a,false,https://osv.dev/vulnerability/GHSA-cx28-75q4-x26q,
+S145,PATCH_AVAILABLE,26.10.1,team-data,PATCH,TRACK,26.12.0,false,https://osv.dev/vulnerability/GHSA-cg8m-r9f2-5wm2,
+S146,MAJOR_UPGRADE_REQUIRED,3.1.6,team-data,MODERNIZATION,TRACK,2.3.8,false,https://osv.dev/vulnerability/GHSA-29vq-49wr-vm6x,
+S147,PATCH_AVAILABLE,4.2.30,team-data,PATCH,TRACK,4.2.30,false,https://osv.dev/vulnerability/GHSA-933h-hp56-hf7m,
+S148,PATCH_AVAILABLE,12.2.0,team-data,PATCH,TRACK,12.3.0,false,https://osv.dev/vulnerability/GHSA-5xmw-vc9v-4wf2,
+S149,MAJOR_UPGRADE_REQUIRED,5.2.16,team-data,MODERNIZATION,TRACK,3.2.25,false,https://osv.dev/vulnerability/GHSA-3h9f-r86x-qvjx,
+S150,MAJOR_UPGRADE_REQUIRED,5.2.16,team-data,MODERNIZATION,TRACK,4.2.30,false,https://osv.dev/vulnerability/GHSA-crhf-3pfg-w68w,
+S151,MAJOR_UPGRADE_REQUIRED,12.3.0,team-data,MODERNIZATION,TRACK,8.4.0,false,https://osv.dev/vulnerability/GHSA-5x94-69rx-g8h2,
+S152,MAJOR_UPGRADE_REQUIRED,5.2.15,team-data,MODERNIZATION,TRACK,4.2.30,false,https://osv.dev/vulnerability/GHSA-h7pc-vwp9-298g,
+S153,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://security-tracker.debian.org/tracker/CVE-2023-31439,bookworm open unimportant
+S154,MAJOR_UPGRADE_REQUIRED,83.0.0,team-web,MODERNIZATION,TRACK,57.5.0,false,https://osv.dev/vulnerability/GHSA-h35f-9h28-mq5c,
+S155,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://access.redhat.com/security/cve/CVE-2019-8905,no RHEL 9 record) (RHEL 8: will not fix
+S156,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://access.redhat.com/security/cve/CVE-2021-20232,no RHEL 8 record for the package
+S157,MAJOR_UPGRADE_REQUIRED,RHEL 9,image-platform,MODERNIZATION,TRACK,,false,https://access.redhat.com/security/cve/CVE-2021-4209,RHEL 8 will not fix; RHEL 9 not affected
+S158,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2022-2946,"RHEL 8 affected, none_available"
+S159,PATCH_AVAILABLE,0:7.61.1-22.el8_6.4,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2022-32208,
+S160,PATCH_AVAILABLE,0:239-74.el8_8.2,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2023-26604,
+S161,PATCH_AVAILABLE,0:7.61.1-30.el8_8.3,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2023-27536,
+S162,PATCH_AVAILABLE,0:2.4.46-19.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2023-2953,
+S163,PATCH_AVAILABLE,0:0.9.6-13.el8_9,image-platform,PATCH,ACT_NOW,,false,https://access.redhat.com/security/cve/CVE-2023-48795,
+S164,MAJOR_UPGRADE_REQUIRED,RHEL 9,image-platform,MODERNIZATION,TRACK,,false,https://access.redhat.com/security/cve/CVE-2024-0397,RHEL 8 will not fix; RHEL 9 fixed
+S165,PATCH_AVAILABLE,0:3.6.8-62.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2024-0450,
+S166,PATCH_AVAILABLE,1:1.1.1k-14.el8_6,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2024-5535,
+S167,PATCH_AVAILABLE,0:39.2.0-8.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2024-6345,
+S168,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2025-1632,"RHEL 8 affected, none_available"
+S169,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2025-4516,"RHEL 8 affected, workaround"
+S170,PATCH_AVAILABLE,0:2.9.7-21.el8_10.1,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2025-49794,
+S171,PATCH_AVAILABLE,0:2.9.7-21.el8_10.1,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2025-49794,
+S172,PATCH_AVAILABLE,0:2.5.0-1.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2025-59375,
+S173,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-0864,"RHEL 8 affected, workaround"
+S174,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-0992,"RHEL 8 affected, workaround"
+S175,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-103242,"RHEL 8 affected, workaround"
+S176,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-120749,"RHEL 8 affected, workaround"
+S177,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-143951,"RHEL 8 affected, workaround"
+S178,PATCH_AVAILABLE,0:7.61.1-34.el8_10.21,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-18924,
+S179,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-34180,"RHEL 8 affected, workaround"
+S180,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-3731,"RHEL 8 affected, workaround"
+S181,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-3731,"RHEL 8 affected, workaround"
+S182,PATCH_AVAILABLE,0:2.28-251.el8_10.37,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-4046,
+S183,PATCH_AVAILABLE,0:2.4.0-1.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-54369,
+S184,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-55693,plain el8: not affected unconfirmed
+S185,PATCH_AVAILABLE,0:2.56.4-170.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-58016,
+S186,MAJOR_UPGRADE_REQUIRED,RHEL 9,image-platform,MODERNIZATION,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-6846,RHEL 8 will not fix; RHEL 9 not affected
+S187,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-73076,plain el8: not affected unconfirmed
+S188,PATCH_AVAILABLE,0:2.5.0-6.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-77214,
+S189,PATCH_AVAILABLE,0:4.14.3-34.el8_10,image-platform,PATCH,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-78367,
+S190,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-9358,"RHEL 8 affected, workaround"
+S191,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://access.redhat.com/security/cve/CVE-2026-97399,"RHEL 8 affected, workaround"
+S192,MAJOR_UPGRADE_REQUIRED,24.04,image-platform,MODERNIZATION,TRACK,,false,https://ubuntu.com/security/CVE-2013-4235,1:4.13+dfsg1-1ubuntu1
+S193,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://ubuntu.com/security/CVE-2019-1010024,noble None
+S194,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2022-3219,noble ignored
+S195,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2024-10041,noble ignored
+S196,PATCH_AVAILABLE,4.16.0-2ubuntu0.1+esm1,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2025-13151,"focal fix in Ubuntu Pro only (V4-D71, relabelled 2026-12-23); free: 24.04 4.19.0-3ubuntu0.24.04.2"
+S197,PATCH_AVAILABLE,2.31-0ubuntu9.18+esm1,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-0861,"focal fix in Ubuntu Pro only (V4-D71, relabelled 2026-12-23); free: 24.04 2.39-0ubuntu8.7"
+S198,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://ubuntu.com/security/CVE-2026-114691,noble needs-triage
+S199,MAJOR_UPGRADE_REQUIRED,24.04,image-platform,MODERNIZATION,TRACK,,false,https://ubuntu.com/security/CVE-2026-126765,2.39-0ubuntu8.13
+S200,PATCH_AVAILABLE,2.31-0ubuntu9.18+esm2,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-4046,"focal fix in Ubuntu Pro only (V4-D71, relabelled 2026-12-23); free: 24.04 2.39-0ubuntu8.8"
+S201,MAJOR_UPGRADE_REQUIRED,24.04,image-platform,MODERNIZATION,TRACK,,false,https://ubuntu.com/security/CVE-2026-53613,2.39.3-9ubuntu6.6
+S202,MAJOR_UPGRADE_REQUIRED,24.04,image-platform,MODERNIZATION,TRACK,,false,https://ubuntu.com/security/CVE-2026-84243,2.39-0ubuntu8.12
+S203,MAJOR_UPGRADE_REQUIRED,24.04,image-platform,MODERNIZATION,TRACK,,false,https://ubuntu.com/security/CVE-2026-86805,2.39-0ubuntu8.12
+S204,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://ubuntu.com/security/CVE-2018-5709,noble None
+S205,PATCH_AVAILABLE,1.4.16,team-java,PATCH,ACT_SOON,1.4.21,false,https://osv.dev/vulnerability/GHSA-hvv8-336g-rx3m,
+S206,PATCH_AVAILABLE,1.4.16,team-java,PATCH,ACT_SOON,1.4.21,false,https://osv.dev/vulnerability/GHSA-f6hm-88x3-mfjv,
+S207,PATCH_AVAILABLE,1.4.16,team-java,PATCH,ACT_SOON,1.4.21,false,https://osv.dev/vulnerability/GHSA-43gc-mjxg-gvrq,
+S208,PATCH_AVAILABLE,1.4.18,team-java,PATCH,ACT_NOW,1.4.21,false,https://osv.dev/vulnerability/GHSA-j9h8-phrw-h4fh,
+S209,PATCH_AVAILABLE,1.4.18,team-java,PATCH,TRACK,1.4.21,false,https://osv.dev/vulnerability/GHSA-hph2-m3g5-xxv4,
+S210,PATCH_AVAILABLE,1.4.18,team-java,PATCH,TRACK,1.4.21,false,https://osv.dev/vulnerability/GHSA-2q8x-2p7f-574v,
+S211,PATCH_AVAILABLE,2.38-4ubuntu2.14,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2022-27943,
+S212,PATCH_AVAILABLE,3.0.2-0ubuntu1.16,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2022-40735,
+S213,PATCH_AVAILABLE,2.3.11.Final,team-java,PATCH,TRACK,2.4.4.Final,false,https://osv.dev/vulnerability/GHSA-3jrv-jgp8-45v3,
+S214,PATCH_AVAILABLE,2.35-0ubuntu3.5,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2023-5156,
+S215,PATCH_AVAILABLE,1.4.12,team-java,PATCH,TRACK,1.6.8,false,https://osv.dev/vulnerability/GHSA-vmq6-5m68-f53m,
+S216,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2024-10041,noble ignored
+S217,PATCH_AVAILABLE,6.1.8,team-java,COMPENSATING_CONTROL,TRACK,6.5.11,false,https://osv.dev/vulnerability/GHSA-f3jh-qvm4-mg39,exception compensating_control
+S218,PATCH_AVAILABLE,1.78,team-java,PATCH,TRACK,1.87,false,https://osv.dev/vulnerability/GHSA-8xfc-gm6g-vgpv,
+S219,PATCH_AVAILABLE,1.78,team-java,PATCH,TRACK,1.87,false,https://osv.dev/vulnerability/GHSA-4h8f-2wvx-gg5w,
+S220,PATCH_AVAILABLE,6.1.11,team-java,PATCH,TRACK,6.5.11,false,https://osv.dev/vulnerability/GHSA-c4q5-6c82-3qpw,
+S221,PATCH_AVAILABLE,3.0.2-0ubuntu1.17,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2024-4603,
+S222,PATCH_AVAILABLE,1.80.2,team-java,PATCH,TRACK,1.87,false,https://osv.dev/vulnerability/GHSA-574f-3g2m-x479,
+S223,PATCH_AVAILABLE,3.7.3-4ubuntu1.8,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2025-14831,
+S224,PATCH_AVAILABLE,6.1.20,team-java,PATCH,TRACK,6.2.19,false,https://osv.dev/vulnerability/GHSA-4wp7-92pw-q264,
+S225,PATCH_AVAILABLE,8.32-4.1ubuntu1.4,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2025-5278,
+S226,PATCH_AVAILABLE,3.0.2-0ubuntu1.21,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2025-69418,
+S227,PATCH_AVAILABLE,2.38-4ubuntu2.14,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2025-69652,
+S228,PATCH_AVAILABLE,1.79,team-java,PATCH,TRACK,1.87,false,https://osv.dev/vulnerability/GHSA-4cx2-fc23-5wg6,
+S229,PATCH_AVAILABLE,1.19.2-2ubuntu0.12,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-107778,
+S230,PATCH_AVAILABLE,1.19.2-2ubuntu0.12,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-112318,
+S231,PATCH_AVAILABLE,2.35-0ubuntu3.19,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-115819,
+S232,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2026-121757,jammy deferred
+S233,UNKNOWN,,image-platform,TRIAGE_REVIEW,TRACK,,false,https://ubuntu.com/security/CVE-2026-146837,jammy needs-triage
+S234,PATCH_AVAILABLE,2.38-4ubuntu2.14,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-15003,
+S235,PATCH_AVAILABLE,2.18.6,team-java,PATCH,TRACK,2.23.1,false,https://osv.dev/vulnerability/GHSA-72hv-8253-57qq,
+S236,PATCH_AVAILABLE,2.35-0ubuntu3.15,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-19542,
+S237,PATCH_AVAILABLE,2.35-0ubuntu3.15,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-19542,
+S238,PATCH_AVAILABLE,3.0.2-0ubuntu1.23,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-28387,
+S239,PATCH_AVAILABLE,3.1.5.RELEASE,team-java,PATCH,TRACK,3.1.7.RELEASE,false,https://osv.dev/vulnerability/GHSA-c9ph-gxww-7744,
+S240,PATCH_AVAILABLE,6.5.11,team-java,PATCH,TRACK,6.5.11,false,https://osv.dev/vulnerability/GHSA-293q-567p-wmwq,
+S241,PATCH_AVAILABLE,2.37.2-4ubuntu3.6,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-53613,
+S242,PATCH_AVAILABLE,1.21.2-2ubuntu1.3,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-58470,
+S243,PATCH_AVAILABLE,2.35-0ubuntu3.14,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-5928,
+S244,PATCH_AVAILABLE,3.0.2-0ubuntu1.29,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-63076,
+S245,PATCH_AVAILABLE,1.23.2,team-java,PATCH,TRACK,1.24.1,false,https://osv.dev/vulnerability/GHSA-65r4-943x-97jj,
+S246,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2026-90802,jammy deferred
+S247,PATCH_AVAILABLE,2.38-4ubuntu2.14,image-platform,PATCH,TRACK,,false,https://ubuntu.com/security/CVE-2026-90803,
+S248,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2026-90804,jammy deferred
+S249,PATCH_AVAILABLE,2.18.11,team-java,PATCH,TRACK,2.23.1,false,https://osv.dev/vulnerability/GHSA-cxp5-3px4-pw24,
+S250,UPSTREAM_UNPATCHED,,image-platform,COMPENSATING_CONTROL,TRACK,,false,https://ubuntu.com/security/CVE-2026-91780,jammy deferred

@@ -1,0 +1,223 @@
+{
+ "ArtifactName": "node:14-alpine",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:0dac3dc27b1ad570e6c3a7f7cd29e88e7130ff0cad31b2ec5a0f222fbe971bdb",
+  "OS": {
+   "EOSL": true,
+   "Family": "alpine",
+   "Name": "3.17.3"
+  },
+  "RepoDigests": [
+   "node@sha256:434215b487a329c9e867202ff89e704d3a75e554822e07f3e0c0f9e606121b33"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "os-pkgs",
+   "Packages": [
+    {
+     "ID": "busybox-binsh@1.35.0-r29",
+     "Identifier": {
+      "PURL": "pkg:apk/alpine/busybox-binsh@1.35.0-r29?arch=x86_64&distro=3.17.3",
+      "UID": "14683441ad65141d"
+     },
+     "SrcName": "busybox",
+     "SrcVersion": "1.35.0-r29"
+    },
+    {
+     "ID": "libcrypto3@3.0.8-r3",
+     "Identifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "SrcName": "openssl",
+     "SrcVersion": "3.0.8-r3"
+    },
+    {
+     "ID": "libssl3@3.0.8-r3",
+     "Identifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "SrcName": "openssl",
+     "SrcVersion": "3.0.8-r3"
+    }
+   ],
+   "Target": "node:14-alpine (alpine 3.17.3)",
+   "Type": "alpine",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "1.35.0-r31",
+     "InstalledVersion": "1.35.0-r29",
+     "PkgID": "busybox-binsh@1.35.0-r29",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/busybox-binsh@1.35.0-r29?arch=x86_64&distro=3.17.3",
+      "UID": "14683441ad65141d"
+     },
+     "PkgName": "busybox-binsh",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-42364"
+    },
+    {
+     "FixedVersion": "3.0.19-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-69421"
+    },
+    {
+     "FixedVersion": "3.0.9-r2",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-2975"
+    },
+    {
+     "FixedVersion": "3.0.19-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-69419"
+    },
+    {
+     "FixedVersion": "3.0.12-r3",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-6237"
+    },
+    {
+     "FixedVersion": "3.0.14-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-4741"
+    },
+    {
+     "FixedVersion": "3.0.19-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libcrypto3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "31a6650886936c43"
+     },
+     "PkgName": "libcrypto3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-69420"
+    },
+    {
+     "FixedVersion": "3.0.8-r4",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-1255"
+    },
+    {
+     "FixedVersion": "3.0.9-r2",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-2975"
+    },
+    {
+     "FixedVersion": "3.0.9-r3",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-3446"
+    },
+    {
+     "FixedVersion": "3.0.10-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-3817"
+    },
+    {
+     "FixedVersion": "3.0.19-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-9232"
+    },
+    {
+     "FixedVersion": "3.0.19-r0",
+     "InstalledVersion": "3.0.8-r3",
+     "PkgID": "libssl3@3.0.8-r3",
+     "PkgIdentifier": {
+      "PURL": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=3.17.3",
+      "UID": "c6c2c6773fc929fb"
+     },
+     "PkgName": "libssl3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-22796"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

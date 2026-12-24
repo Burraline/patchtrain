@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Credentialed Linux Audit</policyName></Policy>
+<Report name="synthetic coverage">
+<ReportHost name="host-010.example.test">
+<HostProperties><tag name="host-fqdn">host-010.example.test</tag></HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
+<plugin_output>
+Information about this scan :
+
+Nessus version : 10.0.0
+Scan type : Normal
+Credentialed checks : yes, as 'scanner' via SSH
+Patch management checks : None
+</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-011.example.test">
+<HostProperties><tag name="host-fqdn">host-011.example.test</tag></HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
+<plugin_output>Credentialed checks : no</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-012.example.test">
+<HostProperties><tag name="host-fqdn">host-012.example.test</tag></HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
+<plugin_output>Credentialed checks : maybe</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-013.example.test">
+<HostProperties><tag name="host-fqdn">host-013.example.test</tag></HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

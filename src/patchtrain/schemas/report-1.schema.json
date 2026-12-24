@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/report-1.schema.json",
+  "title": "Patchtrain report document, report/1",
+  "description": "Printed by report --format json (spec row OS-D13). A dry run's run_id is null. When status is error, run is null and the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "$ref": "#/$defs/run"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "report/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "dry_run",
+        "findings",
+        "credits",
+        "runtimes"
+      ],
+      "properties": {
+        "dry_run": {
+          "type": "boolean"
+        },
+        "findings": {
+          "description": "In the report's order: most urgent first.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tier",
+              "hysteresis_held",
+              "rule",
+              "rule_today",
+              "advisory",
+              "package",
+              "finding_id",
+              "lifecycle",
+              "lifecycle_reason",
+              "queue",
+              "owner",
+              "exception_id",
+              "sla_due_at",
+              "title",
+              "asset",
+              "runs_on_hosts",
+              "built_into_images",
+              "built_from_repos",
+              "deployed_to_hosts",
+              "deployed_from_repos",
+              "reaches_images",
+              "reaches_hosts",
+              "other_version_images",
+              "other_version_hosts",
+              "kev",
+              "epss",
+              "cvss",
+              "installed_version",
+              "min_safe_version",
+              "upgrade_ceiling",
+              "upgrade_class",
+              "ceiling_note",
+              "upgrade_warnings",
+              "package_target",
+              "package_target_reason",
+              "parent_bumps",
+              "upgrade_path",
+              "direct_parents",
+              "dependency",
+              "dev_only",
+              "dev_parents"
+            ],
+            "properties": {
+              "tier": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/tier"
+              },
+              "hysteresis_held": {
+                "type": "boolean"
+              },
+              "rule": {
+                "description": "The priority rule that gave the tier.",
+                "type": "integer"
+              },
+              "rule_today": {
+                "description": "For a held finding, the rule today's EPSS gives; else null.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "advisory": {
+                "description": "The advisory ID, such as a CVE ID.",
+                "type": "string"
+              },
+              "package": {
+                "description": "The package, or the plugin ID when no package was extracted.",
+                "type": "string"
+              },
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lifecycle": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/lifecycle"
+              },
+              "lifecycle_reason": {
+                "type": "string"
+              },
+              "queue": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
+              },
+              "owner": {
+                "description": "The finding's own owner, which can differ from its asset's: a team name, unassigned or unknown.",
+                "type": "string",
+                "minLength": 1
+              },
+              "exception_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sla_due_at": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+                  }
+                ]
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "asset": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+              },
+              "runs_on_hosts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "built_into_images": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "built_from_repos": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deployed_to_hosts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deployed_from_repos": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reaches_images": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reaches_hosts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "other_version_images": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "other_version_hosts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kev": {
+                "type": "boolean"
+              },
+              "epss": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cvss": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "installed_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "min_safe_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "upgrade_ceiling": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "upgrade_class": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ceiling_note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "upgrade_warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "package_target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "package_target_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parent_bumps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "parent",
+                    "installed",
+                    "version",
+                    "reason"
+                  ],
+                  "properties": {
+                    "parent": {
+                      "type": "string"
+                    },
+                    "installed": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "upgrade_path": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "line",
+                    "newest",
+                    "still_vulnerable"
+                  ],
+                  "properties": {
+                    "line": {
+                      "type": "string"
+                    },
+                    "newest": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "still_vulnerable": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "direct_parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dependency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dev_only": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "dev_parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "credits": {
+          "description": "The feed credits, which must be shown with any output made from the report.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "runtimes": {
+          "description": "Each asset's own Java line, read from its build files.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "asset",
+              "runtime",
+              "line",
+              "ended"
+            ],
+            "properties": {
+              "asset": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+              },
+              "runtime": {
+                "const": "java"
+              },
+              "line": {
+                "type": "string"
+              },
+              "ended": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "allOf": [
+        {
+          "$ref": "patchtrain-output-1.schema.json#/$defs/run"
+        }
+      ],
+      "required": [
+        "fleet_rules_hash",
+        "operating_systems",
+        "scan_ids",
+        "feed_snapshot_ids",
+        "vex_sha256s"
+      ],
+      "properties": {
+        "fleet_rules_hash": {
+          "description": "The fleet rules file's hash, or none for a run without one.",
+          "type": "string"
+        },
+        "operating_systems": {
+          "description": "The OS families the run read (--operating-system), or null for every family.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "scan_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "feed_snapshot_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vex_sha256s": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

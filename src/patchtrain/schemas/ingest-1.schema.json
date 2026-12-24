@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/ingest-1.schema.json",
+  "title": "Patchtrain ingest document, ingest/1",
+  "description": "Printed by ingest --format json (spec row OS-D11). run is null. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body"
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "ingest/1"
+    },
+    "run": {
+      "type": "null"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "description": "The ingest/1 body: what one scan file or VEX file stored (OS-D11).",
+      "required": [
+        "scan_id",
+        "source_format",
+        "adapter",
+        "already_ingested",
+        "vex",
+        "assets",
+        "counts"
+      ],
+      "properties": {
+        "scan_id": {
+          "description": "The stored scan, or null for a VEX file.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source_format": {
+          "description": "The file's format, such as trivy_json, or openvex or csaf_vex for a VEX file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adapter": {
+          "description": "The adapter that read a generic CSV, else null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "already_ingested": {
+          "description": "True when the same file was stored before; for a VEX file, when the outcome is unchanged or older.",
+          "type": "boolean"
+        },
+        "vex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/vex"
+            }
+          ]
+        },
+        "assets": {
+          "description": "The assets the scan covered (OS-D4), by asset ID. Each carries the context of the latest stored run that held it, else unknown. Empty for a VEX file.",
+          "type": "array",
+          "items": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+          }
+        },
+        "counts": {
+          "description": "Null for a VEX file. findings is the findings kept; new those seen for the first time; closed those the scan proved gone; held_for_review those it did not see but could not prove gone; refused the rows or results refused. The rest are the counts the text output gives.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "assets",
+                "findings",
+                "new",
+                "open",
+                "reopened",
+                "closed",
+                "held_for_review",
+                "held_as_filtered",
+                "closed_by_complete",
+                "refused",
+                "skipped_informational",
+                "skipped_results",
+                "unmapped_findings",
+                "graphless_results",
+                "unreadable_graphs",
+                "suffix_hosts",
+                "unscoped_instances",
+                "os_conflicts",
+                "application_conflicts",
+                "digest_only_images",
+                "linked_images",
+                "image_links",
+                "merged_assets"
+              ],
+              "properties": {
+                "assets": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "findings": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "new": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reopened": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "closed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "held_for_review": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "held_as_filtered": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "closed_by_complete": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "refused": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped_informational": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped_results": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unmapped_findings": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "graphless_results": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unreadable_graphs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "suffix_hosts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unscoped_instances": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "os_conflicts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "application_conflicts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest_only_images": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "linked_images": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "image_links": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "merged_assets": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "vex": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "author",
+        "outcome",
+        "statements",
+        "refused",
+        "unmatched"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string"
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "added",
+            "replaced",
+            "unchanged",
+            "older"
+          ]
+        },
+        "statements": {
+          "description": "Statements kept, one per advisory and package.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "refused": {
+          "description": "not_affected statements with no justification or impact statement.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmatched": {
+          "description": "Products with no supported package URL.",
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

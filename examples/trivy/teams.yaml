@@ -1,0 +1,10 @@
+# Teams for the Trivy demo: `patchtrain evaluate --teams <this file>`.
+# A finding whose owner does not accept its remediation domain goes to
+# `unassigned`, with the reason in its evidence. Everything here is synthetic.
+teams:
+  - name: app-team
+    accepts: [application_dependency]
+  - name: image-platform
+    accepts: [container_image]
+  - name: tools-team
+    accepts: [container_image, application_dependency]

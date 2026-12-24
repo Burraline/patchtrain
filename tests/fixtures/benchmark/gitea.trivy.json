@@ -1,0 +1,1080 @@
+{
+ "ArtifactName": "/benchmark/gitea",
+ "ArtifactType": "repository",
+ "Metadata": {},
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/oauth2@v0.0.0-20190604053449-0f29369cfe45",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/oauth2@v0.0.0-20190604053449-0f29369cfe45",
+      "UID": "99e6f28011321a93"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "f81102aea144d48d"
+     }
+    },
+    {
+     "ID": "golang.org/x/image@v0.0.0-20190802002840-cff245a6509b",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/image@v0.0.0-20190802002840-cff245a6509b",
+      "UID": "e79060c6b02b80d5"
+     }
+    },
+    {
+     "ID": "golang.org/x/mod@v0.1.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/mod@v0.1.0",
+      "UID": "eefb39c821cd9616"
+     }
+    }
+   ],
+   "Target": "go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.45.0",
+     "InstalledVersion": "v0.0.0-20190802002840-cff245a6509b",
+     "PkgID": "golang.org/x/image@v0.0.0-20190802002840-cff245a6509b",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/image@v0.0.0-20190802002840-cff245a6509b",
+      "UID": "e79060c6b02b80d5"
+     },
+     "PkgName": "golang.org/x/image",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-46603"
+    },
+    {
+     "FixedVersion": "0.40.0",
+     "InstalledVersion": "v0.1.0",
+     "PkgID": "golang.org/x/mod@v0.1.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/mod@v0.1.0",
+      "UID": "eefb39c821cd9616"
+     },
+     "PkgName": "golang.org/x/mod",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-56864"
+    },
+    {
+     "FixedVersion": "0.27.0",
+     "InstalledVersion": "v0.0.0-20190604053449-0f29369cfe45",
+     "PkgID": "golang.org/x/oauth2@v0.0.0-20190604053449-0f29369cfe45",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/oauth2@v0.0.0-20190604053449-0f29369cfe45",
+      "UID": "99e6f28011321a93"
+     },
+     "PkgName": "golang.org/x/oauth2",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-22868"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "f81102aea144d48d"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "bac539a3930b7b55"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "9c8949fe78cb1773"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/binding/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "bac539a3930b7b55"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "9c8949fe78cb1773"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "33b6bfecf917d7fe"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "e9600665aa8643b5"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/cache/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "33b6bfecf917d7fe"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "e9600665aa8643b5"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9812b0f8f622171b"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1bed71d18d6fe8bc"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/captcha/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9812b0f8f622171b"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1bed71d18d6fe8bc"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "15eb33af0c43156a"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "32579bf10e017500"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/cors/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "15eb33af0c43156a"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "32579bf10e017500"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "22ded5bf2ccbcb4d"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "84756ff673e85c1e"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/csrf/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "22ded5bf2ccbcb4d"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "84756ff673e85c1e"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1218aee70dc66ae1"
+     }
+    },
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "81174f6fb1461f2c"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/i18n/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "81174f6fb1461f2c"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1218aee70dc66ae1"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "1d0d01a6c3846049"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/inject/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "1d0d01a6c3846049"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "259542c85cf321e8"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "48513f8ef42c69fd"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/macaron/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "259542c85cf321e8"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "48513f8ef42c69fd"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9095d170a405085e"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "3145cb00d5b8cb39"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/session/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9095d170a405085e"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "3145cb00d5b8cb39"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9d6b0b71814acb69"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "ceca4e6b3b607e13"
+     }
+    }
+   ],
+   "Target": "vendor/gitea.com/macaron/toolbox/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "9d6b0b71814acb69"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "ceca4e6b3b607e13"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1014fb9e8e0caa8e"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/analysis/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "1014fb9e8e0caa8e"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "61c07c35a7ab7473"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/jsonreference/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "61c07c35a7ab7473"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "23b542d5e403b0fc"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/loads/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "23b542d5e403b0fc"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "c92243c37fe9fc50"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/runtime/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "c92243c37fe9fc50"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "27943b254a90b709"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/spec/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "27943b254a90b709"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "dcdfa5ee41419bcb"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-openapi/validate/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "dcdfa5ee41419bcb"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "9022f0e171b8a3a5"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/go-xorm/xorm/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "9022f0e171b8a3a5"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "a8dbeb069f647ac0"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/lafriks/xormstore/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "a8dbeb069f647ac0"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "9b026c4c0508afa2"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/lunny/levelqueue/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "9b026c4c0508afa2"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "f6f8c7e8c4aa4f67"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/markbates/goth/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "f6f8c7e8c4aa4f67"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "c91cb1ccfbf5f88c"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/spf13/afero/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "c91cb1ccfbf5f88c"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "c6700e3f87bccaad"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/spf13/viper/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "c6700e3f87bccaad"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "687be29dba71ed4d"
+     }
+    }
+   ],
+   "Target": "vendor/github.com/unknwon/i18n/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "687be29dba71ed4d"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "daaa81f31f7a955"
+     }
+    }
+   ],
+   "Target": "vendor/golang.org/x/oauth2/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "daaa81f31f7a955"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "37f3b7149de1381a"
+     }
+    }
+   ],
+   "Target": "vendor/google.golang.org/appengine/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "37f3b7149de1381a"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "6943eddf097dba8d"
+     }
+    },
+    {
+     "ID": "golang.org/x/text@v0.3.2",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "3230b4b84a13e62f"
+     }
+    }
+   ],
+   "Target": "vendor/gopkg.in/src-d/go-git.v4/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.0.0-20201216223049-8b5274cf687f",
+     "InstalledVersion": "v0.0.0-20190701094942-4def268fd1a4",
+     "PkgID": "golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/crypto@v0.0.0-20190701094942-4def268fd1a4",
+      "UID": "6943eddf097dba8d"
+     },
+     "PkgName": "golang.org/x/crypto",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-29652"
+    },
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.2",
+     "PkgID": "golang.org/x/text@v0.3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.2",
+      "UID": "3230b4b84a13e62f"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "golang.org/x/text@v0.3.0",
+     "Identifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "38f6882913db49b5"
+     }
+    }
+   ],
+   "Target": "vendor/xorm.io/core/go.mod",
+   "Type": "gomod",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.3.3",
+     "InstalledVersion": "v0.3.0",
+     "PkgID": "golang.org/x/text@v0.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:golang/golang.org/x/text@v0.3.0",
+      "UID": "38f6882913db49b5"
+     },
+     "PkgName": "golang.org/x/text",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14040"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

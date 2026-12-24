@@ -1,0 +1,517 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/upgrade-plan-2.schema.json",
+  "title": "Patchtrain upgrade plan, upgrade-plan/2",
+  "description": "The upgrade plan of one or more assets from one stored evaluation run (V4-D17; owner decision 2026-12-21: one document for many assets). upgrade-plan/1 held one asset at the top level; here each item of `assets` holds what it held. An additive change keeps upgrade-plan/2; any other change makes upgrade-plan/3. Consumers must ignore properties they do not know. Added since the first release: `missing_inputs` on each asset (2026-12-21). `checks` and `set_by` on each package (2026-12-21).",
+  "type": "object",
+  "required": [
+    "schema",
+    "run",
+    "assets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "upgrade-plan/2"
+    },
+    "run": {
+      "description": "Where the plan came from, so it can be checked.",
+      "type": "object",
+      "required": [
+        "run_id",
+        "started_at",
+        "rule_version",
+        "fleet_rules_hash",
+        "scans",
+        "snapshots"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "fleet_rules_hash": {
+          "type": "string"
+        },
+        "scans": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset_plan"
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": [
+        "purl",
+        "ecosystem",
+        "name",
+        "installed_version",
+        "target",
+        "target_reason",
+        "findings",
+        "expected_breaks",
+        "direct_parents"
+      ],
+      "properties": {
+        "purl": {
+          "type": "string",
+          "pattern": "^pkg:[a-z]+/"
+        },
+        "ecosystem": {
+          "enum": [
+            "pypi",
+            "npm",
+            "maven",
+            "go",
+            "cargo",
+            "rubygems"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "installed_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The one version that clears every open advisory on the package (V4-D2), or null."
+        },
+        "target_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why, or what blocks a target (bounded text)."
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The modules (the folders of the --lockfile documents) that list this package at this version, or empty (V4-D51)."
+        },
+        "ceiling": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The newest release published on the installed line, or null when the registry was not read."
+        },
+        "checks": {
+          "description": "What the target has checked, in a fixed vocabulary. A target clears the package's open advisories; it is not validated against the application.",
+          "type": "object",
+          "required": [
+            "advisories_cleared",
+            "release",
+            "compatibility"
+          ],
+          "properties": {
+            "advisories_cleared": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "release": {
+              "enum": [
+                "published",
+                "registry not checked",
+                null
+              ],
+              "description": "`published`: the target is a published, not withdrawn release. `registry not checked`: it is an advisory's fixed version. null: no target."
+            },
+            "compatibility": {
+              "const": "not validated"
+            }
+          }
+        },
+        "set_by": {
+          "description": "Why the target is not lower: the advisories that affect the next lower release, or that a finding's own fix rules lower ones out, or that a release train moved it. Evidence, not a ranking. null when there is no target.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "advisories",
+            "floor",
+            "aligned"
+          ],
+          "properties": {
+            "advisories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "floor": {
+              "type": "boolean"
+            },
+            "aligned": {
+              "type": "boolean"
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "advisory",
+              "finding_id",
+              "tier",
+              "lifecycle",
+              "exception"
+            ],
+            "properties": {
+              "advisory": {
+                "type": "string"
+              },
+              "finding_id": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string"
+              },
+              "lifecycle": {
+                "type": "string"
+              },
+              "exception": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "expected_breaks": {
+          "description": "Runtime floors, release trains, known migrations and the app's ended runtime (V4-D7 to V4-D9, V4-D25, V4-D26, V4-D31), as the report's upgrade_warnings.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direct_parents": {
+          "description": "Direct dependencies that pull in a transitive package (V4-D24).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "description": "The release lines the target crosses, in order, when it is two or more lines away (V4-D6); empty otherwise. Added in upgrade-plan/1 on 2026-12-20, so older plans may lack it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "line",
+              "newest",
+              "still_vulnerable"
+            ],
+            "properties": {
+              "line": {
+                "type": "string"
+              },
+              "newest": {
+                "type": "string"
+              },
+              "still_vulnerable": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "unassessed"
+                ]
+              }
+            }
+          }
+        },
+        "parent_bumps": {
+          "description": "For an npm package with a target, one entry per direct parent: the lowest later version of the parent whose own range installs the target or higher without a known advisory, or null with the reason (V4-D11, ADR 0028). Added in upgrade-plan/1 on 2026-12-20, so older plans may lack it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "parent",
+              "installed",
+              "version",
+              "reason"
+            ],
+            "properties": {
+              "parent": {
+                "type": "string"
+              },
+              "installed": {
+                "type": "string"
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "asset_plan": {
+      "description": "One asset's plan: what upgrade-plan/1 held at the top level.",
+      "type": "object",
+      "required": [
+        "asset",
+        "runtimes",
+        "packages",
+        "not_planned"
+      ],
+      "properties": {
+        "asset": {
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "runtimes": {
+          "description": "The app's own runtime, from its build files (V4-D29 to V4-D31).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "runtime",
+              "line",
+              "ended"
+            ],
+            "properties": {
+              "runtime": {
+                "enum": [
+                  "java"
+                ]
+              },
+              "line": {
+                "type": "string"
+              },
+              "ended": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "packages": {
+          "description": "One entry per package and installed version, sorted by purl.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/package"
+          }
+        },
+        "not_planned": {
+          "description": "Findings on the asset that have no package entry.",
+          "type": "object",
+          "required": [
+            "not_affected",
+            "no_purl"
+          ],
+          "properties": {
+            "not_affected": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Vendor not affected, or a scanner false positive."
+            },
+            "no_purl": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "OS packages, appliances and products, which have no purl in this version."
+            }
+          }
+        },
+        "stages": {
+          "description": "The order of work (V4-D50): the Java level, the Spring family, packages that move on their own, replacements, and last what needs a person. Each stage but the last ends with a gate that is words only: Patchtrain never builds or runs anything.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "title",
+              "steps",
+              "breaks",
+              "notes",
+              "gate"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "runtime",
+                  "family",
+                  "independent",
+                  "replacement",
+                  "person"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "package"
+                  ],
+                  "properties": {
+                    "package": {
+                      "type": "string"
+                    },
+                    "from": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "replace_with": {
+                      "type": "string"
+                    },
+                    "decided_by": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    },
+                    "modules": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The modules that list this package at this version."
+                    },
+                    "note": {
+                      "type": "string",
+                      "description": "Why the step is advice: the highest of a package's several targets."
+                    },
+                    "breaks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "breaks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gate": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "accepted_suggestions": {
+          "description": "How each retired project's alternative was decided in this plan.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "project",
+              "decided_by",
+              "alternative"
+            ],
+            "properties": {
+              "project": {
+                "type": "string"
+              },
+              "decided_by": {
+                "type": "string"
+              },
+              "alternative": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "missing_inputs": {
+          "description": "Inputs this asset's plan could not use, so a package may have no target or a lower one than a full run would give.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "name",
+              "fix"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "osv",
+                  "graph"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "fix": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

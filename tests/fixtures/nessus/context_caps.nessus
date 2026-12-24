@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Context</policyName></Policy>
+<Report name="synthetic caps">
+<ReportHost name="WEB-01.EXAMPLE.TEST">
+<HostProperties>
+<tag name="host-fqdn">WEB-01.EXAMPLE.TEST</tag>
+<tag name="host-ip">192.0.2.1</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="Web-02.Example.Test">
+<HostProperties>
+<tag name="host-fqdn">Web-02.Example.Test</tag>
+<tag name="host-ip">192.0.2.2</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

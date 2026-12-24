@@ -1,0 +1,72 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "setuptools",
+    "purl": "pkg:pypi/setuptools@57.5.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "57.5.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-59890"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "83.0.0"
+     ]
+    },
+    "id": "GHSA-h35f-9h28-mq5c",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libudev1",
+    "purl": "pkg:deb/debian/libudev1@241-7~deb10u9?arch=amd64&distro=debian-10.13&upstream=systemd",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "systemd"
+     }
+    ],
+    "version": "241-7~deb10u9"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-31439"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2023-31439",
+    "severity": "Negligible"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "debian",
+  "version": "10.13"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:addd6962740ab9fd79a788945daa24348c11adcec97d47a647e0a61c86cc9f60",
+   "repoDigests": [
+    "index.docker.io/library/python@sha256:8799b0564103a9f36cfb8a8e1c562e11a9a6f2e3bb214e2adc23982b36a04511"
+   ],
+   "userInput": "python:3.8-slim-buster"
+  },
+  "type": "image"
+ }
+}

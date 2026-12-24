@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/priority-vs-source-1.schema.json",
+  "title": "Patchtrain priority-vs-source document, priority-vs-source/1",
+  "description": "Printed by priority-vs-source --format json (spec row OS-D13). Counts only: no host name, address or finding ID. When status is error, run is null and the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/run"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "priority-vs-source/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "long_sla_days",
+        "tiers"
+      ],
+      "properties": {
+        "long_sla_days": {
+          "description": "A source SLA of this many days or more counts as long.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "tiers": {
+          "description": "Counts for ACT_NOW, ACT_SOON, TRACK and DEFER.",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "ACT_NOW",
+              "ACT_SOON",
+              "TRACK",
+              "DEFER"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "findings",
+              "cves",
+              "assets",
+              "no_source_data",
+              "medium_or_low",
+              "not_breached",
+              "long_sla",
+              "status_not_affected",
+              "status_no_fix",
+              "urgent_at_source",
+              "sla_breached",
+              "as_urgent",
+              "less_urgent"
+            ],
+            "properties": {
+              "findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cves": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "assets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "no_source_data": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "medium_or_low": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_breached": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "long_sla": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status_not_affected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status_no_fix": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "urgent_at_source": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sla_breached": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "as_urgent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "less_urgent": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

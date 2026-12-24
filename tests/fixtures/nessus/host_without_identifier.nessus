@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Report name="bad host">
+<ReportHost name="">
+<HostProperties></HostProperties>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

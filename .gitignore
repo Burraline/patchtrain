@@ -1,0 +1,30 @@
+# Environments and tool caches
+.venv*/
+.nox*/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Local databases and backups (sensitive)
+*.duckdb
+*.duckdb.bak.*
+*.duckdb.wal
+*.duckdb.snapshots/
+
+# Real scanner exports are sensitive (docs/engineering_standards.md section 9).
+# Only reviewed, anonymized files under tests/fixtures/ may be committed.
+*.nessus
+*.nessus.xml
+*.csv
+!tests/fixtures/**/*.nessus
+!tests/fixtures/**/*.nessus.xml
+!tests/fixtures/**/*.csv
+# Deliberate exception (standards section 9.3): the synthetic demo scan. Its
+# hosts end in .example.test, its addresses are documentation ranges, and
+# tests/demo_test.py checks both.
+!examples/demo/demo.nessus
+
+# Superseded design drafts kept only until deleted by hand.
+design docs/

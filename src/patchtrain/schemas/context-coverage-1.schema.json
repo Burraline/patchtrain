@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/context-coverage-1.schema.json",
+  "title": "Patchtrain context coverage, context-coverage/1",
+  "description": "Printed by context-coverage --format json (spec row OS-D13). Counts, and suggested fleet-rule snippets; run is null. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "context-coverage/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "total_assets",
+        "total_findings",
+        "rules_loaded",
+        "coverage",
+        "suggestions",
+        "skipped_provider_ids"
+      ],
+      "properties": {
+        "total_assets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rules_loaded": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "known_assets",
+              "unknown_assets",
+              "known_findings",
+              "unknown_findings",
+              "partly_unknown_assets"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "known_assets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown_assets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "known_findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown_findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "partly_unknown_assets": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "value",
+              "assets",
+              "findings",
+              "snippet",
+              "covers_all"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "assets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "snippet": {
+                "type": "string"
+              },
+              "covers_all": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "skipped_provider_ids": {
+          "description": "A count of assets named by a cloud provider ID that got no name-prefix suggestion.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

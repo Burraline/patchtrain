@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/actions-1.schema.json",
+  "title": "Patchtrain actions document, actions/1",
+  "description": "Printed by actions --format json (spec row OS-D13). Counts only: no host name, address or remediation key. When status is error, run is null and the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/run"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "actions/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "groups",
+        "changes"
+      ],
+      "properties": {
+        "groups": {
+          "description": "One entry per queue and domain.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "queue",
+              "domain",
+              "actions",
+              "findings",
+              "act_now",
+              "with_ceiling",
+              "still_vulnerable",
+              "changes"
+            ],
+            "properties": {
+              "queue": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "act_now": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "with_ceiling": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "still_vulnerable": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "changes": {
+          "description": "For each queue and domain, the finding IDs of each change.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "queue",
+              "domain",
+              "finding_ids"
+            ],
+            "properties": {
+              "queue": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "finding_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

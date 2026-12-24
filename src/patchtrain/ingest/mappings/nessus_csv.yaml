@@ -1,0 +1,24 @@
+# Column mapping for Nessus CSV exports (design section 5.1).
+#
+# `columns` maps each field Patchtrain reads to the header names that may carry
+# it. Headers are compared after lower-casing and dropping every character that
+# is not a letter or digit, so "CVSS v3.0 Base Score" and "cvss_v3.0_base_score"
+# match. List a name once; the first matching column in the file wins.
+columns:
+  plugin_id: ["Plugin ID", "PluginID"]
+  host: ["Host", "IP Address", "Host IP"]
+  cve: ["CVE", "CVEs"]
+  risk: ["Risk", "Severity", "Risk Factor"]
+  name: ["Name", "Plugin Name"]
+  cvss_v3: ["CVSS v3.0 Base Score", "CVSS v3 Base Score", "CVSS v3.1 Base Score"]
+  cvss_v2: ["CVSS v2.0 Base Score", "CVSS v2 Base Score", "CVSS"]
+  plugin_output: ["Plugin Output"]
+
+# Risk text to the numeric severity used by the parsers. Severity 0 with no
+# CVE is informational and is skipped. Unknown or empty risk counts as 0.
+risk_levels:
+  none: 0
+  low: 1
+  medium: 2
+  high: 3
+  critical: 4

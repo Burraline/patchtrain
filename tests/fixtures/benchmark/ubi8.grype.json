@@ -1,0 +1,986 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "libssh",
+    "purl": "pkg:rpm/redhat/libssh@0.9.4-2.el8?arch=x86_64&distro=rhel-8.4&upstream=libssh-0.9.4-2.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "0.9.4-2.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-48795"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:0.9.6-13.el8_9"
+     ]
+    },
+    "id": "CVE-2023-48795",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "platform-python-setuptools",
+    "purl": "pkg:rpm/redhat/platform-python-setuptools@39.2.0-6.el8?arch=noarch&distro=rhel-8.4&upstream=python-setuptools-39.2.0-6.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "python-setuptools",
+      "version": "39.2.0-6.el8"
+     }
+    ],
+    "version": "39.2.0-6.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-6345"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:39.2.0-8.el8_10"
+     ]
+    },
+    "id": "CVE-2024-6345",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1.1.1g-15.el8_3?arch=x86_64&distro=rhel-8.4&epoch=1&upstream=openssl-1.1.1g-15.el8_3.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "openssl",
+      "version": "1.1.1g-15.el8_3"
+     }
+    ],
+    "version": "1:1.1.1g-15.el8_3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-5535"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1:1.1.1k-14.el8_6"
+     ]
+    },
+    "id": "CVE-2024-5535",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "gnutls",
+    "purl": "pkg:rpm/redhat/gnutls@3.6.14-8.el8_3?arch=x86_64&distro=rhel-8.4&upstream=gnutls-3.6.14-8.el8_3.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "3.6.14-8.el8_3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-20232"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:3.6.16-4.el8"
+     ]
+    },
+    "id": "CVE-2021-20232",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcurl",
+    "purl": "pkg:rpm/redhat/libcurl@7.61.1-18.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=curl-7.61.1-18.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "curl",
+      "version": "7.61.1-18.el8_4.2"
+     }
+    ],
+    "version": "7.61.1-18.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-32208"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:7.61.1-22.el8_6.4"
+     ]
+    },
+    "id": "CVE-2022-32208",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "openldap",
+    "purl": "pkg:rpm/redhat/openldap@2.4.46-17.el8_4?arch=x86_64&distro=rhel-8.4&upstream=openldap-2.4.46-17.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.4.46-17.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-2953"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.4.46-19.el8_10"
+     ]
+    },
+    "id": "CVE-2023-2953",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "expat",
+    "purl": "pkg:rpm/redhat/expat@2.2.5-4.el8?arch=x86_64&distro=rhel-8.4&upstream=expat-2.2.5-4.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.2.5-4.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-59375"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.5.0-1.el8_10"
+     ]
+    },
+    "id": "CVE-2025-59375",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "gnutls",
+    "purl": "pkg:rpm/redhat/gnutls@3.6.14-8.el8_3?arch=x86_64&distro=rhel-8.4&upstream=gnutls-3.6.14-8.el8_3.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "3.6.14-8.el8_3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-4209"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2021-4209",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcurl",
+    "purl": "pkg:rpm/redhat/libcurl@7.61.1-18.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=curl-7.61.1-18.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "curl",
+      "version": "7.61.1-18.el8_4.2"
+     }
+    ],
+    "version": "7.61.1-18.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-27536"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:7.61.1-30.el8_8.3"
+     ]
+    },
+    "id": "CVE-2023-27536",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libxml2",
+    "purl": "pkg:rpm/redhat/libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=libxml2-2.9.7-9.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.9.7-9.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-49794"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.9.7-21.el8_10.1"
+     ]
+    },
+    "id": "CVE-2025-49794",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "python3-libxml2",
+    "purl": "pkg:rpm/redhat/python3-libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=libxml2-2.9.7-9.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "libxml2",
+      "version": "2.9.7-9.el8_4.2"
+     }
+    ],
+    "version": "2.9.7-9.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-49794"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.9.7-21.el8_10.1"
+     ]
+    },
+    "id": "CVE-2025-49794",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "glib2",
+    "purl": "pkg:rpm/redhat/glib2@2.56.4-10.el8_4.1?arch=x86_64&distro=rhel-8.4&upstream=glib2-2.56.4-10.el8_4.1.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.56.4-10.el8_4.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-58016"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.56.4-170.el8_10"
+     ]
+    },
+    "id": "CVE-2026-58016",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "systemd-pam",
+    "purl": "pkg:rpm/redhat/systemd-pam@239-45.el8_4.3?arch=x86_64&distro=rhel-8.4&upstream=systemd-239-45.el8_4.3.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "systemd",
+      "version": "239-45.el8_4.3"
+     }
+    ],
+    "version": "239-45.el8_4.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-26604"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:239-74.el8_8.2"
+     ]
+    },
+    "id": "CVE-2023-26604",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1.1.1g-15.el8_3?arch=x86_64&distro=rhel-8.4&epoch=1&upstream=openssl-1.1.1g-15.el8_3.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "openssl",
+      "version": "1.1.1g-15.el8_3"
+     }
+    ],
+    "version": "1:1.1.1g-15.el8_3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-34180"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-34180",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "expat",
+    "purl": "pkg:rpm/redhat/expat@2.2.5-4.el8?arch=x86_64&distro=rhel-8.4&upstream=expat-2.2.5-4.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.2.5-4.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-77214"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.5.0-6.el8_10"
+     ]
+    },
+    "id": "CVE-2026-77214",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "python3-libs",
+    "purl": "pkg:rpm/redhat/python3-libs@3.6.8-39.el8_4?arch=x86_64&distro=rhel-8.4&upstream=python3-3.6.8-39.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "python3",
+      "version": "3.6.8-39.el8_4"
+     }
+    ],
+    "version": "3.6.8-39.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-0397"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2024-0397",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssh",
+    "purl": "pkg:rpm/redhat/libssh@0.9.4-2.el8?arch=x86_64&distro=rhel-8.4&upstream=libssh-0.9.4-2.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "0.9.4-2.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-3731"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-3731",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssh-config",
+    "purl": "pkg:rpm/redhat/libssh-config@0.9.4-2.el8?arch=noarch&distro=rhel-8.4&upstream=libssh-0.9.4-2.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "libssh",
+      "version": "0.9.4-2.el8"
+     }
+    ],
+    "version": "0.9.4-2.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-3731"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-3731",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "vim-minimal",
+    "purl": "pkg:rpm/redhat/vim-minimal@8.0.1763-15.el8?arch=x86_64&distro=rhel-8.4&epoch=2&upstream=vim-8.0.1763-15.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "vim",
+      "version": "8.0.1763-15.el8"
+     }
+    ],
+    "version": "2:8.0.1763-15.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-2946"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2022-2946",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "glibc",
+    "purl": "pkg:rpm/redhat/glibc@2.28-151.el8?arch=x86_64&distro=rhel-8.4&upstream=glibc-2.28-151.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.28-151.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-4046"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.28-251.el8_10.37"
+     ]
+    },
+    "id": "CVE-2026-4046",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "file-libs",
+    "purl": "pkg:rpm/redhat/file-libs@5.33-16.el8_3.1?arch=x86_64&distro=rhel-8.4&upstream=file-5.33-16.el8_3.1.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "file",
+      "version": "5.33-16.el8_3.1"
+     }
+    ],
+    "version": "5.33-16.el8_3.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2019-8905"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2019-8905",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "dbus-common",
+    "purl": "pkg:rpm/redhat/dbus-common@1.12.8-12.el8_4.2?arch=noarch&distro=rhel-8.4&epoch=1&upstream=dbus-1.12.8-12.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "dbus",
+      "version": "1.12.8-12.el8_4.2"
+     }
+    ],
+    "version": "1:1.12.8-12.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-143951"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-143951",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "platform-python",
+    "purl": "pkg:rpm/redhat/platform-python@3.6.8-39.el8_4?arch=x86_64&distro=rhel-8.4&upstream=python3-3.6.8-39.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "python3",
+      "version": "3.6.8-39.el8_4"
+     }
+    ],
+    "version": "3.6.8-39.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-0450"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:3.6.8-62.el8_10"
+     ]
+    },
+    "id": "CVE-2024-0450",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "rpm",
+    "purl": "pkg:rpm/redhat/rpm@4.14.3-14.el8_4?arch=x86_64&distro=rhel-8.4&upstream=rpm-4.14.3-14.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "4.14.3-14.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-78367"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:4.14.3-34.el8_10"
+     ]
+    },
+    "id": "CVE-2026-78367",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "python3-syspurpose",
+    "purl": "pkg:rpm/redhat/python3-syspurpose@1.28.13-4.el8_4?arch=x86_64&distro=rhel-8.4&upstream=subscription-manager-1.28.13-4.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "subscription-manager",
+      "version": "1.28.13-4.el8_4"
+     }
+    ],
+    "version": "1.28.13-4.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-9358"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-9358",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.61.1-18.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=curl-7.61.1-18.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "7.61.1-18.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-18924"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:7.61.1-34.el8_10.21"
+     ]
+    },
+    "id": "CVE-2026-18924",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "gdb-gdbserver",
+    "purl": "pkg:rpm/redhat/gdb-gdbserver@8.2-15.el8?arch=x86_64&distro=rhel-8.4&upstream=gdb-8.2-15.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "gdb",
+      "version": "8.2-15.el8"
+     }
+    ],
+    "version": "8.2-15.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-6846"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2026-6846",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libxml2",
+    "purl": "pkg:rpm/redhat/libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=rhel-8.4&upstream=libxml2-2.9.7-9.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "2.9.7-9.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-0992"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-0992",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "dbus-common",
+    "purl": "pkg:rpm/redhat/dbus-common@1.12.8-12.el8_4.2?arch=noarch&distro=rhel-8.4&epoch=1&upstream=dbus-1.12.8-12.el8_4.2.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "dbus",
+      "version": "1.12.8-12.el8_4.2"
+     }
+    ],
+    "version": "1:1.12.8-12.el8_4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-120749"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-120749",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "platform-python",
+    "purl": "pkg:rpm/redhat/platform-python@3.6.8-39.el8_4?arch=x86_64&distro=rhel-8.4&upstream=python3-3.6.8-39.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "python3",
+      "version": "3.6.8-39.el8_4"
+     }
+    ],
+    "version": "3.6.8-39.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-4516"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2025-4516",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libacl",
+    "purl": "pkg:rpm/redhat/libacl@2.2.53-1.el8?arch=x86_64&distro=rhel-8.4&upstream=acl-2.2.53-1.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "acl",
+      "version": "2.2.53-1.el8"
+     }
+    ],
+    "version": "2.2.53-1.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-54369"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0:2.4.0-1.el8_10"
+     ]
+    },
+    "id": "CVE-2026-54369",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libarchive",
+    "purl": "pkg:rpm/redhat/libarchive@3.3.3-1.el8?arch=x86_64&distro=rhel-8.4&upstream=libarchive-3.3.3-1.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "3.3.3-1.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-1632"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2025-1632",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "rpm",
+    "purl": "pkg:rpm/redhat/rpm@4.14.3-14.el8_4?arch=x86_64&distro=rhel-8.4&upstream=rpm-4.14.3-14.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [],
+    "version": "4.14.3-14.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-103242"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-103242",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "vim-minimal",
+    "purl": "pkg:rpm/redhat/vim-minimal@8.0.1763-15.el8?arch=x86_64&distro=rhel-8.4&epoch=2&upstream=vim-8.0.1763-15.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "vim",
+      "version": "8.0.1763-15.el8"
+     }
+    ],
+    "version": "2:8.0.1763-15.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-73076"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2:8.0.1763-31.el8_10.7"
+     ]
+    },
+    "id": "CVE-2026-73076",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "glibc-common",
+    "purl": "pkg:rpm/redhat/glibc-common@2.28-151.el8?arch=x86_64&distro=rhel-8.4&upstream=glibc-2.28-151.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "glibc",
+      "version": "2.28-151.el8"
+     }
+    ],
+    "version": "2.28-151.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-97399"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-97399",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "vim-minimal",
+    "purl": "pkg:rpm/redhat/vim-minimal@8.0.1763-15.el8?arch=x86_64&distro=rhel-8.4&epoch=2&upstream=vim-8.0.1763-15.el8.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "vim",
+      "version": "8.0.1763-15.el8"
+     }
+    ],
+    "version": "2:8.0.1763-15.el8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-55693"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2:8.0.1763-31.el8_10"
+     ]
+    },
+    "id": "CVE-2026-55693",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "python3-libs",
+    "purl": "pkg:rpm/redhat/python3-libs@3.6.8-39.el8_4?arch=x86_64&distro=rhel-8.4&upstream=python3-3.6.8-39.el8_4.src.rpm",
+    "type": "rpm",
+    "upstreams": [
+     {
+      "name": "python3",
+      "version": "3.6.8-39.el8_4"
+     }
+    ],
+    "version": "3.6.8-39.el8_4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-0864"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-0864",
+    "severity": "Medium"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "redhat",
+  "version": "8.4"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:b1e63aaae5cffb78e4af9f3a110dbad67e8013ca3de6d09f1ef496d00641e751",
+   "repoDigests": [
+    "registry.access.redhat.com/ubi8/ubi@sha256:6f4f2ad88d7f6590d80e6cdeeddf9d9803e9df4648f9b5e0042927403ff2ec94"
+   ],
+   "userInput": "registry.access.redhat.com/ubi8/ubi:8.4"
+  },
+  "type": "image"
+ }
+}

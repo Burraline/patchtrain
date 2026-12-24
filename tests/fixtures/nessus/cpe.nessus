@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Appliance Discovery</policyName></Policy>
+<Report name="synthetic cpe">
+<ReportHost name="appliance-001.example.test">
+<HostProperties>
+<tag name="host-fqdn">appliance-001.example.test</tag>
+<tag name="host-ip">192.0.2.40</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
+<plugin_output>
+The remote operating system matched the following CPE :
+
+  cpe:/o:example:appliance_os:1.0
+
+Following application CPE's matched on the remote system :
+
+  CPE:/H:Example:Appliance:1.0 -> Example Appliance
+  cpe:/h:example:appliance:1.0
+  cpe:/a:example:agent:2.1
+  p-cpe:/a:example:agent:2.1
+  x-cpe:/a:example:unofficial
+  cpe:2.3:a:example:gateway:9.0:*:*:*:*:*:*:*
+  not a cpe line cpe:/a:example:inline
+  cpe:/z:example:unknown_part
+</plugin_output>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
+<plugin_output>cpe:/a:example:agent:2.1</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-040.example.test">
+<HostProperties><tag name="host-fqdn">host-040.example.test</tag></HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
+<plugin_output>Nothing useful here.</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-041.example.test">
+<HostProperties><tag name="host-fqdn">host-041.example.test</tag></HostProperties>
+<ReportItem port="22" svc_name="ssh" protocol="tcp" severity="0" pluginID="900045" pluginName="Other plugin" pluginFamily="General">
+<plugin_output>cpe:/a:example:must_not_be_read:1.0</plugin_output>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

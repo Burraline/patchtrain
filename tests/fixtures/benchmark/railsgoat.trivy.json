@@ -1,0 +1,197 @@
+{
+ "ArtifactName": "/benchmark/railsgoat",
+ "ArtifactType": "repository",
+ "Metadata": {},
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "bcrypt@3.1.11",
+     "Identifier": {
+      "PURL": "pkg:gem/bcrypt@3.1.11",
+      "UID": "e6799fde503ca541"
+     }
+    },
+    {
+     "ID": "rake@12.3.0",
+     "Identifier": {
+      "PURL": "pkg:gem/rake@12.3.0",
+      "UID": "24e5e6c1e1ee2aa0"
+     }
+    },
+    {
+     "ID": "sqlite3@1.3.13",
+     "Identifier": {
+      "PURL": "pkg:gem/sqlite3@1.3.13",
+      "UID": "3539c92e58792fa4"
+     }
+    },
+    {
+     "ID": "concurrent-ruby@1.0.5",
+     "Identifier": {
+      "PURL": "pkg:gem/concurrent-ruby@1.0.5",
+      "UID": "2a3d596b540a956e"
+     }
+    },
+    {
+     "ID": "json@2.1.0",
+     "Identifier": {
+      "PURL": "pkg:gem/json@2.1.0",
+      "UID": "b5d52e113590d22e"
+     }
+    },
+    {
+     "ID": "loofah@2.2.0",
+     "Identifier": {
+      "PURL": "pkg:gem/loofah@2.2.0",
+      "UID": "1301b5158b4c546c"
+     }
+    },
+    {
+     "ID": "nokogiri@1.8.2",
+     "Identifier": {
+      "PURL": "pkg:gem/nokogiri@1.8.2",
+      "UID": "f5e9201c3b7c00e0"
+     }
+    },
+    {
+     "ID": "rails-html-sanitizer@1.0.3",
+     "Identifier": {
+      "PURL": "pkg:gem/rails-html-sanitizer@1.0.3",
+      "UID": "6a7c3d494ea48908"
+     }
+    },
+    {
+     "ID": "websocket-driver@0.6.5",
+     "Identifier": {
+      "PURL": "pkg:gem/websocket-driver@0.6.5",
+      "UID": "2caaa2655288a8bf"
+     }
+    }
+   ],
+   "Target": "Gemfile.lock",
+   "Type": "bundler",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": ">= 3.1.22",
+     "InstalledVersion": "3.1.11",
+     "PkgID": "bcrypt@3.1.11",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/bcrypt@3.1.11",
+      "UID": "e6799fde503ca541"
+     },
+     "PkgName": "bcrypt",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-33306"
+    },
+    {
+     "FixedVersion": ">= 1.3.7",
+     "InstalledVersion": "1.0.5",
+     "PkgID": "concurrent-ruby@1.0.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/concurrent-ruby@1.0.5",
+      "UID": "2a3d596b540a956e"
+     },
+     "PkgName": "concurrent-ruby",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-54906"
+    },
+    {
+     "FixedVersion": ">= 2.3.0",
+     "InstalledVersion": "2.1.0",
+     "PkgID": "json@2.1.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/json@2.1.0",
+      "UID": "b5d52e113590d22e"
+     },
+     "PkgName": "json",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-10663"
+    },
+    {
+     "FixedVersion": ">= 2.19.1",
+     "InstalledVersion": "2.2.0",
+     "PkgID": "loofah@2.2.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/loofah@2.2.0",
+      "UID": "1301b5158b4c546c"
+     },
+     "PkgName": "loofah",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-23514"
+    },
+    {
+     "FixedVersion": ">= 1.10.3",
+     "InstalledVersion": "1.8.2",
+     "PkgID": "nokogiri@1.8.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/nokogiri@1.8.2",
+      "UID": "f5e9201c3b7c00e0"
+     },
+     "PkgName": "nokogiri",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-11068"
+    },
+    {
+     "FixedVersion": ">= 1.4.4",
+     "InstalledVersion": "1.0.3",
+     "PkgID": "rails-html-sanitizer@1.0.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/rails-html-sanitizer@1.0.3",
+      "UID": "6a7c3d494ea48908"
+     },
+     "PkgName": "rails-html-sanitizer",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-23517"
+    },
+    {
+     "FixedVersion": ">= 12.3.3",
+     "InstalledVersion": "12.3.0",
+     "PkgID": "rake@12.3.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/rake@12.3.0",
+      "UID": "24e5e6c1e1ee2aa0"
+     },
+     "PkgName": "rake",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-8130"
+    },
+    {
+     "FixedVersion": "2.10.2",
+     "InstalledVersion": "1.3.13",
+     "PkgID": "sqlite3@1.3.13",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/sqlite3@1.3.13",
+      "UID": "3539c92e58792fa4"
+     },
+     "PkgName": "sqlite3",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-128084"
+    },
+    {
+     "FixedVersion": ">= 0.9.0",
+     "InstalledVersion": "0.6.5",
+     "PkgID": "websocket-driver@0.6.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:gem/websocket-driver@0.6.5",
+      "UID": "2caaa2655288a8bf"
+     },
+     "PkgName": "websocket-driver",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-140016"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

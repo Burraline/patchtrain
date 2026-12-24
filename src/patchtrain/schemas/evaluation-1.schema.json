@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/evaluation-1.schema.json",
+  "title": "Patchtrain evaluation document, evaluation/1",
+  "description": "Printed by evaluate --format json and run --format json (spec row OS-D12). A dry run's run_id is null. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/run"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "evaluation/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "description": "The evaluation/1 body (OS-D12).",
+      "required": [
+        "previous_run_id",
+        "dry_run",
+        "counts",
+        "changes"
+      ],
+      "properties": {
+        "previous_run_id": {
+          "description": "The run compared with: the latest stored run before this one, or for a dry run the latest stored run. Null for the first run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "findings",
+            "assets",
+            "by_tier",
+            "by_queue"
+          ],
+          "properties": {
+            "findings": {
+              "description": "Decisions in the run.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "assets": {
+              "description": "Assets the run evaluated.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "by_tier": {
+              "description": "Every tier in the order the report gives them, zero included.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/tier"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "by_queue": {
+              "description": "Every queue, zero included.",
+              "type": "object",
+              "propertyNames": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "changes": {
+          "description": "By finding ID. Empty when previous_run_id is null.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        },
+        "ingest": {
+          "description": "Only from run --format json: the scan's ingest/1 body.",
+          "$ref": "ingest-1.schema.json#/$defs/body"
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "finding_id",
+        "asset",
+        "advisory",
+        "package",
+        "kind",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+            }
+          ],
+          "description": "The finding's asset (OS-D4), with the context of the latest stored run that held it."
+        },
+        "advisory": {
+          "description": "The advisory ID, such as a CVE ID.",
+          "type": "string",
+          "minLength": 1
+        },
+        "package": {
+          "description": "The package, or the plugin ID when no package was extracted.",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "new",
+            "closed",
+            "changed"
+          ]
+        },
+        "before": {
+          "description": "Null for a new finding.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/values"
+            }
+          ]
+        },
+        "after": {
+          "description": "Null for a closed finding.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/values"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "values": {
+      "type": "object",
+      "required": [
+        "tier",
+        "queue",
+        "owner",
+        "exposure"
+      ],
+      "properties": {
+        "tier": {
+          "$ref": "patchtrain-output-1.schema.json#/$defs/tier"
+        },
+        "queue": {
+          "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exposure": {
+          "$ref": "patchtrain-output-1.schema.json#/$defs/exposure"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

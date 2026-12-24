@@ -1,0 +1,517 @@
+{
+ "ArtifactName": "bkimminich/juice-shop:v15.0.0",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:178d89b55c46ae8b4167ddb28ce52ab4284ebce0766575c3943367ff09e27c97",
+  "OS": {
+   "EOSL": true,
+   "Family": "debian",
+   "Name": "11.6"
+  },
+  "RepoDigests": [
+   "bkimminich/juice-shop@sha256:fe8cecfec60f7856a02b52072c879b1baf73f5a97faafdeb12ed9e8eaccc0c3d"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "os-pkgs",
+   "Packages": [
+    {
+     "ID": "libc6@2.31-13+deb11u5",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u5?arch=amd64&distro=debian-11.6",
+      "UID": "69e1c356fcb89871"
+     },
+     "SrcName": "glibc",
+     "SrcRelease": "13+deb11u5",
+     "SrcVersion": "2.31"
+    },
+    {
+     "ID": "libssl1.1@1.1.1n-0+deb11u4",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "a1bdfbb577533a62"
+     },
+     "SrcName": "openssl",
+     "SrcRelease": "0+deb11u4",
+     "SrcVersion": "1.1.1n"
+    },
+    {
+     "ID": "openssl@1.1.1n-0+deb11u4",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/openssl@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "7b17d4810aa3ceab"
+     },
+     "SrcName": "openssl",
+     "SrcRelease": "0+deb11u4",
+     "SrcVersion": "1.1.1n"
+    }
+   ],
+   "Target": "bkimminich/juice-shop:v15.0.0 (debian 11.6)",
+   "Type": "debian",
+   "Vulnerabilities": [
+    {
+     "InstalledVersion": "2.31-13+deb11u5",
+     "PkgID": "libc6@2.31-13+deb11u5",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u5?arch=amd64&distro=debian-11.6",
+      "UID": "69e1c356fcb89871"
+     },
+     "PkgName": "libc6",
+     "Severity": "HIGH",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-136270"
+    },
+    {
+     "InstalledVersion": "2.31-13+deb11u5",
+     "PkgID": "libc6@2.31-13+deb11u5",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u5?arch=amd64&distro=debian-11.6",
+      "UID": "69e1c356fcb89871"
+     },
+     "PkgName": "libc6",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2010-4756"
+    },
+    {
+     "FixedVersion": "1.1.1w-0+deb11u7",
+     "InstalledVersion": "1.1.1n-0+deb11u4",
+     "PkgID": "libssl1.1@1.1.1n-0+deb11u4",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "a1bdfbb577533a62"
+     },
+     "PkgName": "libssl1.1",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-28390"
+    },
+    {
+     "InstalledVersion": "1.1.1n-0+deb11u4",
+     "PkgID": "libssl1.1@1.1.1n-0+deb11u4",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "a1bdfbb577533a62"
+     },
+     "PkgName": "libssl1.1",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-35190"
+    },
+    {
+     "InstalledVersion": "1.1.1n-0+deb11u4",
+     "PkgID": "libssl1.1@1.1.1n-0+deb11u4",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "a1bdfbb577533a62"
+     },
+     "PkgName": "libssl1.1",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-54872"
+    },
+    {
+     "InstalledVersion": "1.1.1n-0+deb11u4",
+     "PkgID": "openssl@1.1.1n-0+deb11u4",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/openssl@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6",
+      "UID": "7b17d4810aa3ceab"
+     },
+     "PkgName": "openssl",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-75806"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "@xmldom/xmldom@0.8.7",
+     "Identifier": {
+      "PURL": "pkg:npm/%40xmldom/xmldom@0.8.7",
+      "UID": "3ed0f4066cbda1"
+     }
+    },
+    {
+     "ID": "decode-uri-component@0.2.2",
+     "Identifier": {
+      "PURL": "pkg:npm/decode-uri-component@0.2.2",
+      "UID": "437b2b47b802286a"
+     }
+    },
+    {
+     "ID": "decompress@4.2.1",
+     "Identifier": {
+      "PURL": "pkg:npm/decompress@4.2.1",
+      "UID": "35a006b691cc5b46"
+     }
+    },
+    {
+     "ID": "engine.io@4.1.2",
+     "Identifier": {
+      "PURL": "pkg:npm/engine.io@4.1.2",
+      "UID": "e41317b2cfdf8e27"
+     }
+    },
+    {
+     "ID": "lodash@2.4.2",
+     "Identifier": {
+      "PURL": "pkg:npm/lodash@2.4.2",
+      "UID": "ecfc229aa8403466"
+     }
+    },
+    {
+     "ID": "lodash@4.17.21",
+     "Identifier": {
+      "PURL": "pkg:npm/lodash@4.17.21",
+      "UID": "2f085f39eb1f367b"
+     }
+    },
+    {
+     "ID": "minimatch@3.0.4",
+     "Identifier": {
+      "PURL": "pkg:npm/minimatch@3.0.4",
+      "UID": "1526b2ad49a647e7"
+     }
+    },
+    {
+     "ID": "minimatch@3.0.5",
+     "Identifier": {
+      "PURL": "pkg:npm/minimatch@3.0.5",
+      "UID": "1c17cde52495ade5"
+     }
+    },
+    {
+     "ID": "minimatch@3.0.8",
+     "Identifier": {
+      "PURL": "pkg:npm/minimatch@3.0.8",
+      "UID": "9e7c2174919e06eb"
+     }
+    },
+    {
+     "ID": "minimatch@3.1.2",
+     "Identifier": {
+      "PURL": "pkg:npm/minimatch@3.1.2",
+      "UID": "45ce2bfaf1e3974c"
+     }
+    },
+    {
+     "ID": "minimatch@5.1.6",
+     "Identifier": {
+      "PURL": "pkg:npm/minimatch@5.1.6",
+      "UID": "e2c5df31dc4c7998"
+     }
+    },
+    {
+     "ID": "multer@1.4.5-lts.1",
+     "Identifier": {
+      "PURL": "pkg:npm/multer@1.4.5-lts.1",
+      "UID": "b4d6333578578cbd"
+     }
+    },
+    {
+     "ID": "proxy-addr@2.0.7",
+     "Identifier": {
+      "PURL": "pkg:npm/proxy-addr@2.0.7",
+      "UID": "53a24917c697ca71"
+     }
+    },
+    {
+     "ID": "tar@4.4.19",
+     "Identifier": {
+      "PURL": "pkg:npm/tar@4.4.19",
+      "UID": "e61effc7bf1a1b0d"
+     }
+    },
+    {
+     "ID": "tar@6.1.15",
+     "Identifier": {
+      "PURL": "pkg:npm/tar@6.1.15",
+      "UID": "7210255b5f17be43"
+     }
+    },
+    {
+     "ID": "vm2@3.9.17",
+     "Identifier": {
+      "PURL": "pkg:npm/vm2@3.9.17",
+      "UID": "ab22fb10cbba9bd5"
+     }
+    },
+    {
+     "ID": "ws@7.4.6",
+     "Identifier": {
+      "PURL": "pkg:npm/ws@7.4.6",
+      "UID": "6658b4a41535d494"
+     }
+    }
+   ],
+   "Target": "Node.js",
+   "Type": "node-pkg",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.8.15, 0.9.12",
+     "InstalledVersion": "0.8.7",
+     "PkgID": "@xmldom/xmldom@0.8.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/%40xmldom/xmldom@0.8.7",
+      "UID": "3ed0f4066cbda1"
+     },
+     "PkgName": "@xmldom/xmldom",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-83611"
+    },
+    {
+     "FixedVersion": "0.5.0",
+     "InstalledVersion": "0.2.2",
+     "PkgID": "decode-uri-component@0.2.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/decode-uri-component@0.2.2",
+      "UID": "437b2b47b802286a"
+     },
+     "PkgName": "decode-uri-component",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-45822"
+    },
+    {
+     "InstalledVersion": "4.2.1",
+     "PkgID": "decompress@4.2.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/decompress@4.2.1",
+      "UID": "35a006b691cc5b46"
+     },
+     "PkgName": "decompress",
+     "Severity": "CRITICAL",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-53486"
+    },
+    {
+     "FixedVersion": "6.6.12",
+     "InstalledVersion": "4.1.2",
+     "PkgID": "engine.io@4.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/engine.io@4.1.2",
+      "UID": "e41317b2cfdf8e27"
+     },
+     "PkgName": "engine.io",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-137200"
+    },
+    {
+     "FixedVersion": ">=4.17.11",
+     "InstalledVersion": "2.4.2",
+     "PkgID": "lodash@2.4.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/lodash@2.4.2",
+      "UID": "ecfc229aa8403466"
+     },
+     "PkgName": "lodash",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-16487"
+    },
+    {
+     "FixedVersion": "4.18.0",
+     "InstalledVersion": "4.17.21",
+     "PkgID": "lodash@4.17.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/lodash@4.17.21",
+      "UID": "2f085f39eb1f367b"
+     },
+     "PkgName": "lodash",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-4800"
+    },
+    {
+     "FixedVersion": "3.0.5",
+     "InstalledVersion": "3.0.4",
+     "PkgID": "minimatch@3.0.4",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/minimatch@3.0.4",
+      "UID": "1526b2ad49a647e7"
+     },
+     "PkgName": "minimatch",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-3517"
+    },
+    {
+     "FixedVersion": "10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3",
+     "InstalledVersion": "3.0.5",
+     "PkgID": "minimatch@3.0.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/minimatch@3.0.5",
+      "UID": "1c17cde52495ade5"
+     },
+     "PkgName": "minimatch",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-26996"
+    },
+    {
+     "FixedVersion": "10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3",
+     "InstalledVersion": "3.0.8",
+     "PkgID": "minimatch@3.0.8",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/minimatch@3.0.8",
+      "UID": "9e7c2174919e06eb"
+     },
+     "PkgName": "minimatch",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-26996"
+    },
+    {
+     "FixedVersion": "10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgID": "minimatch@3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/minimatch@3.1.2",
+      "UID": "45ce2bfaf1e3974c"
+     },
+     "PkgName": "minimatch",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-26996"
+    },
+    {
+     "FixedVersion": "10.2.1, 9.0.6, 8.0.5, 7.4.7, 6.2.1, 5.1.7, 4.2.4, 3.1.3",
+     "InstalledVersion": "5.1.6",
+     "PkgID": "minimatch@5.1.6",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/minimatch@5.1.6",
+      "UID": "e2c5df31dc4c7998"
+     },
+     "PkgName": "minimatch",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-26996"
+    },
+    {
+     "FixedVersion": "2.0.2",
+     "InstalledVersion": "1.4.5-lts.1",
+     "PkgID": "multer@1.4.5-lts.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/multer@1.4.5-lts.1",
+      "UID": "b4d6333578578cbd"
+     },
+     "PkgName": "multer",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-7338"
+    },
+    {
+     "FixedVersion": "2.0.8",
+     "InstalledVersion": "2.0.7",
+     "PkgID": "proxy-addr@2.0.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/proxy-addr@2.0.7",
+      "UID": "53a24917c697ca71"
+     },
+     "PkgName": "proxy-addr",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-90711"
+    },
+    {
+     "FixedVersion": "8.0.0",
+     "InstalledVersion": "4.4.19",
+     "PkgID": "tar@4.4.19",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@4.4.19",
+      "UID": "e61effc7bf1a1b0d"
+     },
+     "PkgName": "tar",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-140230"
+    },
+    {
+     "FixedVersion": "6.2.1",
+     "InstalledVersion": "4.4.19",
+     "PkgID": "tar@4.4.19",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@4.4.19",
+      "UID": "e61effc7bf1a1b0d"
+     },
+     "PkgName": "tar",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-28863"
+    },
+    {
+     "FixedVersion": "7.5.8",
+     "InstalledVersion": "6.1.15",
+     "PkgID": "tar@6.1.15",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@6.1.15",
+      "UID": "7210255b5f17be43"
+     },
+     "PkgName": "tar",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-26960"
+    },
+    {
+     "FixedVersion": "6.2.1",
+     "InstalledVersion": "6.1.15",
+     "PkgID": "tar@6.1.15",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@6.1.15",
+      "UID": "7210255b5f17be43"
+     },
+     "PkgName": "tar",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-28863"
+    },
+    {
+     "FixedVersion": "7.5.16",
+     "InstalledVersion": "6.1.15",
+     "PkgID": "tar@6.1.15",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@6.1.15",
+      "UID": "7210255b5f17be43"
+     },
+     "PkgName": "tar",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-53655"
+    },
+    {
+     "FixedVersion": "3.11.8",
+     "InstalledVersion": "3.9.17",
+     "PkgID": "vm2@3.9.17",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/vm2@3.9.17",
+      "UID": "ab22fb10cbba9bd5"
+     },
+     "PkgName": "vm2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-92933"
+    },
+    {
+     "FixedVersion": "5.2.5, 6.2.4, 7.5.11, 8.21.0",
+     "InstalledVersion": "7.4.6",
+     "PkgID": "ws@7.4.6",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/ws@7.4.6",
+      "UID": "6658b4a41535d494"
+     },
+     "PkgName": "ws",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-48779"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

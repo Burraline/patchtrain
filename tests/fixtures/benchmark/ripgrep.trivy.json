@@ -1,0 +1,177 @@
+{
+ "ArtifactName": "/benchmark/ripgrep",
+ "ArtifactType": "repository",
+ "Metadata": {},
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "ripgrep@11.0.0",
+     "Identifier": {
+      "PURL": "pkg:cargo/ripgrep@11.0.0",
+      "UID": "f8a14c785fc5e7a6"
+     }
+    },
+    {
+     "ID": "grep-cli@0.1.2",
+     "Identifier": {
+      "PURL": "pkg:cargo/grep-cli@0.1.2",
+      "UID": "f1dd0bebac647bc3"
+     }
+    },
+    {
+     "ID": "crossbeam-channel@0.3.8",
+     "Identifier": {
+      "PURL": "pkg:cargo/crossbeam-channel@0.3.8",
+      "UID": "547bd05367908e1a"
+     }
+    },
+    {
+     "ID": "regex@1.1.5",
+     "Identifier": {
+      "PURL": "pkg:cargo/regex@1.1.5",
+      "UID": "763141380641f33a"
+     }
+    },
+    {
+     "ID": "thread_local@0.3.6",
+     "Identifier": {
+      "PURL": "pkg:cargo/thread_local@0.3.6",
+      "UID": "eeab2661bedda703"
+     }
+    },
+    {
+     "ID": "crossbeam-utils@0.6.5",
+     "Identifier": {
+      "PURL": "pkg:cargo/crossbeam-utils@0.6.5",
+      "UID": "54c44dd32b9d7207"
+     }
+    },
+    {
+     "ID": "remove_dir_all@0.5.1",
+     "Identifier": {
+      "PURL": "pkg:cargo/remove_dir_all@0.5.1",
+      "UID": "54f7e6b76813c859"
+     }
+    },
+    {
+     "ID": "smallvec@0.6.9",
+     "Identifier": {
+      "PURL": "pkg:cargo/smallvec@0.6.9",
+      "UID": "e724e468b2eedf23"
+     }
+    }
+   ],
+   "Target": "Cargo.lock",
+   "Type": "cargo",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "0.4.3",
+     "InstalledVersion": "0.3.8",
+     "PkgID": "crossbeam-channel@0.3.8",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/crossbeam-channel@0.3.8",
+      "UID": "547bd05367908e1a"
+     },
+     "PkgName": "crossbeam-channel",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "GHSA-9g55-pg62-m8hh"
+    },
+    {
+     "FixedVersion": "0.8.7",
+     "InstalledVersion": "0.6.5",
+     "PkgID": "crossbeam-utils@0.6.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/crossbeam-utils@0.6.5",
+      "UID": "54c44dd32b9d7207"
+     },
+     "PkgName": "crossbeam-utils",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-23639"
+    },
+    {
+     "FixedVersion": "0.1.6",
+     "InstalledVersion": "0.1.2",
+     "PkgID": "grep-cli@0.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/grep-cli@0.1.2",
+      "UID": "f1dd0bebac647bc3"
+     },
+     "PkgName": "grep-cli",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-3013"
+    },
+    {
+     "FixedVersion": "1.5.5",
+     "InstalledVersion": "1.1.5",
+     "PkgID": "regex@1.1.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/regex@1.1.5",
+      "UID": "763141380641f33a"
+     },
+     "PkgName": "regex",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-24713"
+    },
+    {
+     "FixedVersion": "0.8.0",
+     "InstalledVersion": "0.5.1",
+     "PkgID": "remove_dir_all@0.5.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/remove_dir_all@0.5.1",
+      "UID": "54f7e6b76813c859"
+     },
+     "PkgName": "remove_dir_all",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "GHSA-mc8h-8q98-g5hr"
+    },
+    {
+     "FixedVersion": "13.0.0",
+     "InstalledVersion": "11.0.0",
+     "PkgID": "ripgrep@11.0.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/ripgrep@11.0.0",
+      "UID": "f8a14c785fc5e7a6"
+     },
+     "PkgName": "ripgrep",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-3013"
+    },
+    {
+     "FixedVersion": "0.6.10",
+     "InstalledVersion": "0.6.9",
+     "PkgID": "smallvec@0.6.9",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/smallvec@0.6.9",
+      "UID": "e724e468b2eedf23"
+     },
+     "PkgName": "smallvec",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-15551"
+    },
+    {
+     "FixedVersion": "1.1.4",
+     "InstalledVersion": "0.3.6",
+     "PkgID": "thread_local@0.3.6",
+     "PkgIdentifier": {
+      "PURL": "pkg:cargo/thread_local@0.3.6",
+      "UID": "eeab2661bedda703"
+     },
+     "PkgName": "thread_local",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "GHSA-9hpw-r23r-xgm5"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

@@ -1,0 +1,421 @@
+{
+ "note": "Upgrade-path set (UP rows in docs/spec-rows.md). 'sampled' names scanner-benchmark rows in sample.json; 'rows' are the Maven target's findings (UP-D1), chosen as every finding whose first fix is two or more release lines ahead, one advisory per package version. U013 to U035 (V4-D18): the Go, Ruby and Rust targets (gitea v1.10.0, railsgoat rails.5.0.0, ripgrep 11.0.0), scanned by Trivy only; every finding the fixtures hold, one advisory per package version, chosen for the runtime-floor warning and not for being two lines behind.",
+ "sampled": [
+  "S065",
+  "S066",
+  "S071",
+  "S103",
+  "S110",
+  "S117",
+  "S119",
+  "S120",
+  "S121",
+  "S122",
+  "S126",
+  "S133",
+  "S135",
+  "S136",
+  "S143",
+  "S152",
+  "S154"
+ ],
+ "rows": [
+  {
+   "id": "U001",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-102554",
+   "package": "com.google.guava:guava",
+   "version": "30.1-jre",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U002",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2024-29371",
+   "package": "org.bitbucket.b_c:jose4j",
+   "version": "0.7.6",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U003",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-40973",
+   "package": "org.springframework.boot:spring-boot",
+   "version": "2.7.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U004",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41001",
+   "package": "org.springframework.boot:spring-boot-autoconfigure",
+   "version": "2.7.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U005",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41716",
+   "package": "org.springframework.data:spring-data-commons",
+   "version": "2.7.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U006",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-22746",
+   "package": "org.springframework.security:spring-security-core",
+   "version": "5.7.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U007",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41706",
+   "package": "org.springframework.security:spring-security-web",
+   "version": "5.7.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U008",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2025-22233",
+   "package": "org.springframework:spring-context",
+   "version": "5.3.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U009",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41848",
+   "package": "org.springframework:spring-core",
+   "version": "5.3.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U010",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41850",
+   "package": "org.springframework:spring-expression",
+   "version": "5.3.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U011",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-59281",
+   "package": "org.springframework:spring-web",
+   "version": "5.3.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U012",
+   "target": "webgoat2023",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-47884",
+   "package": "org.springframework:spring-webmvc",
+   "version": "5.3.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "U013",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2020-29652",
+   "package": "golang.org/x/crypto",
+   "version": "v0.0.0-20190701094942-4def268fd1a4",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U014",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2026-46603",
+   "package": "golang.org/x/image",
+   "version": "v0.0.0-20190802002840-cff245a6509b",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U015",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2026-56864",
+   "package": "golang.org/x/mod",
+   "version": "v0.1.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U016",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2025-22868",
+   "package": "golang.org/x/oauth2",
+   "version": "v0.0.0-20190604053449-0f29369cfe45",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U017",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2020-14040",
+   "package": "golang.org/x/text",
+   "version": "v0.3.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U018",
+   "target": "gitea",
+   "ecosystem": "go",
+   "advisory": "CVE-2020-14040",
+   "package": "golang.org/x/text",
+   "version": "v0.3.2",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U019",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2026-33306",
+   "package": "bcrypt",
+   "version": "3.1.11",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U020",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2026-54906",
+   "package": "concurrent-ruby",
+   "version": "1.0.5",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U021",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2020-10663",
+   "package": "json",
+   "version": "2.1.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U022",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2022-23514",
+   "package": "loofah",
+   "version": "2.2.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U023",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2019-11068",
+   "package": "nokogiri",
+   "version": "1.8.2",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U024",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2022-23517",
+   "package": "rails-html-sanitizer",
+   "version": "1.0.3",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U025",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2020-8130",
+   "package": "rake",
+   "version": "12.3.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U026",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2026-128084",
+   "package": "sqlite3",
+   "version": "1.3.13",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U027",
+   "target": "railsgoat",
+   "ecosystem": "rubygems",
+   "advisory": "CVE-2026-140016",
+   "package": "websocket-driver",
+   "version": "0.6.5",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U028",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "GHSA-9g55-pg62-m8hh",
+   "package": "crossbeam-channel",
+   "version": "0.3.8",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U029",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "CVE-2022-23639",
+   "package": "crossbeam-utils",
+   "version": "0.6.5",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U030",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "CVE-2021-3013",
+   "package": "grep-cli",
+   "version": "0.1.2",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U031",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "CVE-2022-24713",
+   "package": "regex",
+   "version": "1.1.5",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U032",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "GHSA-mc8h-8q98-g5hr",
+   "package": "remove_dir_all",
+   "version": "0.5.1",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U033",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "CVE-2021-3013",
+   "package": "ripgrep",
+   "version": "11.0.0",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U034",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "CVE-2019-15551",
+   "package": "smallvec",
+   "version": "0.6.9",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "U035",
+   "target": "ripgrep",
+   "ecosystem": "cargo",
+   "advisory": "GHSA-9hpw-r23r-xgm5",
+   "package": "thread_local",
+   "version": "0.3.6",
+   "scanners": [
+    "trivy"
+   ]
+  }
+ ]
+}

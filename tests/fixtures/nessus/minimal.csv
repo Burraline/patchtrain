@@ -1,0 +1,9 @@
+Plugin ID,CVE,CVSS v2.0 Base Score,Risk,Host,Protocol,Port,Name,Synopsis,Description,Solution,See Also,Plugin Output,CVSS v3.0 Base Score
+900001,"CVE-2099-10001, CVE-2099-10002",7.5,High,host-001.example.test,tcp,0,Example OpenSSL update available,s,d,Update,,"Remote package installed : openssl-1.1.1k-9.el8.x86_64
+Should be                : openssl-1.1.1k-12.el8.x86_64
+",8.8
+900002,,5.0,Medium,host-001.example.test,tcp,443,Example weak TLS configuration,s,d,Fix,,,
+900002,,5.0,Medium,host-001.example.test,tcp,8443,Example weak TLS configuration,s,d,Fix,,,
+900003,,,None,host-001.example.test,tcp,0,Example OS identification,s,d,,,,
+900001,CVE-2099-10001,5.0,High,192.0.2.20,tcp,0,Example OpenSSL update available,s,d,Update,,,
+900004,CVE-2099-10003,,None,192.0.2.20,tcp,0,Informational item that carries a CVE,s,d,,,,

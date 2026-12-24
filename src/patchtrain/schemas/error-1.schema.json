@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/error-1.schema.json",
+  "title": "Patchtrain error document, error/1",
+  "description": "The common start alone, printed when the command line asks for JSON and no document of the command's own can be given, so run is null. Two cases: a wrong command line (code USAGE_ERROR, exit code 2, spec row OS-D7), and an unexpected failure (code INTERNAL_ERROR, exit code 1, OS-D5), whose traceback goes to standard error.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "error/1"
+    },
+    "status": {
+      "const": "error"
+    },
+    "run": {
+      "type": "null"
+    },
+    "error": {
+      "properties": {
+        "code": {
+          "enum": [
+            "USAGE_ERROR",
+            "INTERNAL_ERROR"
+          ]
+        }
+      }
+    }
+  }
+}

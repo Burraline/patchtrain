@@ -1,0 +1,120 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2099-01-03T04:05:06.000000000Z",
+  "ArtifactName": "registry.example.test/tools/runner:3.20",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.20.3"
+    },
+    "ImageID": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "DiffIDs": [
+      "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "RepoTags": [
+      "registry.example.test/tools/runner:3.20"
+    ],
+    "RepoDigests": [
+      "registry.example.test/tools/runner@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "Results": [
+    {
+      "Target": "registry.example.test/tools/runner:3.20 (alpine 3.20.3)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-32001",
+          "PkgID": "busybox@1.36.1-r29",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.36.1-r29?arch=x86_64&distro=3.20.3",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.36.1-r29",
+          "FixedVersion": "1.36.1-r31",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-32001",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in busybox",
+          "Description": "A synthetic description for CVE-2099-32001.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-32001"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "Target": "Python",
+      "Class": "lang-pkgs",
+      "Type": "python-pkg",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-32002",
+          "PkgID": "example-py@1.0.2",
+          "PkgName": "example-py",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/example-py@1.0.2",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0.2",
+          "FixedVersion": "1.0.3",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-32002",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in example-py",
+          "Description": "A synthetic description for CVE-2099-32002.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-32002"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

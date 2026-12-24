@@ -1,0 +1,956 @@
+{
+ "ArtifactName": "vulnerables/web-dvwa:latest",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:ab0d83586b6e8799bb549ab91914402e47e3bcc7eea0c5cdf43755d56150cc6a",
+  "OS": {
+   "EOSL": true,
+   "Family": "debian",
+   "Name": "9.5"
+  },
+  "RepoDigests": [
+   "vulnerables/web-dvwa@sha256:dae203fe11646a86937bf04db0079adef295f426da68a92b40e3b181f337daa7"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "os-pkgs",
+   "Packages": [
+    {
+     "ID": "apache2-data@2.4.25-3+deb9u5",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/apache2-data@2.4.25-3%2Bdeb9u5?arch=all&distro=debian-9.5",
+      "UID": "2468043bc1bf4a5f"
+     },
+     "SrcName": "apache2",
+     "SrcRelease": "3+deb9u5",
+     "SrcVersion": "2.4.25"
+    },
+    {
+     "ID": "libapache2-mod-php7.0@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libapache2-mod-php7.0@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "b896f199147ca6f9"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "libfreetype6@2.6.3-3.2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libfreetype6@2.6.3-3.2?arch=amd64&distro=debian-9.5",
+      "UID": "eefe859ca8597dcd"
+     },
+     "SrcName": "freetype",
+     "SrcRelease": "3.2",
+     "SrcVersion": "2.6.3"
+    },
+    {
+     "ID": "libgd3@2.2.4-2+deb9u2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libgd3@2.2.4-2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "b71ac2f195b6444a"
+     },
+     "SrcName": "libgd2",
+     "SrcRelease": "2+deb9u2",
+     "SrcVersion": "2.2.4"
+    },
+    {
+     "ID": "libkrb5-3@1.15-1+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libkrb5-3@1.15-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8c03894153354cb4"
+     },
+     "SrcName": "krb5",
+     "SrcRelease": "1+deb9u1",
+     "SrcVersion": "1.15"
+    },
+    {
+     "ID": "libldap-2.4-2@2.4.44+dfsg-5+deb9u2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libldap-2.4-2@2.4.44%2Bdfsg-5%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "ebe48f41a291d770"
+     },
+     "SrcName": "openldap",
+     "SrcRelease": "5+deb9u2",
+     "SrcVersion": "2.4.44+dfsg"
+    },
+    {
+     "ID": "libmariadbclient18@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libmariadbclient18@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f0af80479c94b3e9"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "libmount1@2.29.2-1+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.29.2-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "78b233e388c7b9cb"
+     },
+     "SrcName": "util-linux",
+     "SrcRelease": "1+deb9u1",
+     "SrcVersion": "2.29.2"
+    },
+    {
+     "ID": "libsqlite3-0@3.16.2-5+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libsqlite3-0@3.16.2-5%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "4ca1df2fe1be87c8"
+     },
+     "SrcName": "sqlite3",
+     "SrcRelease": "5+deb9u1",
+     "SrcVersion": "3.16.2"
+    },
+    {
+     "ID": "libssl1.1@1.1.0f-3+deb9u2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.0f-3%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "8c6038d219977b2e"
+     },
+     "SrcName": "openssl",
+     "SrcRelease": "3+deb9u2",
+     "SrcVersion": "1.1.0f"
+    },
+    {
+     "ID": "libtiff5@4.0.8-2+deb9u2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libtiff5@4.0.8-2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "b6c463e56b857d8f"
+     },
+     "SrcName": "tiff",
+     "SrcRelease": "2+deb9u2",
+     "SrcVersion": "4.0.8"
+    },
+    {
+     "ID": "libx11-6@2:1.6.4-3",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libx11-6@1.6.4-3?arch=amd64&distro=debian-9.5&epoch=2",
+      "UID": "6f9ededefe19a8f1"
+     },
+     "SrcEpoch": 2,
+     "SrcName": "libx11",
+     "SrcRelease": "3",
+     "SrcVersion": "1.6.4"
+    },
+    {
+     "ID": "libx11-data@2:1.6.4-3",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libx11-data@1.6.4-3?arch=all&distro=debian-9.5&epoch=2",
+      "UID": "4b215ee2a96bfec7"
+     },
+     "SrcEpoch": 2,
+     "SrcName": "libx11",
+     "SrcRelease": "3",
+     "SrcVersion": "1.6.4"
+    },
+    {
+     "ID": "libxml2@2.9.4+dfsg1-2.2+deb9u2",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/libxml2@2.9.4%2Bdfsg1-2.2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "546dbe7b90271639"
+     },
+     "SrcName": "libxml2",
+     "SrcRelease": "2.2+deb9u2",
+     "SrcVersion": "2.9.4+dfsg1"
+    },
+    {
+     "ID": "mariadb-client-10.1@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-client-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "ed74de380e193012"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "mariadb-client-core-10.1@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-client-core-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f20b7a77f9643f4e"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "mariadb-common@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-common@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "cdba4ef22910144"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "mariadb-server@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-server@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "4030ca4690e5a5b"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "mariadb-server-10.1@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-server-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "d1c4c7bd9d36a85d"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "mariadb-server-core-10.1@10.1.26-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/mariadb-server-core-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "99704b6b840d9009"
+     },
+     "SrcName": "mariadb-10.1",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "10.1.26"
+    },
+    {
+     "ID": "perl-modules-5.24@5.24.1-3+deb9u4",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/perl-modules-5.24@5.24.1-3%2Bdeb9u4?arch=all&distro=debian-9.5",
+      "UID": "21741a245f512e04"
+     },
+     "SrcName": "perl",
+     "SrcRelease": "3+deb9u4",
+     "SrcVersion": "5.24.1"
+    },
+    {
+     "ID": "php7.0@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0@7.0.30-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "81080fa87bf8af0b"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-cli@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-cli@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8960e2a6d06dc715"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-common@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-common@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f9e9ab30b9724c2"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-gd@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-gd@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "3c6d88ef0415bc16"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-mysql@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-mysql@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "17883f98ea3e8466"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-opcache@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-opcache@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "9145475a6af27c93"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-pgsql@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-pgsql@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8c226abbafb17b25"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-readline@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-readline@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "863fe3470471d473"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "php7.0-xml@7.0.30-0+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/php7.0-xml@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "75c3e20c004ee1ae"
+     },
+     "SrcName": "php7.0",
+     "SrcRelease": "0+deb9u1",
+     "SrcVersion": "7.0.30"
+    },
+    {
+     "ID": "rsync@3.1.2-1+deb9u1",
+     "Identifier": {
+      "PURL": "pkg:deb/debian/rsync@3.1.2-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "29f0f21cbdac2c37"
+     },
+     "SrcName": "rsync",
+     "SrcRelease": "1+deb9u1",
+     "SrcVersion": "3.1.2"
+    }
+   ],
+   "Target": "vulnerables/web-dvwa:latest (debian 9.5)",
+   "Type": "debian",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.4.25-3+deb9u7",
+     "InstalledVersion": "2.4.25-3+deb9u5",
+     "PkgID": "apache2-data@2.4.25-3+deb9u5",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/apache2-data@2.4.25-3%2Bdeb9u5?arch=all&distro=debian-9.5",
+      "UID": "2468043bc1bf4a5f"
+     },
+     "PkgName": "apache2-data",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-0217"
+    },
+    {
+     "InstalledVersion": "2.4.25-3+deb9u5",
+     "PkgID": "apache2-data@2.4.25-3+deb9u5",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/apache2-data@2.4.25-3%2Bdeb9u5?arch=all&distro=debian-9.5",
+      "UID": "2468043bc1bf4a5f"
+     },
+     "PkgName": "apache2-data",
+     "Severity": "HIGH",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2020-9490"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u7",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "libapache2-mod-php7.0@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libapache2-mod-php7.0@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "b896f199147ca6f9"
+     },
+     "PkgName": "libapache2-mod-php7.0",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7060"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "libapache2-mod-php7.0@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libapache2-mod-php7.0@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "b896f199147ca6f9"
+     },
+     "PkgName": "libapache2-mod-php7.0",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7063"
+    },
+    {
+     "InstalledVersion": "2.6.3-3.2",
+     "PkgID": "libfreetype6@2.6.3-3.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libfreetype6@2.6.3-3.2?arch=amd64&distro=debian-9.5",
+      "UID": "eefe859ca8597dcd"
+     },
+     "PkgName": "libfreetype6",
+     "Severity": "HIGH",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2022-27406"
+    },
+    {
+     "InstalledVersion": "2.2.4-2+deb9u2",
+     "PkgID": "libgd3@2.2.4-2+deb9u2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libgd3@2.2.4-2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "b71ac2f195b6444a"
+     },
+     "PkgName": "libgd3",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2021-40812"
+    },
+    {
+     "FixedVersion": "1.15-1+deb9u3",
+     "InstalledVersion": "1.15-1+deb9u1",
+     "PkgID": "libkrb5-3@1.15-1+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libkrb5-3@1.15-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8c03894153354cb4"
+     },
+     "PkgName": "libkrb5-3",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-5730"
+    },
+    {
+     "FixedVersion": "2.4.44+dfsg-5+deb9u7",
+     "InstalledVersion": "2.4.44+dfsg-5+deb9u2",
+     "PkgID": "libldap-2.4-2@2.4.44+dfsg-5+deb9u2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libldap-2.4-2@2.4.44%2Bdfsg-5%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "ebe48f41a291d770"
+     },
+     "PkgName": "libldap-2.4-2",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-36226"
+    },
+    {
+     "FixedVersion": "10.1.37-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "libmariadbclient18@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmariadbclient18@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f0af80479c94b3e9"
+     },
+     "PkgName": "libmariadbclient18",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-2562"
+    },
+    {
+     "FixedVersion": "10.1.41-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "libmariadbclient18@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmariadbclient18@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f0af80479c94b3e9"
+     },
+     "PkgName": "libmariadbclient18",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-2627"
+    },
+    {
+     "FixedVersion": "10.1.45-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "libmariadbclient18@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmariadbclient18@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f0af80479c94b3e9"
+     },
+     "PkgName": "libmariadbclient18",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-2752"
+    },
+    {
+     "InstalledVersion": "2.29.2-1+deb9u1",
+     "PkgID": "libmount1@2.29.2-1+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.29.2-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "78b233e388c7b9cb"
+     },
+     "PkgName": "libmount1",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2021-37600"
+    },
+    {
+     "FixedVersion": "3.16.2-5+deb9u2",
+     "InstalledVersion": "3.16.2-5+deb9u1",
+     "PkgID": "libsqlite3-0@3.16.2-5+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsqlite3-0@3.16.2-5%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "4ca1df2fe1be87c8"
+     },
+     "PkgName": "libsqlite3-0",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-5827"
+    },
+    {
+     "InstalledVersion": "1.1.0f-3+deb9u2",
+     "PkgID": "libssl1.1@1.1.0f-3+deb9u2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libssl1.1@1.1.0f-3%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "8c6038d219977b2e"
+     },
+     "PkgName": "libssl1.1",
+     "Severity": "MEDIUM",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2021-4160"
+    },
+    {
+     "FixedVersion": "4.0.8-2+deb9u7",
+     "InstalledVersion": "4.0.8-2+deb9u2",
+     "PkgID": "libtiff5@4.0.8-2+deb9u2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libtiff5@4.0.8-2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "b6c463e56b857d8f"
+     },
+     "PkgName": "libtiff5",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-19131"
+    },
+    {
+     "FixedVersion": "2:1.6.4-3+deb9u3",
+     "InstalledVersion": "2:1.6.4-3",
+     "PkgID": "libx11-6@2:1.6.4-3",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libx11-6@1.6.4-3?arch=amd64&distro=debian-9.5&epoch=2",
+      "UID": "6f9ededefe19a8f1"
+     },
+     "PkgName": "libx11-6",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14363"
+    },
+    {
+     "FixedVersion": "2:1.6.4-3+deb9u1",
+     "InstalledVersion": "2:1.6.4-3",
+     "PkgID": "libx11-data@2:1.6.4-3",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libx11-data@1.6.4-3?arch=all&distro=debian-9.5&epoch=2",
+      "UID": "4b215ee2a96bfec7"
+     },
+     "PkgName": "libx11-data",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-14600"
+    },
+    {
+     "FixedVersion": "2.9.4+dfsg1-2.2+deb9u5",
+     "InstalledVersion": "2.9.4+dfsg1-2.2+deb9u2",
+     "PkgID": "libxml2@2.9.4+dfsg1-2.2+deb9u2",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libxml2@2.9.4%2Bdfsg1-2.2%2Bdeb9u2?arch=amd64&distro=debian-9.5",
+      "UID": "546dbe7b90271639"
+     },
+     "PkgName": "libxml2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-3541"
+    },
+    {
+     "FixedVersion": "10.1.37-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-client-10.1@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-client-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "ed74de380e193012"
+     },
+     "PkgName": "mariadb-client-10.1",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-3064"
+    },
+    {
+     "FixedVersion": "10.1.38-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-client-10.1@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-client-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "ed74de380e193012"
+     },
+     "PkgName": "mariadb-client-10.1",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-2537"
+    },
+    {
+     "FixedVersion": "10.1.37-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-client-core-10.1@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-client-core-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f20b7a77f9643f4e"
+     },
+     "PkgName": "mariadb-client-core-10.1",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-2640"
+    },
+    {
+     "FixedVersion": "10.1.41-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-common@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-common@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "cdba4ef22910144"
+     },
+     "PkgName": "mariadb-common",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-2627"
+    },
+    {
+     "FixedVersion": "10.1.37-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-server@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-server@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "4030ca4690e5a5b"
+     },
+     "PkgName": "mariadb-server",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-2755"
+    },
+    {
+     "FixedVersion": "10.1.37-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-server@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-server@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "4030ca4690e5a5b"
+     },
+     "PkgName": "mariadb-server",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-2817"
+    },
+    {
+     "FixedVersion": "10.1.48-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-server@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-server@10.1.26-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "4030ca4690e5a5b"
+     },
+     "PkgName": "mariadb-server",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-14812"
+    },
+    {
+     "FixedVersion": "10.1.41-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-server-10.1@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-server-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "d1c4c7bd9d36a85d"
+     },
+     "PkgName": "mariadb-server-10.1",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-2805"
+    },
+    {
+     "FixedVersion": "10.1.38-0+deb9u1",
+     "InstalledVersion": "10.1.26-0+deb9u1",
+     "PkgID": "mariadb-server-core-10.1@10.1.26-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mariadb-server-core-10.1@10.1.26-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "99704b6b840d9009"
+     },
+     "PkgName": "mariadb-server-core-10.1",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-2537"
+    },
+    {
+     "FixedVersion": "5.24.1-3+deb9u7",
+     "InstalledVersion": "5.24.1-3+deb9u4",
+     "PkgID": "perl-modules-5.24@5.24.1-3+deb9u4",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-modules-5.24@5.24.1-3%2Bdeb9u4?arch=all&distro=debian-9.5",
+      "UID": "21741a245f512e04"
+     },
+     "PkgName": "perl-modules-5.24",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-10878"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0@7.0.30-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "81080fa87bf8af0b"
+     },
+     "PkgName": "php7.0",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7062"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u7",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0@7.0.30-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "81080fa87bf8af0b"
+     },
+     "PkgName": "php7.0",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-11045"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u9",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0@7.0.30-0%2Bdeb9u1?arch=all&distro=debian-9.5",
+      "UID": "81080fa87bf8af0b"
+     },
+     "PkgName": "php7.0",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7068"
+    },
+    {
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-cli@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-cli@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8960e2a6d06dc715"
+     },
+     "PkgName": "php7.0-cli",
+     "Severity": "CRITICAL",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2017-8923"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u5",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-cli@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-cli@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8960e2a6d06dc715"
+     },
+     "PkgName": "php7.0-cli",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-11041"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u3",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-cli@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-cli@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8960e2a6d06dc715"
+     },
+     "PkgName": "php7.0-cli",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-9675"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-cli@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-cli@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8960e2a6d06dc715"
+     },
+     "PkgName": "php7.0-cli",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7062"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-common@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-common@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "f9e9ab30b9724c2"
+     },
+     "PkgName": "php7.0-common",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7064"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u2",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-gd@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-gd@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "3c6d88ef0415bc16"
+     },
+     "PkgName": "php7.0-gd",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-9020"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u2",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-gd@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-gd@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "3c6d88ef0415bc16"
+     },
+     "PkgName": "php7.0-gd",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-9022"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u3",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-mysql@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-mysql@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "17883f98ea3e8466"
+     },
+     "PkgName": "php7.0-mysql",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-9640"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u7",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-mysql@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-mysql@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "17883f98ea3e8466"
+     },
+     "PkgName": "php7.0-mysql",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-11046"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-opcache@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-opcache@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "9145475a6af27c93"
+     },
+     "PkgName": "php7.0-opcache",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-11048"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u8",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-pgsql@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-pgsql@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "8c226abbafb17b25"
+     },
+     "PkgName": "php7.0-pgsql",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7066"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u9",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-readline@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-readline@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "863fe3470471d473"
+     },
+     "PkgName": "php7.0-readline",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7068"
+    },
+    {
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-xml@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-xml@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "75c3e20c004ee1ae"
+     },
+     "PkgName": "php7.0-xml",
+     "Severity": "HIGH",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2017-7189"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u1",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-xml@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-xml@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "75c3e20c004ee1ae"
+     },
+     "PkgName": "php7.0-xml",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2018-19518"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u10",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-xml@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-xml@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "75c3e20c004ee1ae"
+     },
+     "PkgName": "php7.0-xml",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2020-7070"
+    },
+    {
+     "FixedVersion": "7.0.33-0+deb9u11",
+     "InstalledVersion": "7.0.30-0+deb9u1",
+     "PkgID": "php7.0-xml@7.0.30-0+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/php7.0-xml@7.0.30-0%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "75c3e20c004ee1ae"
+     },
+     "PkgName": "php7.0-xml",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-21704"
+    },
+    {
+     "FixedVersion": "3.1.2-1+deb9u2",
+     "InstalledVersion": "3.1.2-1+deb9u1",
+     "PkgID": "rsync@3.1.2-1+deb9u1",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/rsync@3.1.2-1%2Bdeb9u1?arch=amd64&distro=debian-9.5",
+      "UID": "29f0f21cbdac2c37"
+     },
+     "PkgName": "rsync",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2016-9843"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

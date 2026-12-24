@@ -1,0 +1,77 @@
+{
+  "schema": "priority-vs-source/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": {
+    "run_id": "run-1",
+    "rule_version": "0.1b",
+    "started_at": "2099-01-02T03:04:05Z"
+  },
+  "long_sla_days": 60,
+  "tiers": {
+    "ACT_NOW": {
+      "findings": 0,
+      "cves": 0,
+      "assets": 0,
+      "no_source_data": 0,
+      "medium_or_low": 0,
+      "not_breached": 0,
+      "long_sla": 0,
+      "status_not_affected": 0,
+      "status_no_fix": 0,
+      "urgent_at_source": 0,
+      "sla_breached": 0,
+      "as_urgent": 0,
+      "less_urgent": 0
+    },
+    "ACT_SOON": {
+      "findings": 5,
+      "cves": 5,
+      "assets": 1,
+      "no_source_data": 0,
+      "medium_or_low": 2,
+      "not_breached": 0,
+      "long_sla": 0,
+      "status_not_affected": 0,
+      "status_no_fix": 0,
+      "urgent_at_source": 3,
+      "sla_breached": 0,
+      "as_urgent": 3,
+      "less_urgent": 0
+    },
+    "TRACK": {
+      "findings": 0,
+      "cves": 0,
+      "assets": 0,
+      "no_source_data": 0,
+      "medium_or_low": 0,
+      "not_breached": 0,
+      "long_sla": 0,
+      "status_not_affected": 0,
+      "status_no_fix": 0,
+      "urgent_at_source": 0,
+      "sla_breached": 0,
+      "as_urgent": 0,
+      "less_urgent": 0
+    },
+    "DEFER": {
+      "findings": 0,
+      "cves": 0,
+      "assets": 0,
+      "no_source_data": 0,
+      "medium_or_low": 0,
+      "not_breached": 0,
+      "long_sla": 0,
+      "status_not_affected": 0,
+      "status_no_fix": 0,
+      "urgent_at_source": 0,
+      "sla_breached": 0,
+      "as_urgent": 0,
+      "less_urgent": 0
+    }
+  }
+}

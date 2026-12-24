@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Credentialed Linux Audit</policyName></Policy>
+<Report name="synthetic ubuntu host">
+<ReportHost name="host-001.example.test">
+<HostProperties>
+<tag name="host-fqdn">host-001.example.test</tag>
+<tag name="operating-system">Linux Kernel 5.15.0-91-generic on Ubuntu 22.04</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900201" pluginName="Example USN: libexpat1" pluginFamily="Ubuntu Local Security Checks">
+<cve>CVE-2099-0001</cve>
+<plugin_output>
+Remote package installed : libexpat1_2.4.7-1ubuntu0.2
+Should be                : libexpat1_2.4.7-1ubuntu0.3
+</plugin_output>
+</ReportItem>
+</ReportHost>
+<ReportHost name="host-002.example.test">
+<HostProperties>
+<tag name="host-fqdn">host-002.example.test</tag>
+<tag name="operating-system">Ubuntu</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900201" pluginName="Example USN: libexpat1" pluginFamily="Ubuntu Local Security Checks">
+<cve>CVE-2099-0001</cve>
+<plugin_output>
+Remote package installed : libexpat1_2.4.7-1ubuntu0.2
+Should be                : libexpat1_2.4.7-1ubuntu0.3
+</plugin_output>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

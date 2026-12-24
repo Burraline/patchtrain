@@ -1,0 +1,41 @@
+{
+  "schema": "context-coverage/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2026-12-24T07:48:09Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": null,
+  "total_assets": 1,
+  "total_findings": 5,
+  "rules_loaded": true,
+  "coverage": [
+    {
+      "field": "exposure",
+      "known_assets": 1,
+      "unknown_assets": 0,
+      "known_findings": 5,
+      "unknown_findings": 0,
+      "partly_unknown_assets": 0
+    },
+    {
+      "field": "environment",
+      "known_assets": 1,
+      "unknown_assets": 0,
+      "known_findings": 5,
+      "unknown_findings": 0,
+      "partly_unknown_assets": 0
+    },
+    {
+      "field": "owner",
+      "known_assets": 1,
+      "unknown_assets": 0,
+      "known_findings": 5,
+      "unknown_findings": 0,
+      "partly_unknown_assets": 0
+    }
+  ],
+  "suggestions": [],
+  "skipped_provider_ids": 0
+}

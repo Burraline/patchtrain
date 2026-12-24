@@ -1,0 +1,2164 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "pyyaml",
+    "purl": "pkg:pypi/pyyaml@5.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "5.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2019-20477"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "5.2"
+     ]
+    },
+    "id": "GHSA-3pqx-4fqf-j49f",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pyyaml",
+    "purl": "pkg:pypi/pyyaml@5.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "5.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2019-20477"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "5.2"
+     ]
+    },
+    "id": "GHSA-3pqx-4fqf-j49f",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "sqlparse",
+    "purl": "pkg:pypi/sqlparse@0.3.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "0.3.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-4340"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0.5.0"
+     ]
+    },
+    "id": "GHSA-2m57-hf25-phgg",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-34069"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.3"
+     ]
+    },
+    "id": "GHSA-2g68-c3qc-8985",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-34069"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.3"
+     ]
+    },
+    "id": "GHSA-2g68-c3qc-8985",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@3.2.18",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.2.18"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-31047"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.2.19"
+     ]
+    },
+    "id": "GHSA-r3xc-prgr-mg9p",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@4.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-31047"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.2.1"
+     ]
+    },
+    "id": "GHSA-r3xc-prgr-mg9p",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@8.0.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "8.0.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2020-35653"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "8.1.0"
+     ]
+    },
+    "id": "GHSA-f5g8-5qq7-938w",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "cryptography",
+    "purl": "pkg:pypi/cryptography@39.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "39.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-0727"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "42.0.2"
+     ]
+    },
+    "id": "GHSA-9v9h-cgj8-h64p",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.0.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-30861"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.5"
+     ]
+    },
+    "id": "GHSA-m2qf-hxjv-5gpq",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@4.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-41164"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.2.5"
+     ]
+    },
+    "id": "GHSA-7h4p-27mh-hmrw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.3.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-46136"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.8"
+     ]
+    },
+    "id": "GHSA-hrfv-mqp8-q5rw",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-49767"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.6"
+     ]
+    },
+    "id": "GHSA-q34m-jh98-gwm2",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@4.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-33034"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.2.30"
+     ]
+    },
+    "id": "GHSA-933h-hp56-hf7m",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "urllib3",
+    "purl": "pkg:pypi/urllib3@1.26.9",
+    "type": "python",
+    "upstreams": [],
+    "version": "1.26.9"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-66471"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.6.0"
+     ]
+    },
+    "id": "GHSA-2xpw-w6gg-jr37",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@12.1.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "12.1.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-112390"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "13.0.0"
+     ]
+    },
+    "id": "GHSA-22hg-r758-rrw9",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22195"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-h5c8-rqwp-cp95",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@12.1.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "12.1.0"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "13.0.0"
+     ]
+    },
+    "id": "CVE-2026-112390",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@8.0.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "8.0.0"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "13.0.0"
+     ]
+    },
+    "id": "CVE-2026-112391",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@3.2.18",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.2.18"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-45231"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.2.16"
+     ]
+    },
+    "id": "GHSA-rrqc-c2jx-6jgv",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@4.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-45231"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.2.16"
+     ]
+    },
+    "id": "GHSA-rrqc-c2jx-6jgv",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27199"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.6"
+     ]
+    },
+    "id": "GHSA-29vq-49wr-vm6x",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@8.0.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "8.0.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-112391"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "13.0.0"
+     ]
+    },
+    "id": "GHSA-254f-3936-288h",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "black",
+    "purl": "pkg:pypi/black@26.1.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "26.1.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-114134"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "26.10.1"
+     ]
+    },
+    "id": "GHSA-cg8m-r9f2-5wm2",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@8.0.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "8.0.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-54060"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "12.3.0"
+     ]
+    },
+    "id": "GHSA-5x94-69rx-g8h2",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "certifi",
+    "purl": "pkg:pypi/certifi@2022.12.7",
+    "type": "python",
+    "upstreams": [],
+    "version": "2022.12.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-39689"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2024.7.4"
+     ]
+    },
+    "id": "GHSA-248v-346w-9cwc",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pyjwt",
+    "purl": "pkg:pypi/pyjwt@2.8.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.8.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-101917"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.14.0"
+     ]
+    },
+    "id": "GHSA-2gx3-rcp4-g85q",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.2.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-102598"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.9"
+     ]
+    },
+    "id": "GHSA-g6x2-hccm-hh4m",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.2.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-102598"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.9"
+     ]
+    },
+    "id": "GHSA-g6x2-hccm-hh4m",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jinja2",
+    "purl": "pkg:pypi/jinja2@3.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-56201"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.5"
+     ]
+    },
+    "id": "GHSA-gmj6-6f8f-6699",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pyjwt",
+    "purl": "pkg:pypi/pyjwt@2.4.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.4.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-102271"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.14.0"
+     ]
+    },
+    "id": "GHSA-p4g4-x82p-q773",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.1",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.0.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.0.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.1.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.2.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "werkzeug",
+    "purl": "pkg:pypi/werkzeug@2.2.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-23934"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.2.3"
+     ]
+    },
+    "id": "GHSA-px8h-6qxv-m22q",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.2.5",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.2.5",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.2.5",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.2.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@2.3.3",
+    "type": "python",
+    "upstreams": [],
+    "version": "2.3.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@3.0.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "flask",
+    "purl": "pkg:pypi/flask@3.0.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.0.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-27205"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-68rp-wp8r-4726",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@3.2.18",
+    "type": "python",
+    "upstreams": [],
+    "version": "3.2.18"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-48588"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "5.2.16"
+     ]
+    },
+    "id": "GHSA-3h9f-r86x-qvjx",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "django",
+    "purl": "pkg:pypi/django@4.2",
+    "type": "python",
+    "upstreams": [],
+    "version": "4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-6873"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "5.2.15"
+     ]
+    },
+    "id": "GHSA-h7pc-vwp9-298g",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@12.1.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "12.1.0"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "12.2.0"
+     ]
+    },
+    "id": "CVE-2026-42309",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "pillow",
+    "purl": "pkg:pypi/pillow@12.1.0",
+    "type": "python",
+    "upstreams": [],
+    "version": "12.1.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-42309"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "12.2.0"
+     ]
+    },
+    "id": "GHSA-5xmw-vc9v-4wf2",
+    "severity": "Medium"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "",
+  "version": ""
+ },
+ "source": {
+  "target": "/benchmark/pygoat",
+  "type": "directory"
+ }
+}

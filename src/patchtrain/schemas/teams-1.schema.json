@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/teams-1.schema.json",
+  "title": "Patchtrain teams document, teams/1",
+  "description": "Printed by teams --format json (spec row OS-D13). Counts only. Warning TEAMS_FILE_NOT_USED when the run did not use this teams file, and UNKNOWN_DOMAINS when unknown_domains is not empty. When status is error, run is null and the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/run"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "teams/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "groups",
+        "unknown_domains"
+      ],
+      "properties": {
+        "groups": {
+          "description": "One entry per team and domain with a finding, a zero entry for a team with none, then the reserved owners and the rest.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "team",
+              "domain",
+              "actions",
+              "findings",
+              "act_now"
+            ],
+            "properties": {
+              "team": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "findings": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "act_now": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unknown_domains": {
+          "description": "Stored domains the domain table in use does not have, sorted.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

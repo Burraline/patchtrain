@@ -1,0 +1,572 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "minimatch",
+    "purl": "pkg:npm/minimatch@3.0.4",
+    "type": "npm",
+    "upstreams": [],
+    "version": "3.0.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-3517"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.5"
+     ]
+    },
+    "id": "GHSA-f8q6-p94x-37v3",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "lodash",
+    "purl": "pkg:npm/lodash@4.17.21",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.17.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-4800"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.18.0"
+     ]
+    },
+    "id": "GHSA-r5fr-rjxr-66jc",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "lodash",
+    "purl": "pkg:npm/lodash@2.4.2",
+    "type": "npm",
+    "upstreams": [],
+    "version": "2.4.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2018-16487"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.17.11"
+     ]
+    },
+    "id": "GHSA-4xc9-xhrj-v574",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "engine.io",
+    "purl": "pkg:npm/engine.io@4.1.2",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-137200"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.6.12"
+     ]
+    },
+    "id": "GHSA-v775-f652-7rv6",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl1.1",
+    "purl": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6&upstream=openssl",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "1.1.1n-0+deb11u4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-28390"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.1.1w-0+deb11u7"
+     ]
+    },
+    "id": "CVE-2026-28390",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "ws",
+    "purl": "pkg:npm/ws@7.4.6",
+    "type": "npm",
+    "upstreams": [],
+    "version": "7.4.6"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-48779"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "7.5.11"
+     ]
+    },
+    "id": "GHSA-96hv-2xvq-fx4p",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "multer",
+    "purl": "pkg:npm/multer@1.4.5-lts.1",
+    "type": "npm",
+    "upstreams": [],
+    "version": "1.4.5-lts.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-7338"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.0.2"
+     ]
+    },
+    "id": "GHSA-fjgf-rc76-4x9p",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@4.4.19",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.4.19"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-140230"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "8.0.0"
+     ]
+    },
+    "id": "GHSA-xm6h-2993-3ch9",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@4.4.19",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.4.19"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-28863"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.2.1"
+     ]
+    },
+    "id": "GHSA-f5x3-32g6-xq36",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@6.1.15",
+    "type": "npm",
+    "upstreams": [],
+    "version": "6.1.15"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-28863"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.2.1"
+     ]
+    },
+    "id": "GHSA-f5x3-32g6-xq36",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "minimatch",
+    "purl": "pkg:npm/minimatch@3.0.5",
+    "type": "npm",
+    "upstreams": [],
+    "version": "3.0.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-26996"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-3ppc-4f35-3m26",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "minimatch",
+    "purl": "pkg:npm/minimatch@3.0.8",
+    "type": "npm",
+    "upstreams": [],
+    "version": "3.0.8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-26996"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-3ppc-4f35-3m26",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "minimatch",
+    "purl": "pkg:npm/minimatch@3.1.2",
+    "type": "npm",
+    "upstreams": [],
+    "version": "3.1.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-26996"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.1.3"
+     ]
+    },
+    "id": "GHSA-3ppc-4f35-3m26",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "minimatch",
+    "purl": "pkg:npm/minimatch@5.1.6",
+    "type": "npm",
+    "upstreams": [],
+    "version": "5.1.6"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-26996"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "5.1.7"
+     ]
+    },
+    "id": "GHSA-3ppc-4f35-3m26",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "decompress",
+    "purl": "pkg:npm/decompress@4.2.1",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.2.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-53486"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-mp2f-45pm-3cg9",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@6.1.15",
+    "type": "npm",
+    "upstreams": [],
+    "version": "6.1.15"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-26960"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "7.5.8"
+     ]
+    },
+    "id": "GHSA-83g3-92jg-28cx",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "proxy-addr",
+    "purl": "pkg:npm/proxy-addr@2.0.7",
+    "type": "npm",
+    "upstreams": [],
+    "version": "2.0.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-90711"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.0.8"
+     ]
+    },
+    "id": "GHSA-jqcg-44mw-7w3h",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "decode-uri-component",
+    "purl": "pkg:npm/decode-uri-component@0.2.2",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.2.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-45822"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0.5.0"
+     ]
+    },
+    "id": "GHSA-vcc3-ghjq-m6fr",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "@xmldom/xmldom",
+    "purl": "pkg:npm/%40xmldom/xmldom@0.8.7",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.8.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-83611"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0.8.15"
+     ]
+    },
+    "id": "GHSA-6h8r-xr42-gp59",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "vm2",
+    "purl": "pkg:npm/vm2@3.9.17",
+    "type": "npm",
+    "upstreams": [],
+    "version": "3.9.17"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-92933"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.11.8"
+     ]
+    },
+    "id": "GHSA-r273-hxvj-fxhp",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc6",
+    "purl": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u5?arch=amd64&distro=debian-11.6&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.31-13+deb11u5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2010-4756"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2010-4756",
+    "severity": "Negligible"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@6.1.15",
+    "type": "npm",
+    "upstreams": [],
+    "version": "6.1.15"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-53655"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "7.5.16"
+     ]
+    },
+    "id": "GHSA-vmf3-w455-68vh",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "monorepo-symlink-test",
+    "purl": "pkg:npm/monorepo-symlink-test@0.0.0",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.0.0"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-2jcg-qqmg-46q6",
+    "severity": "Critical"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "debian",
+  "version": "11.6"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:178d89b55c46ae8b4167ddb28ce52ab4284ebce0766575c3943367ff09e27c97",
+   "repoDigests": [
+    "index.docker.io/bkimminich/juice-shop@sha256:fe8cecfec60f7856a02b52072c879b1baf73f5a97faafdeb12ed9e8eaccc0c3d"
+   ],
+   "userInput": "bkimminich/juice-shop:v15.0.0"
+  },
+  "type": "image"
+ }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "coverage-review/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-02-11T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": null,
+  "stale_days": 30,
+  "needs_review": [
+    {
+      "finding_id": "c45f92c6-42d7-5822-a658-7d6a16f5f78d",
+      "status": "open",
+      "stale": true,
+      "days_unobserved": 40,
+      "last_observed_at": "2099-01-02T03:04:05Z",
+      "advisory": "CVE-2099-30001",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "reason": null,
+      "title": "Synthetic flaw in openssl-libs"
+    },
+    {
+      "finding_id": "edb6ef27-4683-52fa-824b-942736d83083",
+      "status": "open",
+      "stale": true,
+      "days_unobserved": 40,
+      "last_observed_at": "2099-01-02T03:04:05Z",
+      "advisory": "CVE-2099-30002",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "reason": null,
+      "title": "Synthetic flaw in glibc"
+    },
+    {
+      "finding_id": "8539bcbd-e60d-5b36-b8a5-6c3f8b4b8fb7",
+      "status": "open",
+      "stale": true,
+      "days_unobserved": 40,
+      "last_observed_at": "2099-01-02T03:04:05Z",
+      "advisory": "CVE-2099-30003",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "reason": null,
+      "title": "Synthetic flaw in kernel-headers"
+    },
+    {
+      "finding_id": "c3ded03f-6880-5b76-bbbb-8c55a48f9e91",
+      "status": "open",
+      "stale": true,
+      "days_unobserved": 40,
+      "last_observed_at": "2099-01-02T03:04:05Z",
+      "advisory": "CVE-2099-30004",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "reason": null,
+      "title": "Synthetic flaw in example-lib"
+    },
+    {
+      "finding_id": "d9624818-2d07-5841-82a7-c37b3ab416c6",
+      "status": "open",
+      "stale": true,
+      "days_unobserved": 40,
+      "last_observed_at": "2099-01-02T03:04:05Z",
+      "advisory": "GHSA-2099-aaaa-bbbb",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "reason": null,
+      "title": "Synthetic flaw in left-example"
+    }
+  ],
+  "assumed_closures": []
+}

@@ -1,0 +1,16 @@
+# Owners for the v0.2a acceptance fixtures. Precedence (spec V2-D6):
+# asset_overrides, asset_ownership_rules, domain_owners, ecosystem_owners.
+asset_overrides:
+  - fqdn: web-02.example.test
+    owner: override-team
+asset_ownership_rules:
+  - name: Billing application
+    match_application: billing
+    owner: billing-team
+  - name: Example firewall
+    match_cpe: "cpe:/o:acme:fwos"
+    owner: appliance-ops
+domain_owners:
+  os_package: linux-platform
+  installed_software: endpoint-ops
+  application_dependency: app-platform

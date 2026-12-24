@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Quirks</policyName></Policy>
+<Report name="odd values">
+<ReportHost name="host-003">
+<HostProperties>
+<tag name="host-ip">198.51.100.7</tag>
+<tag name="netbios-name">HOST-003</tag>
+</HostProperties>
+<ReportItem port="0" severity="3" pluginID="900006" pluginName="Bad score and bad CVE text" pluginFamily="General">
+<cve>not-a-cve</cve>
+<cve>CVE-2099-10006</cve>
+<cvss3_base_score>abc</cvss3_base_score>
+<cvss_base_score>11.5</cvss_base_score>
+</ReportItem>
+<ReportItem port="0" severity="x" pluginID="900007" pluginName="Bad severity" pluginFamily="General">
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

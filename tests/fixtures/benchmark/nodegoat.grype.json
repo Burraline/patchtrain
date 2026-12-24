@@ -1,0 +1,232 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "set-value",
+    "purl": "pkg:npm/set-value@0.4.3",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.4.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2019-10747"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.0.1"
+     ]
+    },
+    "id": "GHSA-4g88-fppr-53pp",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "marked",
+    "purl": "pkg:npm/marked@0.3.5",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.3.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-21680"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "4.0.10"
+     ]
+    },
+    "id": "GHSA-rrrm-qjm4-v8hf",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "uglify-js",
+    "purl": "pkg:npm/uglify-js@2.4.24",
+    "type": "npm",
+    "upstreams": [],
+    "version": "2.4.24"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2015-8858"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.6.0"
+     ]
+    },
+    "id": "GHSA-c9f4-xj24-8jqx",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "set-value",
+    "purl": "pkg:npm/set-value@2.0.0",
+    "type": "npm",
+    "upstreams": [],
+    "version": "2.0.0"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-23440"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.0.1"
+     ]
+    },
+    "id": "GHSA-4jqc-8m5r-9rpr",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "path-to-regexp",
+    "purl": "pkg:npm/path-to-regexp@0.1.7",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.1.7"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-45296"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0.1.10"
+     ]
+    },
+    "id": "GHSA-9wv6-86v2-598j",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "ms",
+    "purl": "pkg:npm/ms@0.7.1",
+    "type": "npm",
+    "upstreams": [],
+    "version": "0.7.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2017-20162"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.0.0"
+     ]
+    },
+    "id": "GHSA-w9mr-4mfr-499f",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "tar",
+    "purl": "pkg:npm/tar@4.4.8",
+    "type": "npm",
+    "upstreams": [],
+    "version": "4.4.8"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-140231"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "8.0.0"
+     ]
+    },
+    "id": "GHSA-9hmx-4f52-v64x",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "qs",
+    "purl": "pkg:npm/qs@6.5.2",
+    "type": "npm",
+    "upstreams": [],
+    "version": "6.5.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-82417"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.16.0"
+     ]
+    },
+    "id": "GHSA-4mjr-xmp4-gh2g",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "body-parser",
+    "purl": "pkg:npm/body-parser@1.18.3",
+    "type": "npm",
+    "upstreams": [],
+    "version": "1.18.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-12590"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.20.6"
+     ]
+    },
+    "id": "GHSA-v422-hmwv-36x6",
+    "severity": "Low"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "",
+  "version": ""
+ },
+ "source": {
+  "target": "/benchmark/nodegoat",
+  "type": "directory"
+ }
+}

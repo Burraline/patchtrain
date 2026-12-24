@@ -1,0 +1,7 @@
+HostName,CveId,Finding ID,ProductVendor,ProductName,ProductVersion,V_Name,CvssV3,Application,Severity,SLA,Breached
+web-01.example.test,CVE-2099-10001,,Example Corp,Widget,1.0,Widget flaw,9.8,billing,High,30,No
+web-01.example.test,CVE-2099-10001,,Example Corp,Widget,2.0,Widget flaw,9.8,billing,High,30,No
+web-01.example.test,CVE-2099-10001,,Example Corp,Gadget,1.0,Gadget flaw,9.8,billing,High,30,No
+web-02.example.test,CVE-2099-10001,,Example Corp,Widget,1.0,Widget flaw,9.8,billing,High,30,No
+db-01.example.test,CVE-2099-10002,F-100,,,,Finding with no product,5.0,,Medium,90,No
+db-01.example.test,CVE-2099-10002,,,,,Row with no component and no finding ID,5.0,,Medium,90,No

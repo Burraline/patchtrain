@@ -1,0 +1,290 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "spring-webmvc",
+    "purl": "pkg:maven/org.springframework/spring-webmvc@5.3.21",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.3.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-47884"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-pc63-qcmh-9cmg",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "guava",
+    "purl": "pkg:maven/com.google.guava/guava@30.1-jre",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "30.1-jre"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-102554"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "33.7.2-android"
+     ]
+    },
+    "id": "GHSA-xxph-c9ww-hj94",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-expression",
+    "purl": "pkg:maven/org.springframework/spring-expression@5.3.21",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.3.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-41850"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-r5w3-xv2f-j59q",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-data-commons",
+    "purl": "pkg:maven/org.springframework.data/spring-data-commons@2.7.1",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.7.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-41716"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-9fw2-h3hf-293r",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jose4j",
+    "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.7.6",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "0.7.6"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-29371"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "0.9.6"
+     ]
+    },
+    "id": "GHSA-3677-xxcr-wjqv",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-context",
+    "purl": "pkg:maven/org.springframework/spring-context@5.3.21",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.3.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-22233"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-4wp7-92pw-q264",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-security-web",
+    "purl": "pkg:maven/org.springframework.security/spring-security-web@5.7.2",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.7.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-41706"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-x2r2-rvhq-2mqv",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-core",
+    "purl": "pkg:maven/org.springframework/spring-core@5.3.21",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.3.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-41848"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-659m-px2c-25wj",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-web",
+    "purl": "pkg:maven/org.springframework/spring-web@5.3.21",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.3.21"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-59281"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-549f-4rpc-3rw9",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-boot",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot@2.7.1",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.7.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-40973"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-wwpq-f5c3-7hvx",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-security-core",
+    "purl": "pkg:maven/org.springframework.security/spring-security-core@5.7.2",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "5.7.2"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-22746"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-vxf7-qj7q-83fh",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-boot-autoconfigure",
+    "purl": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.7.1",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.7.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-41001"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-ggg2-9786-hwc8",
+    "severity": "Medium"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "ubuntu",
+  "version": "20.04"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:04bbe69252ca98cdeb72f4c4f2bfbf4b3bc5b614a5d21eb22f4af360030eba3c",
+   "repoDigests": [
+    "index.docker.io/webgoat/webgoat@sha256:2775102b8186df1656f8a69cfb7a6bf6c77b43a25fa0accd6d44e6ae04c8d3b7"
+   ],
+   "userInput": "webgoat/webgoat:v2023.4"
+  },
+  "type": "image"
+ }
+}

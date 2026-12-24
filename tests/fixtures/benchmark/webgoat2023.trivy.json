@@ -1,0 +1,1011 @@
+{
+ "ArtifactName": "webgoat/webgoat:v2023.4",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:04bbe69252ca98cdeb72f4c4f2bfbf4b3bc5b614a5d21eb22f4af360030eba3c",
+  "OS": {
+   "EOSL": true,
+   "Family": "ubuntu",
+   "Name": "20.04"
+  },
+  "RepoDigests": [
+   "webgoat/webgoat@sha256:2775102b8186df1656f8a69cfb7a6bf6c77b43a25fa0accd6d44e6ae04c8d3b7"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/antlr/antlr@2.7.7",
+      "UID": "e9175221bd0793b7"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/cglib/cglib-nodep@2.2",
+      "UID": "8a2f0e3051beb9d4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/ch.qos.logback/logback-classic@1.2.11",
+      "UID": "20b67dc6f6396aa5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/ch.qos.logback/logback-core@1.2.11",
+      "UID": "f30beb37a8fd3d14"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.beust/jcommander@1.81",
+      "UID": "f9d080a9bb6d056e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.13.3",
+      "UID": "4f8b21a365bd5f23"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.3",
+      "UID": "e5b17f83305004cd"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.3",
+      "UID": "382495fae73bd008"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.13.3",
+      "UID": "bd05a7c213dc876d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.13.3",
+      "UID": "ccf47c9c9932b835"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml.jackson.module/jackson-module-parameter-names@2.13.3",
+      "UID": "5a5539d05872c8d1"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.fasterxml/classmate@1.5.1",
+      "UID": "b054c5db967a8a0e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jffi@1.3.9",
+      "UID": "d78f7ea33c5ec20b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jffi@1.3.9",
+      "UID": "c0b9e7137699bda9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-a64asm@1.0.0",
+      "UID": "2aa0804bcf8adc09"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-constants@0.10.3",
+      "UID": "e43a6af4e4f393bc"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-enxio@0.32.13",
+      "UID": "efed691e74c4da3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-ffi@2.2.11",
+      "UID": "f5fc69e3470099ed"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-netdb@1.2.0",
+      "UID": "801964111a978088"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-posix@3.1.15",
+      "UID": "ecf5cb73e62f1c95"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-unixsocket@0.38.17",
+      "UID": "c86a46e89ddc9f0f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.github.jnr/jnr-x86asm@1.0.2",
+      "UID": "72abe15fe7179fb4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "UID": "895bd0b7b07afe7b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.errorprone/error_prone_annotations@2.3.4",
+      "UID": "d997a90f3a110868"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.guava/failureaccess@1.0.1",
+      "UID": "36cdf7175ae3c978"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.guava/guava@30.1-jre",
+      "UID": "910368ff57ce5a98"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "UID": "bbd91b00835f1d08"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.google.j2objc/j2objc-annotations@1.3",
+      "UID": "3eaf3aa2980341e6"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.headius/backport9@1.12",
+      "UID": "ed68de3b2923ff91"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.headius/invokebinder@1.12",
+      "UID": "496046d3d2519a86"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.headius/options@1.6",
+      "UID": "203c2afe37ec3d2c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.jcraft/jzlib@1.1.3",
+      "UID": "bd18093914115e84"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.nulab-inc/zxcvbn@1.5.2",
+      "UID": "a8834e5e589b8c5d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.sun.activation/jakarta.activation@1.2.2",
+      "UID": "d9dc233a97e1f088"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.12",
+      "UID": "8bf7a8d450c43d80"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+      "UID": "91bcc58ed0ea547c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/com.zaxxer/HikariCP@4.0.3",
+      "UID": "4e0f3634e1579367"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/commons-io/commons-io@2.6",
+      "UID": "71d22471cbfe0c5a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/io.jsonwebtoken/jjwt@0.9.1",
+      "UID": "dc5356821bc29de8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/io.micrometer/micrometer-core@1.9.1",
+      "UID": "befa31be403d10ae"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/io.undertow/undertow-core@2.2.18.Final",
+      "UID": "c15f0f47b395644e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/io.undertow/undertow-servlet@2.2.18.Final",
+      "UID": "8e815640e9cbea2c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/io.undertow/undertow-websockets-jsr@2.2.18.Final",
+      "UID": "bbacd0c315e18bb4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.annotation/jakarta.annotation-api@1.3.5",
+      "UID": "6fa5895902c5deb6"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.persistence/jakarta.persistence-api@2.2.3",
+      "UID": "e1fc1a305c168cbf"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.servlet/jakarta.servlet-api@4.0.4",
+      "UID": "bc339a2135435264"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.transaction/jakarta.transaction-api@1.3.3",
+      "UID": "d1df068e45ce5d3b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.validation/jakarta.validation-api@2.0.2",
+      "UID": "49217252042e1dda"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.websocket/jakarta.websocket-api@1.1.2",
+      "UID": "c9ea2f4b27633054"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.3",
+      "UID": "4fbefff53f95c989"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/javax.activation/javax.activation-api@1.2.0",
+      "UID": "7a212667b300cd76"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/javax.xml.bind/jaxb-api@2.3.1",
+      "UID": "4f42d29a5c925162"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/jline/jline@2.14.6",
+      "UID": "de888b29f207e327"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/joda-time/joda-time@2.10.10",
+      "UID": "dedfbee3c4508685"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/me.qmx.jitescript/jitescript@0.4.1",
+      "UID": "35e62375bf0f9d9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/net.bytebuddy/byte-buddy@1.12.11",
+      "UID": "91b0aaaba6916a7a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.commons/commons-exec@1.3",
+      "UID": "bce6e4301f1766fe"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.commons/commons-lang3@3.12.0",
+      "UID": "b5b8f5971cd09f7"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "UID": "2a02291814df1bc"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.logging.log4j/log4j-api@2.17.2",
+      "UID": "4384294dee1ca2ff"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.17.2",
+      "UID": "c48a2cefaf067d42"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@9.0.64",
+      "UID": "437f5926f9004eeb"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.asciidoctor/asciidoctorj@2.5.3",
+      "UID": "cd23a924b68da4ba"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.asciidoctor/asciidoctorj-api@2.5.3",
+      "UID": "635974c485f67b70"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.aspectj/aspectjweaver@1.9.7",
+      "UID": "381a3fc53b226cb5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.attoparser/attoparser@2.0.5.RELEASE",
+      "UID": "955316ee3262860b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.bitbucket.b_c/jose4j@0.7.6",
+      "UID": "c6cf93d3a28fabfb"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.bouncycastle/bcpkix-jdk15on@1.68",
+      "UID": "115278bfa755d794"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.68",
+      "UID": "3a1c0d83daa4c4b7"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.bouncycastle/bctls-jdk15on@1.68",
+      "UID": "bc0fb5024a0cdcf2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.checkerframework/checker-qual@3.5.0",
+      "UID": "cad75cfdfb9a20ec"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.flywaydb/flyway-core@8.5.13",
+      "UID": "41715833513efd43"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.6",
+      "UID": "1383456bd2236312"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.glassfish.jaxb/txw2@2.3.6",
+      "UID": "87e4393dc1955c8d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.hdrhistogram/HdrHistogram@2.1.12",
+      "UID": "c19b911ee34ab198"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.hibernate.validator/hibernate-validator@6.2.3.Final",
+      "UID": "2aa46006a46da8cc"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.hibernate/hibernate-commons-annotations@5.1.2.Final",
+      "UID": "ae61f3dc2dab05de"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.hibernate/hibernate-core@5.6.9.Final",
+      "UID": "7811874991bd5992"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.hsqldb/hsqldb@2.5.2",
+      "UID": "911e0c11fbeee0d3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jboss.logging/jboss-logging@3.4.3.Final",
+      "UID": "4e3ce88ba63336e8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jboss.threads/jboss-threads@3.1.0.Final",
+      "UID": "507dbbb92e733a3a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jboss.xnio/xnio-api@3.8.7.Final",
+      "UID": "618d9118fd56a616"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jboss.xnio/xnio-nio@3.8.7.Final",
+      "UID": "eb535dbb948856ca"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jboss/jandex@2.4.2.Final",
+      "UID": "ba26403764ef590a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby.jcodings/jcodings@1.0.57",
+      "UID": "47736aab9ea27574"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby.joni/joni@2.1.43",
+      "UID": "7dcf25faeb003fb1"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby/dirgra@0.3",
+      "UID": "77918635df1dc449"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby/jruby@9.3.6.0",
+      "UID": "3eb8ed967f7de199"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby/jruby-base@9.3.6.0",
+      "UID": "727270755348a14a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jruby/jruby-stdlib@9.3.6.0",
+      "UID": "90f58bd91bf91c09"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.jsoup/jsoup@1.14.3",
+      "UID": "1ce39e8f583d6204"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.latencyutils/LatencyUtils@2.0.3",
+      "UID": "64917b068174648f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.ow2.asm/asm@9.1",
+      "UID": "e15537b742bce4f2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.ow2.asm/asm-analysis@9.2",
+      "UID": "e605704be14f821e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.ow2.asm/asm-commons@9.2",
+      "UID": "d995bc090d3152df"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.ow2.asm/asm-tree@9.2",
+      "UID": "5ba16689142ced30"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.ow2.asm/asm-util@9.2",
+      "UID": "617a177959f572d9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.owasp.webgoat/webgoat@2023.4",
+      "UID": "1452655824b7838c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.projectlombok/lombok@1.18.24",
+      "UID": "ed60350d98551a97"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.slf4j/jul-to-slf4j@1.7.36",
+      "UID": "ab732a08424442c2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.slf4j/slf4j-api@1.7.36",
+      "UID": "70b45a4f9b5074f4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot@2.7.1",
+      "UID": "71f4b92735399500"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator@2.7.1",
+      "UID": "f43c8a15555e4600"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@2.7.1",
+      "UID": "38470dff0970a34b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.7.1",
+      "UID": "26056161d7b761c0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot-jarmode-layertools@2.7.1",
+      "UID": "3290c271aa8353ca"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.data/spring-data-commons@2.7.1",
+      "UID": "30d47c9222544698"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.data/spring-data-jpa@2.7.1",
+      "UID": "27251cfcdb41ad7d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-config@5.7.2",
+      "UID": "fb5150c2ce5e5db"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-core@5.7.2",
+      "UID": "bfd03e6c809358e0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-crypto@5.7.2",
+      "UID": "fdb53e58b059b483"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-web@5.7.2",
+      "UID": "3ce62ec02ecb15a3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-aop@5.3.21",
+      "UID": "fbe3ce452a52f168"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-aspects@5.3.21",
+      "UID": "1ad16df98fd95808"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-beans@5.3.21",
+      "UID": "5b3733756b9f0fb8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-context@5.3.21",
+      "UID": "100c0072c59d6264"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-core@5.3.21",
+      "UID": "ec575834a508508"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-expression@5.3.21",
+      "UID": "bd3260179cd1d68f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-jcl@5.3.21",
+      "UID": "711b16ec54e0889c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-jdbc@5.3.21",
+      "UID": "8aa3725ed187f50"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-orm@5.3.21",
+      "UID": "69fe2ac101be6ac4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-tx@5.3.21",
+      "UID": "46ec387d0d350e38"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-web@5.3.21",
+      "UID": "749bebb40e8011"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.springframework/spring-webmvc@5.3.21",
+      "UID": "a75f94c302c47e5d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.thymeleaf.extras/thymeleaf-extras-java8time@3.0.4.RELEASE",
+      "UID": "5c1c162d9ca27fca"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.thymeleaf.extras/thymeleaf-extras-springsecurity5@3.0.4.RELEASE",
+      "UID": "f0d851f0be187a2a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.thymeleaf/thymeleaf@3.0.15.RELEASE",
+      "UID": "60afa206048f51e0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.thymeleaf/thymeleaf-spring5@3.0.15.RELEASE",
+      "UID": "f4949578d47b5492"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.unbescape/unbescape@1.1.6.RELEASE",
+      "UID": "9ed8e56a6ace8dc5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.webjars/bootstrap@3.3.7",
+      "UID": "317da9f9c5ed33bc"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.webjars/jquery@3.5.1",
+      "UID": "8453ca16ab315195"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.wildfly.client/wildfly-client-config@1.0.1.Final",
+      "UID": "591843a3329c82bd"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.wildfly.common/wildfly-common@1.5.4.Final",
+      "UID": "fb729be1cd6232af"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.yaml/snakeyaml@1.28",
+      "UID": "e8a010920236396"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/org.yaml/snakeyaml@1.30",
+      "UID": "cd028489e075a70d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/rubygems/jruby-openssl@0.13.0",
+      "UID": "32cf1c18176038e0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/rubygems/jruby-readline@1.3.7",
+      "UID": "bbe16e9fe0082e22"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/xml-resolver/xml-resolver@1.2",
+      "UID": "8708631b767e4434"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/xmlpull/xmlpull@1.1.3.1",
+      "UID": "d56040aa70b2a7b1"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:maven/xpp3/xpp3_min@1.1.4c",
+      "UID": "fa08967c7e920ca5"
+     }
+    }
+   ],
+   "Target": "Java",
+   "Type": "jar",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "33.7.2-android",
+     "InstalledVersion": "30.1-jre",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/com.google.guava/guava@30.1-jre",
+      "UID": "910368ff57ce5a98"
+     },
+     "PkgName": "com.google.guava:guava",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-102554"
+    },
+    {
+     "FixedVersion": "0.9.6",
+     "InstalledVersion": "0.7.6",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.bitbucket.b_c/jose4j@0.7.6",
+      "UID": "c6cf93d3a28fabfb"
+     },
+     "PkgName": "org.bitbucket.b_c:jose4j",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-29371"
+    },
+    {
+     "FixedVersion": "4.0.6, 3.5.14",
+     "InstalledVersion": "2.7.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot@2.7.1",
+      "UID": "71f4b92735399500"
+     },
+     "PkgName": "org.springframework.boot:spring-boot",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-40973"
+    },
+    {
+     "FixedVersion": "4.0.7, 3.5.15",
+     "InstalledVersion": "2.7.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.7.1",
+      "UID": "26056161d7b761c0"
+     },
+     "PkgName": "org.springframework.boot:spring-boot-autoconfigure",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-41001"
+    },
+    {
+     "FixedVersion": "4.0.6, 3.5.12",
+     "InstalledVersion": "2.7.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework.data/spring-data-commons@2.7.1",
+      "UID": "30d47c9222544698"
+     },
+     "PkgName": "org.springframework.data:spring-data-commons",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-41716"
+    },
+    {
+     "FixedVersion": "6.5.10, 7.0.5",
+     "InstalledVersion": "5.7.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-core@5.7.2",
+      "UID": "bfd03e6c809358e0"
+     },
+     "PkgName": "org.springframework.security:spring-security-core",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-22746"
+    },
+    {
+     "FixedVersion": "7.0.6, 6.5.11",
+     "InstalledVersion": "5.7.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework.security/spring-security-web@5.7.2",
+      "UID": "3ce62ec02ecb15a3"
+     },
+     "PkgName": "org.springframework.security:spring-security-web",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-41706"
+    },
+    {
+     "FixedVersion": "6.2.7, 6.1.20",
+     "InstalledVersion": "5.3.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework/spring-context@5.3.21",
+      "UID": "100c0072c59d6264"
+     },
+     "PkgName": "org.springframework:spring-context",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-22233"
+    },
+    {
+     "FixedVersion": "7.0.8, 6.2.19",
+     "InstalledVersion": "5.3.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework/spring-core@5.3.21",
+      "UID": "ec575834a508508"
+     },
+     "PkgName": "org.springframework:spring-core",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-41848"
+    },
+    {
+     "FixedVersion": "7.0.8, 6.2.19",
+     "InstalledVersion": "5.3.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework/spring-expression@5.3.21",
+      "UID": "bd3260179cd1d68f"
+     },
+     "PkgName": "org.springframework:spring-expression",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-41850"
+    },
+    {
+     "FixedVersion": "7.0.9",
+     "InstalledVersion": "5.3.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework/spring-web@5.3.21",
+      "UID": "749bebb40e8011"
+     },
+     "PkgName": "org.springframework:spring-web",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-59281"
+    },
+    {
+     "FixedVersion": "7.0.9",
+     "InstalledVersion": "5.3.21",
+     "PkgIdentifier": {
+      "PURL": "pkg:maven/org.springframework/spring-webmvc@5.3.21",
+      "UID": "a75f94c302c47e5d"
+     },
+     "PkgName": "org.springframework:spring-webmvc",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-47884"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

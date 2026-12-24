@@ -1,0 +1,10 @@
+Actions (run run-acceptance)
+
+QUEUE          DOMAIN                  ACTIONS  CHANGES  FINDINGS  ACT_NOW
+TRIAGE_REVIEW  APPLIANCE                     1        1         2        1
+TRIAGE_REVIEW  APPLICATION_DEPENDENCY        1        1         1        0
+TRIAGE_REVIEW  INSTALLED_SOFTWARE            6        6         6        6
+TRIAGE_REVIEW  OS_PACKAGE                    1        1         2        2
+TRIAGE_REVIEW  UNKNOWN                       1        1         1        0
+
+An action is one remediation key: findings that one fix resolves. A finding with no known fix in an installed-software or unknown domain counts as its own action. Keys stored before v0.2a have no domain and count that way. A change is what one person does: the binaries of one source package, or a kernel family, are one OS package change; every dependency of one image is one rebuild; one package in one repository is one bump. Other domains count a change per action.

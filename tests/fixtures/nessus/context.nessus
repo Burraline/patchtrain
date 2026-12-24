@@ -1,0 +1,90 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Context</policyName></Policy>
+<Report name="synthetic context">
+<ReportHost name="web-01.example.test">
+<HostProperties>
+<tag name="host-fqdn">web-01.example.test</tag>
+<tag name="host-ip">192.0.2.11</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="web-02.example.test">
+<HostProperties>
+<tag name="host-fqdn">web-02.example.test</tag>
+<tag name="host-ip">192.0.2.12</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="web-03.example.test">
+<HostProperties>
+<tag name="host-fqdn">web-03.example.test</tag>
+<tag name="host-ip">192.0.2.13</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="db-01.example.test">
+<HostProperties>
+<tag name="host-fqdn">db-01.example.test</tag>
+<tag name="host-ip">198.51.100.21</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="db-02.example.test">
+<HostProperties>
+<tag name="host-fqdn">db-02.example.test</tag>
+<tag name="host-ip">198.51.100.22</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="solo.example.test">
+<HostProperties>
+<tag name="host-fqdn">solo.example.test</tag>
+<tag name="host-ip">203.0.113.5</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+<ReportHost name="odd_name-01.example.test">
+<HostProperties>
+<tag name="host-fqdn">odd_name-01.example.test</tag>
+<tag name="host-ip">2001:db8::5</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-30001</cve>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900002" pluginName="Another finding" pluginFamily="General">
+<cve>CVE-2099-30002</cve>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

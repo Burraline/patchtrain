@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/upgrade-plan-1.schema.json",
+  "title": "Patchtrain upgrade plan, upgrade-plan/1",
+  "description": "One asset's upgrade plan from one stored evaluation run (V4-D17). An additive change keeps upgrade-plan/1; any other change makes upgrade-plan/2. Consumers must ignore properties they do not know. Added since the first release: `path` on each package (V4-D6, 2026-12-20). `parent_bumps` on each package (V4-D11, ADR 0028, 2026-12-20). `missing_inputs` (2026-12-21).",
+  "type": "object",
+  "required": [
+    "schema",
+    "asset",
+    "run",
+    "runtimes",
+    "packages",
+    "not_planned"
+  ],
+  "properties": {
+    "schema": {
+      "const": "upgrade-plan/1"
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "run": {
+      "description": "Where the plan came from, so it can be checked.",
+      "type": "object",
+      "required": [
+        "run_id",
+        "started_at",
+        "rule_version",
+        "fleet_rules_hash",
+        "scans",
+        "snapshots"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "fleet_rules_hash": {
+          "type": "string"
+        },
+        "scans": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runtimes": {
+      "description": "The app's own runtime, from its build files (V4-D29 to V4-D31).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "runtime",
+          "line",
+          "ended"
+        ],
+        "properties": {
+          "runtime": {
+            "enum": [
+              "java"
+            ]
+          },
+          "line": {
+            "type": "string"
+          },
+          "ended": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "packages": {
+      "description": "One entry per package and installed version, sorted by purl.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/package"
+      }
+    },
+    "not_planned": {
+      "description": "Findings on the asset that have no package entry.",
+      "type": "object",
+      "required": [
+        "not_affected",
+        "no_purl"
+      ],
+      "properties": {
+        "not_affected": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Vendor not affected, or a scanner false positive."
+        },
+        "no_purl": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "OS packages, appliances and products, which have no purl in this version."
+        }
+      }
+    },
+    "missing_inputs": {
+      "description": "Inputs the plan could not use, so a package may have no target or a lower one than a full run would give. Absent in plans from before 2026-12-21.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "fix"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "osv",
+              "graph"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": [
+        "purl",
+        "ecosystem",
+        "name",
+        "installed_version",
+        "target",
+        "target_reason",
+        "findings",
+        "expected_breaks",
+        "direct_parents"
+      ],
+      "properties": {
+        "purl": {
+          "type": "string",
+          "pattern": "^pkg:[a-z]+/"
+        },
+        "ecosystem": {
+          "enum": [
+            "pypi",
+            "npm",
+            "maven",
+            "go",
+            "cargo",
+            "rubygems"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "installed_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The one version that clears every open advisory on the package (V4-D2), or null."
+        },
+        "target_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why, or what blocks a target (bounded text)."
+        },
+        "findings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "advisory",
+              "finding_id",
+              "tier",
+              "lifecycle",
+              "exception"
+            ],
+            "properties": {
+              "advisory": {
+                "type": "string"
+              },
+              "finding_id": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string"
+              },
+              "lifecycle": {
+                "type": "string"
+              },
+              "exception": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "expected_breaks": {
+          "description": "Runtime floors, release trains, known migrations and the app's ended runtime (V4-D7 to V4-D9, V4-D25, V4-D26, V4-D31), as the report's upgrade_warnings.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direct_parents": {
+          "description": "Direct dependencies that pull in a transitive package (V4-D24).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "description": "The release lines the target crosses, in order, when it is two or more lines away (V4-D6); empty otherwise. Added in upgrade-plan/1 on 2026-12-20, so older plans may lack it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "line",
+              "newest",
+              "still_vulnerable"
+            ],
+            "properties": {
+              "line": {
+                "type": "string"
+              },
+              "newest": {
+                "type": "string"
+              },
+              "still_vulnerable": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "unassessed"
+                ]
+              }
+            }
+          }
+        },
+        "parent_bumps": {
+          "description": "For an npm package with a target, one entry per direct parent: the lowest later version of the parent whose own range installs the target or higher without a known advisory, or null with the reason (V4-D11, ADR 0028). Added in upgrade-plan/1 on 2026-12-20, so older plans may lack it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "parent",
+              "installed",
+              "version",
+              "reason"
+            ],
+            "properties": {
+              "parent": {
+                "type": "string"
+              },
+              "installed": {
+                "type": "string"
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

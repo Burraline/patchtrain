@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Credentialed Linux Audit</policyName></Policy>
+<Report name="synthetic package output">
+<ReportHost name="host-002.example.test">
+<HostProperties>
+<tag name="host-fqdn">host-002.example.test</tag>
+<tag name="operating-system">Linux Kernel 4.18.0-477.el8.x86_64 on Red Hat Enterprise Linux release 8</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900101" pluginName="Example RHSA: openssl" pluginFamily="Red Hat Local Security Checks">
+<cve>CVE-2099-20001</cve>
+<cve>CVE-2099-20002</cve>
+<cvss3_base_score>7.5</cvss3_base_score>
+<plugin_output>
+Remote package installed : openssl-1:1.1.1k-9.el8.x86_64
+Should be                : openssl-1:1.1.1k-12.el8.x86_64
+
+Remote package installed : openssl-1:1.1.1k-9.el8.i686
+Should be                : openssl-1:1.1.1k-12.el8.i686
+</plugin_output>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900102" pluginName="Example RHSA: kernel" pluginFamily="Red Hat Local Security Checks">
+<cve>CVE-2099-20003</cve>
+<cvss3_base_score>7.8</cvss3_base_score>
+<plugin_output>
+Running kernel : 4.18.0-477.el8.x86_64
+
+Remote package installed : kernel-4.18.0-477.el8
+Should be                : kernel-4.18.0-513.el8
+
+Remote package installed : kernel-4.18.0-425.el8
+Should be                : kernel-4.18.0-513.el8
+</plugin_output>
+</ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="2" pluginID="900103" pluginName="Example unparseable output" pluginFamily="Red Hat Local Security Checks">
+<cve>CVE-2099-20004</cve>
+<plugin_output>The package list could not be read.</plugin_output>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

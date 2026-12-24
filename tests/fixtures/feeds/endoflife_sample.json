@@ -1,0 +1,23 @@
+[
+ {
+  "cycle": "9",
+  "releaseDate": "2099-01-01",
+  "eol": "2109-05-31",
+  "support": "2104-05-31",
+  "extendedSupport": "2112-05-31"
+ },
+ {
+  "cycle": "8",
+  "releaseDate": "2090-01-01",
+  "eol": "2099-05-31",
+  "support": "2094-05-31",
+  "extendedSupport": false
+ },
+ {
+  "cycle": "7",
+  "releaseDate": "2080-01-01",
+  "eol": "2090-06-30",
+  "support": "2085-01-01",
+  "extendedSupport": "2099-05-31"
+ }
+]

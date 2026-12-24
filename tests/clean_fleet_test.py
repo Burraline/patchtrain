@@ -1,0 +1,135 @@
+"""A clean fleet: every stored finding is fixed (V1B-D39).
+
+`evaluate` exits 0 and writes an empty run, so the run history shows the
+clean result, and every report reads that run. An empty database (nothing ever
+ingested) is still an error. Hosts are synthetic (`example.test`).
+"""
+
+import datetime
+import json
+import pathlib
+
+import duckdb
+import feed_fakes
+import pytest
+from typer import testing
+
+from patchtrain import cli
+from patchtrain.services import evaluate as evaluate_service
+from patchtrain.services import feeds as feed_service
+
+_FIXTURES = pathlib.Path(__file__).parent / "fixtures"
+_NOW = datetime.datetime(2099, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc)
+_runner = testing.CliRunner()
+_NESSUS = str(_FIXTURES / "nessus" / "minimal.nessus")
+_TEAMS = (
+    pathlib.Path(__file__).parent.parent / "examples" / "teams.example.yaml"
+)
+_CLEAN = (
+    "Run run-2-clean: 0 findings. Every stored finding is fixed; the run holds"
+    " no decisions."
+)
+
+
+@pytest.fixture(name="path")
+def _path(tmp_path, monkeypatch):
+    ids = iter(["run-1-first", "run-2-clean", "run-3"])
+    monkeypatch.setattr(cli, "_now", lambda: _NOW)
+    monkeypatch.setattr(evaluate_service, "new_run_id", lambda: next(ids))
+    fetcher = feed_fakes.Fetcher()
+    monkeypatch.setattr(feed_service, "default_fetcher", lambda: fetcher)
+    return tmp_path / "vr.duckdb"
+
+
+def _go(path, *args):
+    return _runner.invoke(cli.app, ["--db", str(path), *args])
+
+
+def _all_fixed(path):
+    """Ingests a scan, evaluates once, then closes every finding by hand."""
+    assert _go(path, "sync-feeds").exit_code == 0
+    assert _go(path, "ingest", _NESSUS).exit_code == 0
+    assert _go(path, "evaluate").exit_code == 0  # run-1-first
+    con = duckdb.connect(str(path), read_only=True)
+    try:
+        rows = con.execute("SELECT finding_id FROM findings").fetchall()
+        ids = [r[0] for r in rows]
+    finally:
+        con.close()
+    assert ids
+    for finding_id in ids:
+        closed = _go(path, "close", str(finding_id), "--reason", "patched")
+        assert closed.exit_code == 0
+
+
+def _count(path, table):
+    con = duckdb.connect(str(path), read_only=True)
+    try:
+        return con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+    finally:
+        con.close()
+
+
+def test_evaluate_on_a_clean_fleet_exits_0_and_writes_an_empty_run(path):
+    _all_fixed(path)
+    result = _go(path, "evaluate")
+    assert result.exit_code == 0
+    assert result.stdout.splitlines()[0] == _CLEAN
+    assert _count(path, "evaluation_runs") == 2
+    assert _count(path, "decisions") == _count_first_run(path)
+
+
+def _count_first_run(path):
+    con = duckdb.connect(str(path), read_only=True)
+    try:
+        return con.execute(
+            "SELECT count(*) FROM decisions WHERE run_id = 'run-1-first'"
+        ).fetchone()[0]
+    finally:
+        con.close()
+
+
+def test_every_report_reads_the_empty_latest_run(path):
+    _all_fixed(path)
+    assert _go(path, "evaluate").exit_code == 0
+    table = _go(path, "report")
+    assert (
+        table.exit_code == 0 and "0 findings. Run run-2-clean" in table.stdout
+    )
+    as_json = _go(path, "report", "--format", "json")
+    assert as_json.exit_code == 0
+    assert json.loads(as_json.stdout)["findings"] == []
+    for args in (
+        ("actions",),
+        ("actions", "--format", "json"),
+        ("priority-vs-source",),
+        ("priority-vs-source", "--format", "json"),
+        ("context-coverage",),
+        ("teams", "--teams", str(_TEAMS)),
+    ):
+        assert _go(path, *args).exit_code == 0, args
+    out = path.parent / "empty.csv"
+    exported = _go(path, "export", "--queue", "PATCH", "--output", str(out))
+    assert exported.exit_code == 0 and "Wrote 0 findings" in exported.stdout
+
+
+def test_a_dry_run_on_a_clean_fleet_writes_nothing(path):
+    _all_fixed(path)
+    before = _count(path, "evaluation_runs")
+    result = _go(path, "evaluate", "--dry-run")
+    assert result.exit_code == 0
+    assert result.stdout.splitlines()[0].startswith(
+        "Run run-2-clean: 0 findings"
+    )
+    assert _count(path, "evaluation_runs") == before
+
+
+def test_an_empty_database_is_still_an_error(path):
+    assert _go(path, "sync-feeds").exit_code == 0
+    result = _go(path, "evaluate")
+    assert result.exit_code == 1
+    assert (
+        result.stderr.strip()
+        == "error: no findings stored; ingest a scan first"
+    )
+    assert _count(path, "evaluation_runs") == 0

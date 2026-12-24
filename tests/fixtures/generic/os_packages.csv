@@ -1,0 +1,7 @@
+Plugin ID,CVE,Risk,Host,Name,Plugin Output
+900001,CVE-2099-10001,High,srv-01.example.test,Example update,"Remote package installed : openssl-1.1.1k-9.el8.x86_64
+Should be                : openssl-1.1.1k-12.el8.x86_64
+"
+900001,CVE-2099-10001,High,srv-02.example.test,Example update,"Remote package installed : openssl-1.1.1k-9.el8.x86_64
+Should be                : openssl-1.1.1k-12.el8.x86_64
+"

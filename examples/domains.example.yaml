@@ -1,0 +1,70 @@
+# Remediation domains: what kind of change fixes a finding, so who can make it
+# (spec v0.2b V2B-D10, ADR 0022). Optional: pass it with
+# `evaluate --domains domains.yaml` (or PATCHTRAIN_DOMAINS), and use the same
+# file for `run`, `context-coverage`, `teams` and `export`, so every command
+# reads the same domain names.
+#
+# Without this file the shipped table is used. It is the rule table below, tried
+# in this order, first match wins, and the evidence a decision stores is
+# "rule N: <because>" with N counting from 1. A file adds domains and rules
+# AFTER the shipped ones, in the order written here; it cannot change or reorder
+# the shipped rules, so a finding the shipped rules place never moves.
+#
+# Shipped domains: OS_PACKAGE, APPLIANCE, INSTALLED_SOFTWARE,
+# APPLICATION_DEPENDENCY, APPLICATION_CODE, CONTAINER_IMAGE, and UNKNOWN (a
+# finding no rule places; never guessed, and it cannot be the target of a
+# rule). APPLICATION_CODE has no rule: every finding of a SARIF log (a code
+# scanner) is placed there before the rules are read, and nothing else is.
+#
+# Shipped rules (domain: because; every condition listed must hold):
+#   1 APPLIANCE: asset type appliance        "the asset is an appliance"
+#   1 APPLIANCE: an ownership rule matches   'ownership rule "{cpe_rule}" matches
+#                the asset CPE'                  the asset CPE'
+#   1 APPLIANCE: ecosystem appliance         "the package ecosystem is appliance"
+#   2 OS_PACKAGE: host, ecosystem rpm, deb or apk
+#                                            "{ecosystem} package on a host"
+#   3 INSTALLED_SOFTWARE: host, ecosystem product
+#                                            "a product with no package manager
+#                                             on a host"
+#   4 APPLICATION_DEPENDENCY: ecosystem pypi, npm, maven, go or cargo
+#                                            "{ecosystem} dependency"
+#   4 APPLICATION_DEPENDENCY: source format cyclonedx_json
+#                                            "reported by an SBOM source"
+#   5 CONTAINER_IMAGE: container, ecosystem rpm, deb or apk
+#                                            "{ecosystem} package in a container
+#                                             image"
+# (`tests/domains_test.py` checks this list against the code.)
+#
+# The file is untrusted input (decision 0014): at most 128 KiB, no YAML tags,
+# no aliases, no repeated keys. A rule can only test the inputs below; it
+# cannot run code. Error messages never repeat what the file says.
+
+# New domains. A name is upper case letters, digits and `_` (at most 48), and
+# cannot be a shipped name. Teams then accept it (`accepts: [source_finding]`)
+# and `domain_owners` can name it (`source_finding: some-team`), in lower case.
+domains:
+  - name: SOURCE_FINDING
+    description: A finding a source report gives with no package or product.
+
+# New rules, tried after the shipped ones. Each names a domain (shipped, except
+# UNKNOWN, or one added above) and one or more cases; the rule matches when any
+# case does, and a case matches when every condition under `when` holds.
+#
+# Conditions (each a list of allowed values, except cpe_rule):
+#   asset_type:    host, appliance, container, repo
+#   ecosystem:     rpm, deb, apk, pypi, npm, maven, go, cargo, appliance, product
+#   source_format: nessus_xml, nessus_csv, cyclonedx_json, qualys_csv, generic_csv
+#   source_class:  the scanner's own class for the result, such as a Trivy
+#                  os-pkgs or lang-pkgs (set by the Trivy adapter)
+#   cpe_rule:      true when an ownership rule matches the asset by CPE,
+#                  false when none does
+#
+# `because` is the evidence text. It may use {asset_type}, {ecosystem},
+# {source_format}, {source_class} and {cpe_rule}, each only if the case sets
+# that condition. Never a host name.
+rules:
+  - domain: SOURCE_FINDING
+    cases:
+      - when:
+          source_format: [generic_csv]
+        because: "a {source_format} finding with no package or product"

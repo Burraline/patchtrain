@@ -1,0 +1,2 @@
+HostName,CveId,ProductVendor,ProductName,ProductVersion
+app-01.example.test,CVE-2099-10004,Example Corp,leftpad,1.0

@@ -1,0 +1,35 @@
+# Synthetic fleet rules for the scanner benchmark (SB-D3).
+#
+# The public targets have no real owners, so these example teams stand in.
+# They exercise the rules engine on real findings; they say nothing about who
+# owns what anywhere. An image's application is its name without the tag; a
+# repository's is its folder, /benchmark/<target>.
+defaults:
+  environment: production
+  exposure: internet
+
+asset_ownership_rules:
+  # Applications: the language dependencies go to the team that builds the
+  # application, the image's OS packages to the platform team.
+  - name: Juice Shop image, application packages
+    match_application: bkimminich/juice-shop
+    domains: [application_dependency]
+    owner: team-web
+  - name: WebGoat image, application packages
+    match_application: webgoat/webgoat
+    domains: [application_dependency]
+    owner: team-java
+  - name: NodeGoat repository
+    match_application: /benchmark/nodegoat
+    owner: team-web
+  - name: PyGoat repository
+    match_application: /benchmark/pygoat
+    owner: team-data
+  # DVWA is one legacy appliance-like image: one team owns all of it.
+  - name: DVWA image
+    match_application: vulnerables/web-dvwa
+    owner: team-legacy
+
+domain_owners:
+  application_dependency: team-web
+  container_image: image-platform

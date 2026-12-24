@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patchtrain"
+version = "1.0.0.dev0"
+description = "Context-driven vulnerability triage and routing engine"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+license-files = ["LICENSE", "src/patchtrain/NOTICE.md"]
+requires-python = ">=3.14"
+dependencies = [
+  "defusedxml>=0.7",
+  "duckdb>=1.0",
+  "packaging>=24",
+  "pydantic>=2.5",
+  "pyyaml>=6",
+  "truststore>=0.10",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "bandit>=1.8",
+  "import-linter>=2.0",
+  "jsonschema>=4.23",
+  "mypy>=1.10",
+  "nox>=2024.4",
+  "pylint>=3.2",
+  "pip-audit>=2.7",
+  "pyink>=24.3",
+  "pytest>=8",
+  "pytest-cov>=5",
+  "pytest-xdist>=3.6",
+  "types-defusedxml>=0.7",
+  "types-pyyaml>=6",
+]
+
+[project.scripts]
+patchtrain = "patchtrain.cli:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/patchtrain"]
+
+# The sdist holds only what builds and describes the package, so nothing
+# else in the working tree (caches, tool settings, scan files) can ship in a
+# public upload (docs/releasing.md).
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/patchtrain",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_FEEDS.md",
+]
+
+# --- Formatting: Pyink (Google's Black fork), 80 columns -------------------
+[tool.pyink]
+line-length = 80
+pyink-indentation = 4
+pyink-use-majority-quotes = true
+target-version = ["py314"]
+
+# --- Types: mypy strict on the package -------------------------------------
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tools"]
+
+# --- Tests and coverage ----------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["*_test.py"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+# Gate applies to policy/ and domain/ only; see noxfile.py.
+fail_under = 80
+
+# --- Security lint: bandit (nox -s security) -------------------------------
+[tool.bandit]
+# B101: asserts here only narrow types for mypy; no check relies on them.
+skips = ["B101"]
+
+# --- Layering contracts (docs/engineering_standards.md section 2.2) --------
+[tool.importlinter]
+root_package = "patchtrain"
+
+[[tool.importlinter.contracts]]
+name = "Layers depend downward only; siblings are independent"
+type = "layers"
+layers = [
+  "patchtrain.cli",
+  "patchtrain.services",
+  "patchtrain.policy | patchtrain.ingest | patchtrain.feeds | patchtrain.store",
+  "patchtrain.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Entry points reach policy, ingest, feeds, and store only via services"
+type = "forbidden"
+source_modules = ["patchtrain.cli"]
+forbidden_modules = [
+  "patchtrain.policy",
+  "patchtrain.ingest",
+  "patchtrain.feeds",
+  "patchtrain.store",
+]
+allow_indirect_imports = true
+
+# pyink pins black exactly; black below 26.10.1 has GHSA-cg8m-r9f2-5wm2.
+# Remove this once a pyink release allows black >= 26.10.1.
+[tool.uv]
+override-dependencies = ["black>=26.10.1"]

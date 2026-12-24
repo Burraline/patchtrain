@@ -1,0 +1,158 @@
+[
+ {
+  "feed": "alpine_secdb",
+  "file": "alpine_secdb/alpine_secdb-20261213T044028Z.json",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "305263039f95dcb720678bbd1b21a44b8272c789e35bab9e67439b3d2542f9e2"
+ },
+ {
+  "feed": "cisa_kev",
+  "file": "cisa_kev/cisa_kev-20261213T044028Z.json",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "a1b939c4090b71ade5cc18d439385f9aa6aea794233c58e521c8d9b6505b5c74"
+ },
+ {
+  "feed": "debian_tracker",
+  "file": "debian_tracker/debian_tracker-20261213T044028Z.json.gz",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "0e0a779ff5fc5ba7cea32c1c5b8a2f909c69e28351b4e1657ee08db61356693f"
+ },
+ {
+  "feed": "endoflife",
+  "file": "endoflife/endoflife-20261213T044028Z.json",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "ff4ad489834c2eaa24c84e140f9a3e9e6eada9dd93e7b62a8a28e51ca9b456e0"
+ },
+ {
+  "feed": "endoflife_alpine",
+  "file": "endoflife_alpine/endoflife_alpine-20261223T055614Z.json",
+  "fetched_at": "2026-12-23T05:56:14Z",
+  "sha256": "8d1f661d46ed0ad7c037bd06d1e825f768d836ac99966adadbf660c95d5e8da9"
+ },
+ {
+  "feed": "endoflife_debian",
+  "file": "endoflife_debian/endoflife_debian-20261223T055614Z.json",
+  "fetched_at": "2026-12-23T05:56:14Z",
+  "sha256": "37e589ef1512171399c7f41c15fcdb15487f6c11419a0c069755417307b000b2"
+ },
+ {
+  "feed": "endoflife_ubuntu",
+  "file": "endoflife_ubuntu/endoflife_ubuntu-20261223T055614Z.json",
+  "fetched_at": "2026-12-23T05:56:14Z",
+  "sha256": "1e7b60133db37dcf1f2d6581fc9540d80eee66dcf85312245fcc9c617055be52"
+ },
+ {
+  "feed": "first_epss",
+  "file": "first_epss/first_epss-20261213T044028Z.csv.gz",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "6a9f8d72f4d7f6d8081538d601ec0cbf2203478f424c268bdf6b02d98d939b58"
+ },
+ {
+  "feed": "osv_crates_io",
+  "file": "osv_crates_io/osv_crates_io-20261216T231159Z.zip",
+  "fetched_at": "2026-12-16T23:11:59Z",
+  "sha256": "b402cec01fe4ac5c5f7f3542b66c7fb16a9003a34b22b3321f40f0a9bb858c1b"
+ },
+ {
+  "feed": "osv_debian",
+  "file": "osv_debian/osv_debian-20261223T055614Z.zip",
+  "fetched_at": "2026-12-23T05:56:14Z",
+  "sha256": "d06b2f356c568321bb77c49ba362bef86790003889c6986e7095f4080b8848a5"
+ },
+ {
+  "feed": "osv_go",
+  "file": "osv_go/osv_go-20261216T231159Z.zip",
+  "fetched_at": "2026-12-16T23:11:59Z",
+  "sha256": "aa1407c6746d41a9caa8721720632f61bb1dc34a799bf315fe4bd56fad7f7c3d"
+ },
+ {
+  "feed": "osv_maven",
+  "file": "osv_maven/osv_maven-20261213T044028Z.zip",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "ebd7f04c328906bcd7494b18ed85fbe2486e47102e1b272329577e01b19eccb8"
+ },
+ {
+  "feed": "osv_npm",
+  "file": "osv_npm/osv_npm-20261213T044028Z.zip",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "cb8c209fb353e81a72799970cff0b4cba8d1ed046f3e9297d3bfe99d74187fc9"
+ },
+ {
+  "feed": "osv_pypi",
+  "file": "osv_pypi/osv_pypi-20261213T044028Z.zip",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "bea3b014d1491cc2f65d597550ebba6137757da6170bf4d2da113c10e21fa80c"
+ },
+ {
+  "feed": "osv_rubygems",
+  "file": "osv_rubygems/osv_rubygems-20261216T231159Z.zip",
+  "fetched_at": "2026-12-16T23:11:59Z",
+  "sha256": "9aaf5bcd0219883c21b668d49f2175849b25ce13f8cd4b6d0ac42d7000b0aff0"
+ },
+ {
+  "feed": "redhat_csaf",
+  "file": "redhat_csaf/redhat_csaf-20261213T053022Z.json",
+  "fetched_at": "2026-12-13T05:30:22Z",
+  "sha256": "c917b786f056e7b9b4c7af1e649d38cfb581597faac06bbbfcc0a2e0456a9fbf"
+ },
+ {
+  "feed": "registry_crates",
+  "file": "registry_crates/registry_crates-20261216T231159Z.json",
+  "fetched_at": "2026-12-16T23:11:59Z",
+  "sha256": "6236b06802874dd610e36c3f1b3116705dabdf42a9566df99c5f400fa1075fea"
+ },
+ {
+  "feed": "registry_go",
+  "file": "registry_go/registry_go-20261216T231159Z.json",
+  "fetched_at": "2026-12-16T23:11:59Z",
+  "sha256": "07983fe832bdc269abfc520c301614996c21b92e27cd7f1c869261472e8718f9"
+ },
+ {
+  "feed": "registry_maven",
+  "file": "registry_maven/registry_maven-20261213T202248Z.json",
+  "fetched_at": "2026-12-13T20:22:48Z",
+  "sha256": "b51dbab7fd9041ad926fefe7bd000583d163286a8809ea5a38a7fc9a5894da26"
+ },
+ {
+  "feed": "registry_npm",
+  "file": "registry_npm/registry_npm-20261214T003519Z.json",
+  "fetched_at": "2026-12-14T00:35:19Z",
+  "sha256": "a74d03366756eeedb71c68bd61406357cd3946a8059f5111bfc02584527a0a03"
+ },
+ {
+  "feed": "registry_pypi",
+  "file": "registry_pypi/registry_pypi-20261213T044028Z.json",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "26c50d82989ff884df02207c6fcc93a43c7b2bd81d83c5138697058c84d4540d"
+ },
+ {
+  "feed": "registry_rubygems",
+  "file": "registry_rubygems/registry_rubygems-20261216T231911Z.json",
+  "fetched_at": "2026-12-16T23:19:11Z",
+  "sha256": "c8f6487b9b91b42ba34ba0f4a856c0444ce36148234a191cdf22ad70721fc6c1"
+ },
+ {
+  "feed": "ubuntu_focal",
+  "file": "ubuntu_focal/ubuntu_focal-20261223T055614Z.xml.bz2",
+  "fetched_at": "2026-12-23T05:56:14Z",
+  "sha256": "cad6150735668651d8ad2c748749a2b29d7b7f9409a0238e0f6e33347c3696d4"
+ },
+ {
+  "feed": "ubuntu_jammy",
+  "file": "ubuntu_jammy/ubuntu_jammy-20261213T044028Z.xml.bz2",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "6b8ebc4ddad601b2f90ce27cf41e96fe7b40c8345ac61295609c1e922c7872c8"
+ },
+ {
+  "feed": "ubuntu_noble",
+  "file": "ubuntu_noble/ubuntu_noble-20261213T044028Z.xml.bz2",
+  "fetched_at": "2026-12-13T04:40:28Z",
+  "sha256": "ecdc7bafad8ae1800a2633103d3e3fb86a2639b3ad73e4721e2ed41a330b944c"
+ },
+ {
+  "feed": "ubuntu_vex",
+  "file": "ubuntu_vex/ubuntu_vex-20261217T060000Z.tar.xz",
+  "fetched_at": "2026-12-17T06:00:00Z",
+  "sha256": "23bb8587a60befa2af4e6a5ccb8cfa400f9b4bbefe407fee9427393b6657cc47"
+ }
+]

@@ -1,0 +1,1188 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-39144"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.18"
+     ]
+    },
+    "id": "GHSA-j9h8-phrw-h4fh",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-21349"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.16"
+     ]
+    },
+    "id": "GHSA-f6hm-88x3-mfjv",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-21342"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.16"
+     ]
+    },
+    "id": "GHSA-hvv8-336g-rx3m",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-21350"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.16"
+     ]
+    },
+    "id": "GHSA-43gc-mjxg-gvrq",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-39151"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.18"
+     ]
+    },
+    "id": "GHSA-hph2-m3g5-xxv4",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "xstream",
+    "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2021-39153"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.18"
+     ]
+    },
+    "id": "GHSA-2q8x-2p7f-574v",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "openssl",
+    "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.12?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "3.0.2-0ubuntu1.12"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-40735"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.2-0ubuntu1.16"
+     ]
+    },
+    "id": "CVE-2022-40735",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-security-web",
+    "purl": "pkg:maven/org.springframework.security/spring-security-web@6.1.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "6.1.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-38821"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.1.11"
+     ]
+    },
+    "id": "GHSA-c4q5-6c82-3qpw",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc6",
+    "purl": "pkg:deb/ubuntu/libc6@2.35-0ubuntu3.4?arch=amd64&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-5156"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.35-0ubuntu3.5"
+     ]
+    },
+    "id": "CVE-2023-5156",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.12?arch=amd64&distro=ubuntu-22.04&upstream=openssl",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.2-0ubuntu1.12"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-63076"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.2-0ubuntu1.29"
+     ]
+    },
+    "id": "CVE-2026-63076",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-security-core",
+    "purl": "pkg:maven/org.springframework.security/spring-security-core@6.1.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "6.1.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-22257"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "6.1.8"
+     ]
+    },
+    "id": "GHSA-f3jh-qvm4-mg39",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "logback-classic",
+    "purl": "pkg:maven/ch.qos.logback/logback-classic@1.4.11",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.4.11"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-6378"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.4.12"
+     ]
+    },
+    "id": "GHSA-vmq6-5m68-f53m",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libk5crypto3",
+    "purl": "pkg:deb/ubuntu/libk5crypto3@1.19.2-2ubuntu0.3?arch=amd64&distro=ubuntu-22.04&upstream=krb5",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "krb5"
+     }
+    ],
+    "version": "1.19.2-2ubuntu0.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-112318"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.19.2-2ubuntu0.12"
+     ]
+    },
+    "id": "CVE-2026-112318",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "undertow-core",
+    "purl": "pkg:maven/io.undertow/undertow-core@2.3.10.Final",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.3.10.Final"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-4639"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.3.11.Final"
+     ]
+    },
+    "id": "GHSA-3jrv-jgp8-45v3",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "bctls-jdk18on",
+    "purl": "pkg:maven/org.bouncycastle/bctls-jdk18on@1.71",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.71"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-29857"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.78"
+     ]
+    },
+    "id": "GHSA-8xfc-gm6g-vgpv",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "bcprov-jdk18on",
+    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.71",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.71"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-34447"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.78"
+     ]
+    },
+    "id": "GHSA-4h8f-2wvx-gg5w",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jsoup",
+    "purl": "pkg:maven/org.jsoup/jsoup@1.16.1",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.16.1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-75140"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.23.2"
+     ]
+    },
+    "id": "GHSA-65r4-943x-97jj",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jackson-databind",
+    "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.15.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-91777"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.18.11"
+     ]
+    },
+    "id": "GHSA-cxp5-3px4-pw24",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libgnutls30",
+    "purl": "pkg:deb/ubuntu/libgnutls30@3.7.3-4ubuntu1.3?arch=amd64&distro=ubuntu-22.04&upstream=gnutls28",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "gnutls28"
+     }
+    ],
+    "version": "3.7.3-4ubuntu1.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-14831"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.7.3-4ubuntu1.8"
+     ]
+    },
+    "id": "CVE-2025-14831",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "bcprov-jdk18on",
+    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.71",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.71"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-14813"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.80.2"
+     ]
+    },
+    "id": "GHSA-574f-3g2m-x479",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.12?arch=amd64&distro=ubuntu-22.04&upstream=openssl",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.2-0ubuntu1.12"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-4603"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.2-0ubuntu1.17"
+     ]
+    },
+    "id": "CVE-2024-4603",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "binutils",
+    "purl": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2022-27943"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.38-4ubuntu2.14"
+     ]
+    },
+    "id": "CVE-2022-27943",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "bcpkix-jdk18on",
+    "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.71",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "1.71"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-8916"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.79"
+     ]
+    },
+    "id": "GHSA-4cx2-fc23-5wg6",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "jackson-core",
+    "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.15.3",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "2.15.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-18401"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.18.6"
+     ]
+    },
+    "id": "GHSA-72hv-8253-57qq",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "openssl",
+    "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.12?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "3.0.2-0ubuntu1.12"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-28387"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.2-0ubuntu1.23"
+     ]
+    },
+    "id": "CVE-2026-28387",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libkrb5-3",
+    "purl": "pkg:deb/ubuntu/libkrb5-3@1.19.2-2ubuntu0.3?arch=amd64&distro=ubuntu-22.04&upstream=krb5",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "krb5"
+     }
+    ],
+    "version": "1.19.2-2ubuntu0.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-107778"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.19.2-2ubuntu0.12"
+     ]
+    },
+    "id": "CVE-2026-107778",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc-bin",
+    "purl": "pkg:deb/ubuntu/libc-bin@2.35-0ubuntu3.4?arch=amd64&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-121757"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-121757",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc6",
+    "purl": "pkg:deb/ubuntu/libc6@2.35-0ubuntu3.4?arch=amd64&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-5928"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.35-0ubuntu3.14"
+     ]
+    },
+    "id": "CVE-2026-5928",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc-bin",
+    "purl": "pkg:deb/ubuntu/libc-bin@2.35-0ubuntu3.4?arch=amd64&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-146837"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-146837",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libpam-runtime",
+    "purl": "pkg:deb/ubuntu/libpam-runtime@1.4.0-11ubuntu2.3?arch=all&distro=ubuntu-22.04&upstream=pam",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "pam"
+     }
+    ],
+    "version": "1.4.0-11ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-10041"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2024-10041",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "locales",
+    "purl": "pkg:deb/ubuntu/locales@2.35-0ubuntu3.4?arch=all&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-115819"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.35-0ubuntu3.19"
+     ]
+    },
+    "id": "CVE-2026-115819",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-context",
+    "purl": "pkg:maven/org.springframework/spring-context@6.0.13",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "6.0.13"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-22233"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-4wp7-92pw-q264",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "wget",
+    "purl": "pkg:deb/ubuntu/wget@1.21.2-2ubuntu1?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "1.21.2-2ubuntu1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-58470"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.21.2-2ubuntu1.3"
+     ]
+    },
+    "id": "CVE-2026-58470",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libc6",
+    "purl": "pkg:deb/ubuntu/libc6@2.35-0ubuntu3.4?arch=amd64&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-19542"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.35-0ubuntu3.15"
+     ]
+    },
+    "id": "CVE-2026-19542",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "locales",
+    "purl": "pkg:deb/ubuntu/locales@2.35-0ubuntu3.4?arch=all&distro=ubuntu-22.04&upstream=glibc",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "glibc"
+     }
+    ],
+    "version": "2.35-0ubuntu3.4"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-19542"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.35-0ubuntu3.15"
+     ]
+    },
+    "id": "CVE-2026-19542",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "binutils-x86-64-linux-gnu",
+    "purl": "pkg:deb/ubuntu/binutils-x86-64-linux-gnu@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04&upstream=binutils",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "binutils"
+     }
+    ],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-69652"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.38-4ubuntu2.14"
+     ]
+    },
+    "id": "CVE-2025-69652",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libkrb5support0",
+    "purl": "pkg:deb/ubuntu/libkrb5support0@1.19.2-2ubuntu0.3?arch=amd64&distro=ubuntu-22.04&upstream=krb5",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "krb5"
+     }
+    ],
+    "version": "1.19.2-2ubuntu0.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2018-5709"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "wont-fix",
+     "versions": []
+    },
+    "id": "CVE-2018-5709",
+    "severity": "Negligible"
+   }
+  },
+  {
+   "artifact": {
+    "name": "coreutils",
+    "purl": "pkg:deb/ubuntu/coreutils@8.32-4.1ubuntu1?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "8.32-4.1ubuntu1"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-5278"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "8.32-4.1ubuntu1.4"
+     ]
+    },
+    "id": "CVE-2025-5278",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libctf0",
+    "purl": "pkg:deb/ubuntu/libctf0@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04&upstream=binutils",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "binutils"
+     }
+    ],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-90803"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.38-4ubuntu2.14"
+     ]
+    },
+    "id": "CVE-2026-90803",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "binutils-common",
+    "purl": "pkg:deb/ubuntu/binutils-common@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04&upstream=binutils",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "binutils"
+     }
+    ],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-90804"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-90804",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libctf-nobfd0",
+    "purl": "pkg:deb/ubuntu/libctf-nobfd0@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04&upstream=binutils",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "binutils"
+     }
+    ],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-91780"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-91780",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "binutils",
+    "purl": "pkg:deb/ubuntu/binutils@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-90802"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "CVE-2026-90802",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "util-linux",
+    "purl": "pkg:deb/ubuntu/util-linux@2.37.2-4ubuntu3?arch=amd64&distro=ubuntu-22.04",
+    "type": "deb",
+    "upstreams": [],
+    "version": "2.37.2-4ubuntu3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-53613"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.37.2-4ubuntu3.6"
+     ]
+    },
+    "id": "CVE-2026-53613",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "spring-security-web",
+    "purl": "pkg:maven/org.springframework.security/spring-security-web@6.1.5",
+    "type": "java-archive",
+    "upstreams": [],
+    "version": "6.1.5"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-47838"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "not-fixed",
+     "versions": []
+    },
+    "id": "GHSA-293q-567p-wmwq",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libctf0",
+    "purl": "pkg:deb/ubuntu/libctf0@2.38-4ubuntu2.3?arch=amd64&distro=ubuntu-22.04&upstream=binutils",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "binutils"
+     }
+    ],
+    "version": "2.38-4ubuntu2.3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-15003"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "2.38-4ubuntu2.14"
+     ]
+    },
+    "id": "CVE-2026-15003",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:deb/ubuntu/libssl3@3.0.2-0ubuntu1.12?arch=amd64&distro=ubuntu-22.04&upstream=openssl",
+    "type": "deb",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.2-0ubuntu1.12"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-69418"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.2-0ubuntu1.21"
+     ]
+    },
+    "id": "CVE-2025-69418",
+    "severity": "Low"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "ubuntu",
+  "version": "22.04"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:bde451613ef3570e3b66c8cdbe1f880706134d7e02d8b528be5b9957466cc318",
+   "repoDigests": [
+    "index.docker.io/webgoat/webgoat@sha256:01672eb9aeba60d042ae1131d6de683b98fa64e9da60fa5d3daad2642a6795dd"
+   ],
+   "userInput": "webgoat/webgoat:v2023.8"
+  },
+  "type": "image"
+ }
+}

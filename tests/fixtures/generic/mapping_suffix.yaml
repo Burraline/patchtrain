@@ -1,0 +1,8 @@
+# A mapping for short_hosts.csv: other column names, and a suffix that turns
+# a short host name into an FQDN (spec V2-D3).
+columns:
+  host: ["Device"]
+  cve: ["Cve"]
+  product: ["Product"]
+  version: ["Version"]
+domain_suffix: corp.example.test

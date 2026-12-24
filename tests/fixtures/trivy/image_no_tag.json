@@ -1,0 +1,64 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2099-01-03T04:05:06.000000000Z",
+  "ArtifactName": "registry.example.test/team/app",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "redhat",
+      "Name": "9.4"
+    },
+    "ImageID": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "RepoDigests": [
+      "registry.example.test/team/app@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    ]
+  },
+  "Results": [
+    {
+      "Target": "registry.example.test/team/app (redhat 9.4)",
+      "Class": "os-pkgs",
+      "Type": "redhat",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-34001",
+          "PkgID": "bash@5.1.8-9.el9",
+          "PkgName": "bash",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/bash@5.1.8-9.el9",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "5.1.8-9.el9",
+          "FixedVersion": "5.1.8-10.el9",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-34001",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in bash",
+          "Description": "A synthetic description for CVE-2099-34001.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-34001"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<!DOCTYPE NessusClientData_v2 [
+<!ENTITY external SYSTEM "file:///nonexistent/example-target.txt">
+]>
+<NessusClientData_v2>
+<Policy><policyName>&external;</policyName></Policy>
+<Report name="external entity test"></Report>
+</NessusClientData_v2>

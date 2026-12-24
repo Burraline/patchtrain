@@ -1,0 +1,146 @@
+# Example fleet rules for `patchtrain evaluate --fleet-rules <file>`.
+#
+# Everything here is synthetic: hosts end in .example.test and addresses come
+# from the documentation ranges (192.0.2.0/24, 198.51.100.0/24,
+# 203.0.113.0/24). Copy this file and replace the values with your own.
+#
+# How the rules combine (design section 5.4):
+#   * Exposure and environment are decided separately, for each asset.
+#   * An entry in `asset_overrides` beats every pattern rule.
+#   * Pattern rules are first-match-wins, top to bottom. Put the most
+#     specific rule first.
+#   * An asset that matches nothing gets the `defaults`.
+#   * Owner: asset_overrides, then asset_ownership_rules (each optionally
+#     limited to some domains), then domain_owners, then ecosystem_owners.
+#
+# The file is untrusted input (decision 0014): at most 1 MiB, no YAML tags,
+# no aliases, no repeated keys, and regular expressions must be small and
+# simple. Error messages never repeat what the file says.
+# A test loads this file with the real loader, so it cannot drift.
+
+# What an asset gets when no rule matches. Allowed values:
+#   environment: production | non-production | unknown
+#   exposure:    internet | internal | unknown
+# "unknown" is the safe default: the engine then treats the asset as the
+# riskiest case and says so in the report.
+defaults:
+  environment: unknown
+  exposure: unknown
+
+# Per-asset answers. Name the asset by exactly one of `fqdn` or `ip_address`,
+# and set at least one of environment, exposure, owner.
+asset_overrides:
+  - fqdn: legacy-pay-01.example.test
+    environment: production
+    exposure: internet
+    owner: payments-platform
+  - ip_address: 203.0.113.10   # a host known only by its address
+    exposure: internet
+    owner: edge-ops
+
+# Exposure by network or hostname. Each rule has exactly one of `cidr` or
+# `hostname_regex`, and an `exposure`. A hostname_regex is searched in the
+# hostname and in the FQDN, ignoring case.
+exposure_rules:
+  - cidr: 192.0.2.0/25
+    exposure: internal
+  - cidr: 198.51.100.0/24
+    exposure: internet
+  - hostname_regex: "^(ext|dmz|edge)-.*"
+    exposure: internet
+
+# Environment, same shape as exposure_rules.
+environment_rules:
+  - hostname_regex: "^(prod|prd)-.*"
+    environment: production
+  - hostname_regex: "^(dev|stg|qa|uat)-.*"
+    environment: non-production
+  - cidr: 203.0.113.0/24
+    environment: production
+
+# Who owns an asset that has no override. Each rule has a `name` (unique), an
+# `owner`, and exactly one of `match_cpe` (the asset's CPE equals this, or
+# extends it with more fields), `match_hostname` (a regex), or
+# `match_application` (any asset, host, repository or container, whose
+# application name is exactly this text; case-sensitive).
+asset_ownership_rules:
+  - name: Example API gateway
+    match_cpe: "cpe:/a:example:api_gateway"
+    owner: middleware-ops
+  - name: Example job scheduler
+    match_hostname: ".*sched-(srv|agt).*"
+    owner: workload-automation-ops
+  # `domains` (optional) limits a rule to those remediation domains, so one
+  # host can have a different owner per layer: here the application's own
+  # software goes to billing-dev, while the host's OS packages fall through to
+  # `domain_owners` below. Without `domains` a rule claims every domain. A
+  # rule with `domains` never claims an unplaced finding. Two rules with the
+  # same matcher may differ in `domains`.
+  - name: Example billing application
+    match_application: billing
+    domains: [installed_software, application_dependency]
+    owner: billing-dev
+
+# Owner by the kind of change that fixes a finding (its remediation domain),
+# after the asset rules. Keys: os_package, appliance, installed_software,
+# application_dependency. There is no key for an unplaced finding.
+domain_owners:
+  os_package: linux-platform
+  appliance: middleware-ops
+  installed_software: endpoint-ops
+  application_dependency: app-platform
+
+# Owner by package ecosystem, the last fallback. Keys: rpm, deb, apk, pypi,
+# npm, maven, go, cargo, appliance, product.
+ecosystem_owners:
+  rpm: linux-platform
+  appliance: network-ops
+
+# Packages whose minor releases may break callers, added to the shipped list
+# (typescript on npm, numpy on PyPI). A same-branch fix for one of them gets a
+# warning beside its upgrade class; the class, queue and SLA do not change.
+# Keys: npm, pypi, maven. PyPI names are compared in normalised form.
+# Optional.
+minor_releases_may_break:
+  npm:
+    - example-internal-ui
+
+# Renames of artifacts with no fix, added to the shipped list (commons-lang,
+# commons-httpclient, dom4j, ion-java). A finding with no fix in the old
+# artifact gets a warning naming the new one; its lifecycle does not change
+# (spec v0.4 V4-D15). Keys: npm, pypi, maven; each maps an old name to the
+# name to move to. Optional.
+successors:
+  maven:
+    "example-legacy:old-client": "example-client:client"
+
+# What to do about a retired project that has no successor (spec v0.4 V4-D15).
+# A finding in the shipped list's retired projects (Apache Tiles, Jakarta ORO)
+# shows Patchtrain's or the project's closest alternative, labelled as a
+# suggestion. `accept` takes that suggestion as your decision; any other text
+# (1 to 200 printable characters) is your own alternative. You can also list
+# a retired project of your own. A key is a Maven group or group:artifact. A
+# `successors` entry or a named successor wins. Optional.
+retired_alternatives:
+  maven:
+    "oro": accept
+    "example-legacy": "Use example-client; see the platform migration notes"
+
+# The JDK vendor of an app whose build files name none (spec v0.4 V4-D30).
+# A vendor in a Dockerfile's FROM image or a Gradle toolchain wins; then an
+# asset's own entry; then its owning team's. Without any, the report gives
+# the range of vendors' end dates. Vendors: temurin, corretto, redhat,
+# oracle. Optional.
+java_vendors:
+  teams:
+    payments: corretto
+  assets:
+    repo:example.test/legacy-billing: redhat
+
+# Settings for the policy engine. Optional.
+#   epss_hysteresis: how far an EPSS score must move past the 0.05, 0.10, or
+#   0.50 threshold before a finding changes tier, so a score that wobbles
+#   around a threshold does not flip the tier every run. Moving to a stricter
+#   tier is never delayed. Allowed: 0 (off) to 0.05. Default: 0.02.
+policy:
+  epss_hysteresis: 0.02

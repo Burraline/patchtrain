@@ -1,0 +1,80 @@
+# Column mapping for the generic CSV adapter (spec v0.2 V2-D1, V2-D3).
+#
+# `columns` maps each field Patchtrain reads to the header names that may carry
+# it. Headers are compared after lower-casing and dropping every character that
+# is not a letter or digit, so "Product Name" and "product_name" match. The
+# first matching column in the file wins.
+#
+# Required: `host` (or `cloud_instance_id` or `agent_id`), at least one of
+# `cve` or `finding_id`, and at least one of `product` or `finding_id`. A row
+# needs a component (a product) or a source finding ID, and a CVE or a source
+# finding ID, or it is refused and counted.
+#
+# `severity`, `sla_days` and `sla_breached` carry what the source itself said
+# about a finding. They are stored per finding and scan, and `priority-vs-source`
+# compares them with the run's priority. Severity is one of critical, high,
+# medium, low, informational (or `info`, read as informational); SLA is whole
+# days (0 to 3650); the breach flag is true/yes/y/1 or false/no/n/0. Anything
+# else is ignored, never guessed: that row then has no source severity.
+#
+# `fixed_versions` is the source's own fixed versions: one, or several separated
+# by `,`, `;` or `|` (for example `9.0.99, 10.1.35, 11.0.3`). Stage 1 reads them
+# only when no vendor or OSV data decides the finding, and prefers the fix on
+# the installed major release (spec v0.2b V2B-D29). A version that is not
+# dot-separated numbers is skipped and counted.
+#
+# `cloud_instance_id` is an AWS EC2 instance ID (`i-` and 8 or 17 hex digits).
+# With `cloud_account_id` (12 digits) and `cloud_region` (such as
+# `ap-southeast-2`) it names one machine in one account; without them the
+# instance ID alone is used, and ingest says how many (spec v0.2d ID-D2, ID-D8).
+# A row with an instance ID needs no host, and a short host name beside it needs
+# no domain suffix: it is kept as the host's name.
+#
+# `os` and `os_release` give the host's OS (spec DI-D2, DI-D5): for example
+# `RHEL` and `9.4`, `Ubuntu` and `22.04`, `Amazon Linux` and `2023`. A family
+# Patchtrain reads (Red Hat, Rocky, Alma, Amazon Linux, Debian, Alpine, Ubuntu)
+# gets its branch; Windows, macOS and any other name are kept as text with no
+# branch. A host whose rows give two different OS texts keeps none.
+#
+# `ecosystem` names the package's ecosystem: one of rpm, deb, apk, pypi, npm,
+# maven, go, cargo, rubygems or product (any case). Anything else is refused.
+# Without it, a finding is a `product` finding, unless its version carries an
+# RPM dist tag (`.el9`, `.amzn2023`) that matches its host's release, which
+# makes it `rpm` (DI-D6). A product name alone never sets the ecosystem.
+#
+# Pass your own copy with `ingest FILE --scanner generic --mapping FILE`.
+columns:
+  host: ["HostName", "Host", "Device Name"]
+  cve: ["CveId", "CVE", "CVE ID"]
+  finding_id: ["Finding ID", "FindingId"]
+  vendor: ["ProductVendor", "Vendor"]
+  product: ["ProductName", "Product"]
+  version: ["ProductVersion", "Version"]
+  title: ["V_Name", "Title", "Name"]
+  cvss: ["CvssV3", "CVSS"]
+  application: ["Application", "Application Name"]
+  severity: ["Severity"]
+  sla_days: ["SLA"]
+  sla_breached: ["Breached"]
+  fixed_versions: ["Fixed Versions", "Fixed Version", "FixedVersion"]
+  cloud_instance_id: ["EC2 Instance ID", "AwsInstanceId"]
+  cloud_account_id: ["AWS Account ID", "AwsAccountId"]
+  cloud_region: ["AWS Region", "AwsRegion"]
+  os: ["OS", "OSPlatform", "OS Platform", "Operating System"]
+  os_release: ["OSVersion", "OS Version", "OS Release"]
+  ecosystem: ["Ecosystem", "Package Ecosystem"]
+
+# Optional. Short host names (no dot, not an IP) get this suffix to form an
+# FQDN. This asserts that short names are unique across the fleet; ingest
+# prints how many hosts were given it. Without it, a short name is an error.
+# domain_suffix: corp.example.test
+
+# Optional, for a file from one AWS account: the account and region of every
+# instance ID. A row's own columns win.
+# cloud_account_id: "123456789012"
+# cloud_region: ap-southeast-2
+
+# Optional. A scanner's own asset ID (`agent_id` in `columns`) needs the
+# source's name, so two scanners' IDs never collide: the asset ID is
+# `agent:<source>:<id>` (spec v0.2d ID-D7).
+# agent_source: examplescanner

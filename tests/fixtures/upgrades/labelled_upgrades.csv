@@ -1,0 +1,45 @@
+ecosystem,package,from,to,label,kind,source,from_runtime,to_runtime
+pypi,markupsafe,2.0.1,2.1.0,broke,api,https://markupsafe.palletsprojects.com/en/stable/changes/,>=3.6,>=3.7
+pypi,itsdangerous,2.0.1,2.1.0,broke,api,https://itsdangerous.palletsprojects.com/en/stable/changes/,>=3.6,>=3.7
+pypi,werkzeug,2.0.3,2.1.0,broke,api,https://werkzeug.palletsprojects.com/en/stable/changes/,>=3.6,>=3.7
+pypi,jinja2,3.0.3,3.1.0,broke,api,https://jinja.palletsprojects.com/en/stable/changes/,>=3.6,>=3.7
+pypi,flask,2.2.5,2.3.0,broke,api,https://flask.palletsprojects.com/en/stable/changes/,>=3.7,>=3.8
+pypi,click,8.0.4,8.1.0,broke,api,https://click.palletsprojects.com/en/stable/changes/,>=3.6,>=3.7
+pypi,numpy,1.23.5,1.24.0,broke,api,https://numpy.org/doc/stable/release/1.24.0-notes.html,>=3.8,>=3.8
+pypi,requests,2.28.1,2.28.2,not_broke,none,https://github.com/psf/requests/blob/main/HISTORY.md,">=3.7, <4",">=3.7, <4"
+pypi,urllib3,1.26.18,2.0.0,broke,runtime,https://urllib3.readthedocs.io/en/stable/changelog.html,-,-
+pypi,pyyaml,5.4.1,6.0,broke,api,https://github.com/yaml/pyyaml/blob/main/CHANGES,-,-
+pypi,packaging,21.3,22.0,broke,api,https://packaging.pypa.io/en/stable/changelog.html,-,-
+pypi,six,1.15.0,1.16.0,not_broke,none,https://github.com/benjaminp/six/blob/main/CHANGES,">=2.7, !=3.0.*, !=3.1.*, !=3.2.*",">=2.7, !=3.0.*, !=3.1.*, !=3.2.*"
+pypi,attrs,21.4.0,22.1.0,broke,api,https://www.attrs.org/en/stable/changelog.html,-,-
+pypi,python-dateutil,2.8.2,2.9.0,not_broke,none,https://github.com/dateutil/dateutil/blob/master/NEWS,"!=3.0.*,!=3.1.*,!=3.2.*,>=2.7","!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+pypi,pytest,7.4.4,8.0.0,broke,api,https://docs.pytest.org/en/stable/changelog.html,-,-
+pypi,charset-normalizer,2.1.1,3.0.0,broke,api,https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md,-,-
+pypi,pydantic,1.10.13,2.0,broke,api,https://docs.pydantic.dev/latest/migration/,-,-
+npm,lodash,4.17.20,4.17.21,not_broke,none,https://github.com/lodash/lodash/wiki/Changelog,none,none
+npm,typescript,4.7.4,4.8.2,broke,api,https://devblogs.microsoft.com/typescript/announcing-typescript-4-8/,>=4.2.0,>=4.2.0
+npm,typescript,5.0.4,5.1.3,broke,runtime,https://devblogs.microsoft.com/typescript/announcing-typescript-5-1/,>=12.20,>=14.17
+npm,chalk,4.1.2,5.0.0,broke,api,https://github.com/chalk/chalk/releases/tag/v5.0.0,-,-
+npm,node-fetch,2.6.7,3.0.0,broke,api,https://github.com/node-fetch/node-fetch/releases/tag/v3.0.0,-,-
+npm,uuid,8.3.2,9.0.0,broke,api,https://github.com/uuidjs/uuid/blob/main/CHANGELOG.md,-,-
+npm,express,4.17.3,4.18.0,not_broke,none,https://github.com/expressjs/express/blob/4.x/History.md,>= 0.10.0,>= 0.10.0
+npm,axios,0.27.2,1.0.0,broke,api,https://github.com/axios/axios/blob/v1.x/CHANGELOG.md,-,-
+npm,minimist,1.2.5,1.2.6,not_broke,none,https://github.com/minimistjs/minimist/blob/main/CHANGELOG.md,none,none
+npm,semver,7.3.8,7.4.0,not_broke,none,https://github.com/npm/node-semver/blob/main/CHANGELOG.md,>=10,>=10
+npm,commander,8.3.0,9.0.0,broke,api,https://github.com/tj/commander.js/blob/master/CHANGELOG.md,-,-
+npm,moment,2.29.3,2.29.4,not_broke,none,https://github.com/moment/moment/blob/develop/CHANGELOG.md,*,*
+npm,ws,7.5.9,8.0.0,broke,runtime,https://github.com/websockets/ws/releases/tag/8.0.0,-,-
+npm,jsonwebtoken,8.5.1,9.0.0,broke,behaviour,https://github.com/auth0/node-jsonwebtoken/blob/master/CHANGELOG.md,-,-
+npm,tslib,2.4.0,2.4.1,not_broke,none,https://github.com/microsoft/tslib/releases?page=2,none,none
+npm,debug,4.3.3,4.3.4,not_broke,none,https://github.com/debug-js/debug/releases,>=6.0,>=6.0
+npm,glob,7.2.3,8.0.0,broke,behaviour,https://github.com/isaacs/node-glob/blob/main/changelog.md,-,-
+maven,com.fasterxml.jackson.core:jackson-databind,2.13.4,2.13.5,not_broke,none,https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.13.5,-,-
+maven,com.fasterxml.jackson.core:jackson-core,2.14.2,2.15.0,broke,behaviour,https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.15,-,-
+maven,org.apache.logging.log4j:log4j-core,2.17.0,2.17.1,broke,behaviour,https://logging.apache.org/log4j/2.x/release-notes.html,-,-
+maven,junit:junit,4.12,4.13,broke,behaviour,https://github.com/junit-team/junit4/blob/main/doc/ReleaseNotes4.13.md,-,-
+maven,org.springframework:spring-core,5.3.27,6.0.0,broke,api,https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.0-Release-Notes,-,-
+maven,org.apache.httpcomponents:httpclient,4.5.13,4.5.14,not_broke,none,https://archive.apache.org/dist/httpcomponents/httpclient/RELEASE_NOTES-4.5.x.txt,-,-
+maven,com.google.code.gson:gson,2.8.9,2.9.0,broke,runtime,https://github.com/google/gson/blob/main/CHANGELOG.md,-,-
+maven,org.slf4j:slf4j-api,1.7.36,2.0.0,broke,runtime,https://www.slf4j.org/news.html,-,-
+maven,com.google.guava:guava,31.1-jre,32.0.0-jre,broke,behaviour,https://github.com/google/guava/releases/tag/v32.0.0,-,-
+maven,org.mockito:mockito-core,4.11.0,5.0.0,broke,behaviour,https://github.com/mockito/mockito/releases/tag/v5.0.0,-,-

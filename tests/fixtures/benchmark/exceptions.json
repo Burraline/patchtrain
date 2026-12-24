@@ -1,0 +1,5 @@
+[
+ {"scope": "advisory_cluster", "target": "bkimminich/juice-shop", "advisory": "CVE-2026-4800", "type": "false_positive", "reason": "synthetic: benchmark suppression check"},
+ {"scope": "advisory_owner", "target": "team-legacy", "advisory": "CVE-2017-7189", "type": "risk_accepted", "reason": "synthetic: benchmark suppression check"},
+ {"scope": "advisory_cluster", "target": "webgoat/webgoat", "advisory": "CVE-2024-22257", "type": "compensating_control", "reason": "synthetic: benchmark compensating-control check"}
+]

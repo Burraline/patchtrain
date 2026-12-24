@@ -1,0 +1,9 @@
+https://git.example.test/team/api.git | GHSA-2099-demo-0002 | example.test/lib/router | UNSCORED | 15 | APPLICATION_DEPENDENCY | app-team | TRIAGE_REVIEW | PATCH_AVAILABLE
+team/app:1.4.2 | CVE-2021-44228 | log4j-core | ACT_NOW | 2 | APPLICATION_DEPENDENCY | app-team | PATCH | PATCH_AVAILABLE
+team/app:1.4.2 | CVE-2022-4450 | openssl-libs | ACT_SOON | 7 | CONTAINER_IMAGE | image-platform | TRIAGE_REVIEW | UNKNOWN
+team/app:1.4.2 | CVE-2023-3817 | openssl-libs | DEFER | 12 | CONTAINER_IMAGE | image-platform | DEFERRED | UNKNOWN
+team/app:1.4.2 | CVE-2023-38545 | curl | ACT_SOON | 7 | CONTAINER_IMAGE | image-platform | TRIAGE_REVIEW | UNKNOWN
+team/app:1.4.2 | GHSA-2099-demo-0001 | example-lib | UNSCORED | 15 | APPLICATION_DEPENDENCY | app-team | TRIAGE_REVIEW | PATCH_AVAILABLE
+team/app:1.4.3 | CVE-2022-4450 | openssl-libs | ACT_SOON | 7 | CONTAINER_IMAGE | image-platform | TRIAGE_REVIEW | UNKNOWN
+team/app:1.4.3 | GHSA-2099-demo-0001 | example-lib | UNSCORED | 15 | APPLICATION_DEPENDENCY | app-team | TRIAGE_REVIEW | PATCH_AVAILABLE
+team/worker:2.0 | CVE-2022-4450 | libcrypto3 | ACT_SOON | 7 | CONTAINER_IMAGE | tools-team | TRIAGE_REVIEW | UNKNOWN

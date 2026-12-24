@@ -1,0 +1,1913 @@
+{
+ "ArtifactName": "/benchmark/pygoat",
+ "ArtifactType": "repository",
+ "Metadata": {},
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "c39f2733cf89ec04"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "7604242192f7622a"
+     }
+    }
+   ],
+   "Target": "challenge/labs/bopla_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "c39f2733cf89ec04"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "7604242192f7622a"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "dce01d9d6a0acee5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "53b5366c10ee0ac2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "744bcab86bb5f0b0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "499194e6a34594d3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "e46d8e4e70827825"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "a0e60a3940f473c8"
+     }
+    }
+   ],
+   "Target": "challenge/labs/business_logic_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "dce01d9d6a0acee5"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "53b5366c10ee0ac2"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "499194e6a34594d3"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "30d9c4f4fa7c4af5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "1e2b284bd07c620e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "987b29f0f1bc9f08"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "bbb79a07d809f22f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "2ac412e9a8960ab5"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "58748eef0e7eb844"
+     }
+    }
+   ],
+   "Target": "challenge/labs/security_headers_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "30d9c4f4fa7c4af5"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "1e2b284bd07c620e"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "bbb79a07d809f22f"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "ff44819b0d663307"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/gunicorn@20.1.0",
+      "UID": "fd9bd648972cae9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "9b94c650ca0d706b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pillow@8.0.0",
+      "UID": "1fbdbb4abed2b469"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pyyaml@5.1",
+      "UID": "a79175ed984634f3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "65515a7b58a02b4c"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/a9_uckv_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "ff44819b0d663307"
+     },
+     "PkgName": "flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "9b94c650ca0d706b"
+     },
+     "PkgName": "jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "12.3.0",
+     "InstalledVersion": "8.0.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pillow@8.0.0",
+      "UID": "1fbdbb4abed2b469"
+     },
+     "PkgName": "pillow",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-54060"
+    },
+    {
+     "FixedVersion": "13.0.0",
+     "InstalledVersion": "8.0.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pillow@8.0.0",
+      "UID": "1fbdbb4abed2b469"
+     },
+     "PkgName": "pillow",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-112391"
+    },
+    {
+     "FixedVersion": "5.2",
+     "InstalledVersion": "5.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pyyaml@5.1",
+      "UID": "a79175ed984634f3"
+     },
+     "PkgName": "pyyaml",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-20477"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "65515a7b58a02b4c"
+     },
+     "PkgName": "werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "65515a7b58a02b4c"
+     },
+     "PkgName": "werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@3.0.2",
+      "UID": "abf65c4103395c7a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@3.0.1",
+      "UID": "ce571e18adca2561"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/broken_access_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.0.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@3.0.2",
+      "UID": "abf65c4103395c7a"
+     },
+     "PkgName": "flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.0.3",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@3.0.1",
+      "UID": "ce571e18adca2561"
+     },
+     "PkgName": "werkzeug",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-34069"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "966403bfe8aa6454"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "d3e53cac1e07f883"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "39ac9f897e694c6d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "9e9514a9ad90864a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/blinker@1.6.2",
+      "UID": "e494eda0b334ccf8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "678d62993210b878"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "d6aa66c4b4f2659d"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/broken_auth_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "966403bfe8aa6454"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "d3e53cac1e07f883"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "9e9514a9ad90864a"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "e269313ad75509bf"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "2bed708e10cf3f03"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f36af607a9d91faa"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/command_injection_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "e269313ad75509bf"
+     },
+     "PkgName": "Flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "2bed708e10cf3f03"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f36af607a9d91faa"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f36af607a9d91faa"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/argon2-cffi@21.3.0",
+      "UID": "7843ca04cb5e81e6"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "6ccfce87482bd151"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "aadbb1851ed5d406"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/crypto_failure_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "6ccfce87482bd151"
+     },
+     "PkgName": "flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "aadbb1851ed5d406"
+     },
+     "PkgName": "werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "aadbb1851ed5d406"
+     },
+     "PkgName": "werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "a806a35fe42a39f3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "15e811198de2e553"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "87a29970e2d9a0d5"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/dependency_attack_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "a806a35fe42a39f3"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "15e811198de2e553"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "87a29970e2d9a0d5"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@3.0.0",
+      "UID": "6775ba1539ea084"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@3.0.1",
+      "UID": "8eb47bbd87cc9941"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/insec_des_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.0.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@3.0.0",
+      "UID": "6775ba1539ea084"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.0.3",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@3.0.1",
+      "UID": "8eb47bbd87cc9941"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-34069"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "2d0d9615d6c62ff2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask-login@0.5.0",
+      "UID": "bd952bfa8b27a9b6"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask-sqlalchemy@3.1.1",
+      "UID": "408ef6bcfab51a99"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "9a98b42ee7292213"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/insecure_design_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.2.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "2d0d9615d6c62ff2"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.9",
+     "InstalledVersion": "2.2.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "9a98b42ee7292213"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-102598"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.2.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "9a98b42ee7292213"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "d5ed649b5f9a1d34"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "54bb072d9b8e718e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "95a8dcfa7a824818"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "d43a98803d0c564b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "c6803092cc235b38"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "84c902949b170869"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/insufficient_logging_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "d5ed649b5f9a1d34"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "95a8dcfa7a824818"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "c6803092cc235b38"
+     },
+     "PkgName": "flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "6df764aa471463a8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "d24b7821eb99c080"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "fd03dc148d117085"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/open_source_library_attack_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "6df764aa471463a8"
+     },
+     "PkgName": "Flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "d24b7821eb99c080"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "fd03dc148d117085"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "fd03dc148d117085"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "622f74271ca07a3d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "350698fbf09c16cd"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f712566caf1b75cc"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/package_injection_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "622f74271ca07a3d"
+     },
+     "PkgName": "Flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "350698fbf09c16cd"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f712566caf1b75cc"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "f712566caf1b75cc"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.3",
+      "UID": "99d72fac9e88caf2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.3",
+      "UID": "a599640e4325287e"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/sde/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.3",
+      "UID": "99d72fac9e88caf2"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    },
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.3",
+      "UID": "a599640e4325287e"
+     },
+     "PkgName": "flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "7d4fe18081caec5e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pyjwt@2.8.0",
+      "UID": "d82268c7849d89f2"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/python-dotenv@0.21.1",
+      "UID": "44f1669d96f539e5"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/sec_misconfig/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.2.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "7d4fe18081caec5e"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "2.14.0",
+     "InstalledVersion": "2.8.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pyjwt@2.8.0",
+      "UID": "d82268c7849d89f2"
+     },
+     "PkgName": "PyJWT",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-101917"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/django@3.2.18",
+      "UID": "8940f6f0f2ecb566"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/django-crispy-forms@1.14.0",
+      "UID": "626eab642e5519da"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/requests@2.28.1",
+      "UID": "de91b97082f71d6f"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/sensitive_data_exposure/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "5.1.1, 5.0.9, 4.2.16",
+     "InstalledVersion": "3.2.18",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@3.2.18",
+      "UID": "8940f6f0f2ecb566"
+     },
+     "PkgName": "django",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-45231"
+    },
+    {
+     "FixedVersion": "5.2.16, 6.0.7",
+     "InstalledVersion": "3.2.18",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@3.2.18",
+      "UID": "8940f6f0f2ecb566"
+     },
+     "PkgName": "django",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-48588"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "b8b6739ea988e57c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "313ec998944a93c4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "75a280efe3a4aa21"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/software_integrity_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "b8b6739ea988e57c"
+     },
+     "PkgName": "Flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "313ec998944a93c4"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "75a280efe3a4aa21"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "75a280efe3a4aa21"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "4075c96b67d1d254"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "fce5e0782b45a378"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "a21191d5b0e613e1"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/sql_injection_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "2.3.2, 2.2.5",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.0.1",
+      "UID": "4075c96b67d1d254"
+     },
+     "PkgName": "Flask",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-30861"
+    },
+    {
+     "FixedVersion": "3.1.5",
+     "InstalledVersion": "3.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.0.1",
+      "UID": "fce5e0782b45a378"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-56201"
+    },
+    {
+     "FixedVersion": "3.0.6",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "a21191d5b0e613e1"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-49767"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.0.1",
+      "UID": "a21191d5b0e613e1"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "75e17d9c97673285"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "109908c605c76032"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "94a69f29f996c0db"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "98a016769426362e"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "fc6b32f05244971c"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "a8f58ab60eab6d2e"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/template_injection_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "75e17d9c97673285"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "94a69f29f996c0db"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "fc6b32f05244971c"
+     },
+     "PkgName": "flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "b1cd0af198b07b9f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "98704531b177e0f8"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/markupsafe@2.1.3",
+      "UID": "6cddb3f64976a086"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "ae94f100d1be8d69"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/click@8.1.7",
+      "UID": "8774f44254a3f5e3"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/itsdangerous@2.1.2",
+      "UID": "9e691dc10c2f7c4e"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/xss_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.3.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.3.3",
+      "UID": "b1cd0af198b07b9f"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "3.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/jinja2@3.1.2",
+      "UID": "98704531b177e0f8"
+     },
+     "PkgName": "Jinja2",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-22195"
+    },
+    {
+     "FixedVersion": "3.0.1, 2.3.8",
+     "InstalledVersion": "2.3.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.3.7",
+      "UID": "ae94f100d1be8d69"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-46136"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "2cf63fbc48d12566"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/flask-sqlalchemy@3.1.1",
+      "UID": "8f04802a75783311"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "e4bea3d2fcf96cbd"
+     }
+    }
+   ],
+   "Target": "dockerized_labs/xxe_lab/requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "3.1.3",
+     "InstalledVersion": "2.2.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/flask@2.2.5",
+      "UID": "2cf63fbc48d12566"
+     },
+     "PkgName": "Flask",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27205"
+    },
+    {
+     "FixedVersion": "3.1.9",
+     "InstalledVersion": "2.2.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "e4bea3d2fcf96cbd"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-102598"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.2.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.2.2",
+      "UID": "e4bea3d2fcf96cbd"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    }
+   ]
+  },
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/django@4.2",
+      "UID": "9d8234d1e27d94c0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pillow@12.1.0",
+      "UID": "bb83dc95fee1e5a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pyjwt@2.4.0",
+      "UID": "a1d6d27795a8518f"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pyyaml@5.1",
+      "UID": "16d6fe85728e1bae"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/werkzeug@2.1.2",
+      "UID": "bd308e9b4e0cee58"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/argon2-cffi@21.3.0",
+      "UID": "1a829d76f023bae9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/argon2-cffi-bindings@21.2.0",
+      "UID": "2c93a5cf0fbb2636"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/asgiref@3.6.0",
+      "UID": "e4c69537ffbcaef4"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/black@26.1.0",
+      "UID": "d31a3234e289d52d"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/certifi@2022.12.7",
+      "UID": "67a7f08e3d371250"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/cffi@2.0.0",
+      "UID": "82881d00014a060a"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/charset-normalizer@3.0.1",
+      "UID": "85f9753223e1a308"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/crispy-bootstrap4@2022.1",
+      "UID": "f5e7177b8073c12"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/cryptography@39.0.1",
+      "UID": "c4683d5797fba567"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/defusedxml@0.7.1",
+      "UID": "3a5fa15ea8cafce0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/dj-database-url@0.5.0",
+      "UID": "894ff322ccc61377"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/django-allauth@0.52.0",
+      "UID": "5f02a38ce0c2c5f0"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/django-crispy-forms@2.3",
+      "UID": "df8fd3d3c59d9a7b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/docker@7.1.0",
+      "UID": "f1952bffd7bbff15"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/gunicorn@23.0.0",
+      "UID": "2bd5d94c015421c9"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/idna@3.4",
+      "UID": "c218db37a2b6ea67"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/oauthlib@3.2.2",
+      "UID": "9d0cd1d5fdea440b"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pre-commit@4.5.1",
+      "UID": "8458ea80cadf43cf"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pycparser@2.21",
+      "UID": "d8ac5f004deda204"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/python3-openid@3.2.0",
+      "UID": "2049129b10b63346"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/pytz@2020.1",
+      "UID": "b3ea5b43ba424f17"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/requests@2.28.2",
+      "UID": "e758146233a52360"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/requests-oauthlib@1.3.1",
+      "UID": "a15e6e5476ca0d29"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/sqlparse@0.3.1",
+      "UID": "7e787d1d2c450d00"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/urllib3@1.26.9",
+      "UID": "eea6f0a046eaf845"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/whitenoise@6.2.0",
+      "UID": "ddc91d538b94a282"
+     }
+    },
+    {
+     "Identifier": {
+      "PURL": "pkg:pypi/zipp@3.8.0",
+      "UID": "817b49abb8a55d9f"
+     }
+    }
+   ],
+   "Target": "requirements.txt",
+   "Type": "pip",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "6.0.4, 5.2.13, 4.2.30",
+     "InstalledVersion": "4.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@4.2",
+      "UID": "9d8234d1e27d94c0"
+     },
+     "PkgName": "Django",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-33034"
+    },
+    {
+     "FixedVersion": "3.2.21, 4.1.11, 4.2.5",
+     "InstalledVersion": "4.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@4.2",
+      "UID": "9d8234d1e27d94c0"
+     },
+     "PkgName": "Django",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-41164"
+    },
+    {
+     "FixedVersion": "5.1.1, 5.0.9, 4.2.16",
+     "InstalledVersion": "4.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@4.2",
+      "UID": "9d8234d1e27d94c0"
+     },
+     "PkgName": "Django",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-45231"
+    },
+    {
+     "FixedVersion": "5.2.15, 6.0.6",
+     "InstalledVersion": "4.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/django@4.2",
+      "UID": "9d8234d1e27d94c0"
+     },
+     "PkgName": "Django",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-6873"
+    },
+    {
+     "FixedVersion": "12.2.0",
+     "InstalledVersion": "12.1.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pillow@12.1.0",
+      "UID": "bb83dc95fee1e5a"
+     },
+     "PkgName": "Pillow",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-42309"
+    },
+    {
+     "FixedVersion": "2.14.0",
+     "InstalledVersion": "2.4.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pyjwt@2.4.0",
+      "UID": "a1d6d27795a8518f"
+     },
+     "PkgName": "PyJWT",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-102271"
+    },
+    {
+     "FixedVersion": "5.2",
+     "InstalledVersion": "5.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/pyyaml@5.1",
+      "UID": "16d6fe85728e1bae"
+     },
+     "PkgName": "PyYAML",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-20477"
+    },
+    {
+     "FixedVersion": "3.1.6",
+     "InstalledVersion": "2.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.1.2",
+      "UID": "bd308e9b4e0cee58"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-27199"
+    },
+    {
+     "FixedVersion": "2.2.3",
+     "InstalledVersion": "2.1.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/werkzeug@2.1.2",
+      "UID": "bd308e9b4e0cee58"
+     },
+     "PkgName": "Werkzeug",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-23934"
+    },
+    {
+     "FixedVersion": "26.10.1",
+     "InstalledVersion": "26.1.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/black@26.1.0",
+      "UID": "d31a3234e289d52d"
+     },
+     "PkgName": "black",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-114134"
+    },
+    {
+     "FixedVersion": "2024.7.4",
+     "InstalledVersion": "2022.12.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/certifi@2022.12.7",
+      "UID": "67a7f08e3d371250"
+     },
+     "PkgName": "certifi",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-39689"
+    },
+    {
+     "FixedVersion": "42.0.2",
+     "InstalledVersion": "39.0.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/cryptography@39.0.1",
+      "UID": "c4683d5797fba567"
+     },
+     "PkgName": "cryptography",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-0727"
+    },
+    {
+     "FixedVersion": "0.5.0",
+     "InstalledVersion": "0.3.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/sqlparse@0.3.1",
+      "UID": "7e787d1d2c450d00"
+     },
+     "PkgName": "sqlparse",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-4340"
+    },
+    {
+     "FixedVersion": "2.6.0",
+     "InstalledVersion": "1.26.9",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/urllib3@1.26.9",
+      "UID": "eea6f0a046eaf845"
+     },
+     "PkgName": "urllib3",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-66471"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

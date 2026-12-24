@@ -1,0 +1,3 @@
+HostName,CveId,ProductVendor,ProductName,ProductVersion
+fw-01.example.test,CVE-2099-10001,Example Corp,openssl,1.0.2
+fw-01.example.test,CVE-2099-10003,Example Corp,zlib,1.2.8

@@ -1,0 +1,167 @@
+{
+  "schema": "evaluation/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": {
+    "run_id": "run-5e6f7a8b",
+    "rule_version": "0.1b",
+    "started_at": "2099-01-02T03:04:05Z"
+  },
+  "previous_run_id": "run-1a2b3c4d",
+  "dry_run": false,
+  "counts": {
+    "findings": 5,
+    "assets": 1,
+    "by_tier": {
+      "ACT_NOW": 0,
+      "ACT_SOON": 5,
+      "UNSCORED": 0,
+      "TRACK": 0,
+      "DEFER": 0
+    },
+    "by_queue": {
+      "PATCH": 1,
+      "MODERNIZATION": 1,
+      "COMPENSATING_CONTROL": 0,
+      "TRIAGE_REVIEW": 3,
+      "SUPPRESSED": 0,
+      "DEFERRED": 0
+    }
+  },
+  "changes": [
+    {
+      "finding_id": "8539bcbd-e60d-5b36-b8a5-6c3f8b4b8fb7",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "advisory": "CVE-2099-30003",
+      "package": "kernel-headers",
+      "kind": "changed",
+      "before": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "unknown",
+        "exposure": "unknown"
+      },
+      "after": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "platform-team",
+        "exposure": "internal"
+      }
+    },
+    {
+      "finding_id": "c3ded03f-6880-5b76-bbbb-8c55a48f9e91",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "advisory": "CVE-2099-30004",
+      "package": "example-lib",
+      "kind": "changed",
+      "before": {
+        "tier": "ACT_SOON",
+        "queue": "PATCH",
+        "owner": "unknown",
+        "exposure": "unknown"
+      },
+      "after": {
+        "tier": "ACT_SOON",
+        "queue": "PATCH",
+        "owner": "app-team",
+        "exposure": "internal"
+      }
+    },
+    {
+      "finding_id": "c45f92c6-42d7-5822-a658-7d6a16f5f78d",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "advisory": "CVE-2099-30001",
+      "package": "openssl-libs",
+      "kind": "changed",
+      "before": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "unknown",
+        "exposure": "unknown"
+      },
+      "after": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "platform-team",
+        "exposure": "internal"
+      }
+    },
+    {
+      "finding_id": "d9624818-2d07-5841-82a7-c37b3ab416c6",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "advisory": "GHSA-2099-aaaa-bbbb",
+      "package": "left-example",
+      "kind": "changed",
+      "before": {
+        "tier": "ACT_SOON",
+        "queue": "MODERNIZATION",
+        "owner": "unknown",
+        "exposure": "unknown"
+      },
+      "after": {
+        "tier": "ACT_SOON",
+        "queue": "MODERNIZATION",
+        "owner": "app-team",
+        "exposure": "internal"
+      }
+    },
+    {
+      "finding_id": "edb6ef27-4683-52fa-824b-942736d83083",
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "advisory": "CVE-2099-30002",
+      "package": "glibc",
+      "kind": "changed",
+      "before": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "unknown",
+        "exposure": "unknown"
+      },
+      "after": {
+        "tier": "ACT_SOON",
+        "queue": "TRIAGE_REVIEW",
+        "owner": "platform-team",
+        "exposure": "internal"
+      }
+    }
+  ]
+}

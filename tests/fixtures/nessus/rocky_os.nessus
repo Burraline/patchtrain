@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Credentialed Linux Audit</policyName></Policy>
+<Report name="synthetic unknown os">
+<ReportHost name="host-001.example.test">
+<HostProperties>
+<tag name="host-fqdn">host-001.example.test</tag>
+<tag name="operating-system">Linux Kernel 4.18.0 on Rocky Linux release 8.9</tag>
+</HostProperties>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="900001" pluginName="Example finding" pluginFamily="General">
+<cve>CVE-2099-10001</cve>
+</ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

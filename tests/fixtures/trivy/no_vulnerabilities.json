@@ -1,0 +1,78 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2099-01-03T04:05:06.000000000Z",
+  "ArtifactName": "registry.example.test/team/app:1.0.0",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "redhat",
+      "Name": "9.4"
+    },
+    "ImageID": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "DiffIDs": [
+      "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "RepoTags": [
+      "registry.example.test/team/app:1.0.0"
+    ],
+    "RepoDigests": [
+      "registry.example.test/team/app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "Results": [
+    {
+      "Target": "registry.example.test/team/app:1.0.0 (redhat 9.4)",
+      "Class": "os-pkgs",
+      "Type": "redhat"
+    },
+    {
+      "Target": "app/.env",
+      "Class": "secret",
+      "Secrets": [
+        {
+          "RuleID": "example-rule",
+          "Category": "Example",
+          "Severity": "HIGH",
+          "Title": "Synthetic secret",
+          "StartLine": 1,
+          "EndLine": 1,
+          "Match": "KEY=****"
+        }
+      ]
+    },
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 1,
+        "Failures": 1
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Dockerfile Security Check",
+          "ID": "DS-2099",
+          "Title": "Synthetic misconfiguration",
+          "Severity": "LOW",
+          "Status": "FAIL"
+        }
+      ]
+    },
+    {
+      "Target": "OS Packages",
+      "Class": "license",
+      "Licenses": [
+        {
+          "Severity": "LOW",
+          "Category": "notice",
+          "PkgName": "bash",
+          "Name": "GPL-3.0"
+        }
+      ]
+    }
+  ]
+}

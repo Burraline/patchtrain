@@ -1,0 +1,198 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2099-01-03T04:05:06.000000000Z",
+  "ArtifactName": "registry.example.test/team/multi:1",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "redhat",
+      "Name": "9.4"
+    },
+    "ImageID": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "DiffIDs": [
+      "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "RepoTags": [
+      "registry.example.test/team/multi:1"
+    ],
+    "RepoDigests": [
+      "registry.example.test/team/multi@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "Results": [
+    {
+      "Target": "registry.example.test/team/multi:1 (redhat 9.4)",
+      "Class": "os-pkgs",
+      "Type": "redhat",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-37001",
+          "PkgID": "kernel-modules@5.14.0-427.el9",
+          "PkgName": "kernel-modules",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/kernel-modules@5.14.0-427.el9",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "5.14.0-427.el9",
+          "FixedVersion": "5.14.0-503.el9",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-37001",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in kernel-modules",
+          "Description": "A synthetic description for CVE-2099-37001.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-37001"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-37001",
+          "PkgID": "kernel-modules@5.14.0-362.el9",
+          "PkgName": "kernel-modules",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/kernel-modules@5.14.0-362.el9",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "5.14.0-362.el9",
+          "FixedVersion": "5.14.0-503.el9",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-37001",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in kernel-modules",
+          "Description": "A synthetic description for CVE-2099-37001.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-37001"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "Target": "app/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-37002",
+          "PkgID": "example-lib@1.0.0",
+          "PkgName": "example-lib",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/example-lib@1.0.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0.0",
+          "FixedVersion": "1.0.9",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-37002",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in example-lib",
+          "Description": "A synthetic description for CVE-2099-37002.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-37002"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-37002",
+          "PkgID": "example-lib@2.0.0",
+          "PkgName": "example-lib",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/example-lib@2.0.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "2.0.0",
+          "FixedVersion": "2.0.9",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-37002",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in example-lib",
+          "Description": "A synthetic description for CVE-2099-37002.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-37002"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

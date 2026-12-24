@@ -1,0 +1,340 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2099-01-03T04:05:06.000000000Z",
+  "ArtifactName": "registry.example.test/team/states:1",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "redhat",
+      "Name": "9.4"
+    },
+    "ImageID": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "DiffIDs": [
+      "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "RepoTags": [
+      "registry.example.test/team/states:1"
+    ],
+    "RepoDigests": [
+      "registry.example.test/team/states@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "Results": [
+    {
+      "Target": "registry.example.test/team/states:1 (redhat 9.4)",
+      "Class": "os-pkgs",
+      "Type": "redhat",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-39000",
+          "PkgID": "state-pkg-0@1.0",
+          "PkgName": "state-pkg-0",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-0@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "unknown",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39000",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-0",
+          "Description": "A synthetic description for CVE-2099-39000.",
+          "Severity": "UNKNOWN",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39000"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39001",
+          "PkgID": "state-pkg-1@1.0",
+          "PkgName": "state-pkg-1",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-1@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "not_affected",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39001",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-1",
+          "Description": "A synthetic description for CVE-2099-39001.",
+          "Severity": "LOW",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39001"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39002",
+          "PkgID": "state-pkg-2@1.0",
+          "PkgName": "state-pkg-2",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-2@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "affected",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39002",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-2",
+          "Description": "A synthetic description for CVE-2099-39002.",
+          "Severity": "MEDIUM",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39002"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39003",
+          "PkgID": "state-pkg-3@1.0",
+          "PkgName": "state-pkg-3",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-3@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "FixedVersion": "1.1",
+          "Status": "fixed",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39003",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-3",
+          "Description": "A synthetic description for CVE-2099-39003.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39003"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39004",
+          "PkgID": "state-pkg-4@1.0",
+          "PkgName": "state-pkg-4",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-4@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "under_investigation",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39004",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-4",
+          "Description": "A synthetic description for CVE-2099-39004.",
+          "Severity": "CRITICAL",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39004"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39005",
+          "PkgID": "state-pkg-5@1.0",
+          "PkgName": "state-pkg-5",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-5@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "will_not_fix",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39005",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-5",
+          "Description": "A synthetic description for CVE-2099-39005.",
+          "Severity": "UNKNOWN",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39005"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39006",
+          "PkgID": "state-pkg-6@1.0",
+          "PkgName": "state-pkg-6",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-6@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "fix_deferred",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39006",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-6",
+          "Description": "A synthetic description for CVE-2099-39006.",
+          "Severity": "LOW",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39006"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2099-39007",
+          "PkgID": "state-pkg-7@1.0",
+          "PkgName": "state-pkg-7",
+          "PkgIdentifier": {
+            "PURL": "pkg:generic/state-pkg-7@1.0",
+            "UID": "0000000000000000"
+          },
+          "InstalledVersion": "1.0",
+          "Status": "end_of_life",
+          "Layer": {
+            "DiffID": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "SeveritySource": "redhat",
+          "PrimaryURL": "https://example.test/advisories/CVE-2099-39007",
+          "DataSource": {
+            "ID": "redhat",
+            "Name": "Example vendor data",
+            "URL": "https://example.test/data"
+          },
+          "Title": "Synthetic flaw in state-pkg-7",
+          "Description": "A synthetic description for CVE-2099-39007.",
+          "Severity": "MEDIUM",
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://example.test/advisories/CVE-2099-39007"
+          ],
+          "PublishedDate": "2099-01-01T00:00:00Z",
+          "LastModifiedDate": "2099-01-02T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "registry.example.test/team/x:1",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "x",
+      "Class": "os-pkgs",
+      "Type": "redhat",
+      "Vulnerabilities": "none"
+    },
+    {
+      "Target": "y",
+      "Class": "os-pkgs",
+      "Type": "redhat",
+      "Vulnerabilities": [
+        1,
+        "two",
+        null,
+        {
+          "VulnerabilityID": [
+            "CVE-2099-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

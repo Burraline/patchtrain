@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/coverage-review-1.schema.json",
+  "title": "Patchtrain coverage review, coverage-review/1",
+  "description": "Printed by coverage-review --format json (spec row OS-D13). generated_at is the time staleness is measured against; run is null. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "coverage-review/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "stale_days",
+        "needs_review",
+        "assumed_closures"
+      ],
+      "properties": {
+        "stale_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "needs_review": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "finding_id",
+              "status",
+              "stale",
+              "days_unobserved",
+              "last_observed_at",
+              "advisory",
+              "asset",
+              "reason",
+              "title"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "reopened",
+                  "needs_review"
+                ]
+              },
+              "stale": {
+                "type": "boolean"
+              },
+              "days_unobserved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_observed_at": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+              },
+              "advisory": {
+                "type": "string"
+              },
+              "asset": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "assumed_closures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "finding_id",
+              "scan_id",
+              "closed_at",
+              "advisory",
+              "asset",
+              "title"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string"
+              },
+              "scan_id": {
+                "type": "string"
+              },
+              "closed_at": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+              },
+              "advisory": {
+                "type": "string"
+              },
+              "asset": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

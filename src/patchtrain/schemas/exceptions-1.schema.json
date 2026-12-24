@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/exceptions-1.schema.json",
+  "title": "Patchtrain exception list, exceptions/1",
+  "description": "Printed by exception list --format json (spec row OS-D13). run is null: the list is not of one run. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body",
+        "properties": {
+          "run": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "exceptions/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "exceptions"
+      ],
+      "properties": {
+        "exceptions": {
+          "description": "Every exception, oldest first.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "exception_id",
+              "status",
+              "type",
+              "scope",
+              "finding_id",
+              "advisory",
+              "package",
+              "target",
+              "approved_by",
+              "reason",
+              "created_at",
+              "expires_at",
+              "revoked_at"
+            ],
+            "properties": {
+              "exception_id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "future",
+                  "expired",
+                  "revoked"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "risk_accepted",
+                  "false_positive",
+                  "compensating_control"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "finding",
+                  "advisory_cluster",
+                  "advisory_owner"
+                ]
+              },
+              "finding_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "advisory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "package": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approved_by": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "created_at": {
+                "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+              },
+              "expires_at": {
+                "oneOf": [
+                  {
+                    "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revoked_at": {
+                "oneOf": [
+                  {
+                    "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

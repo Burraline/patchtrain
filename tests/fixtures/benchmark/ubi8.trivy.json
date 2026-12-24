@@ -1,0 +1,717 @@
+{
+ "ArtifactName": "registry.access.redhat.com/ubi8/ubi:8.4",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "ImageID": "sha256:b1e63aaae5cffb78e4af9f3a110dbad67e8013ca3de6d09f1ef496d00641e751",
+  "OS": {
+   "Family": "redhat",
+   "Name": "8.4"
+  },
+  "RepoDigests": [
+   "registry.access.redhat.com/ubi8/ubi@sha256:6f4f2ad88d7f6590d80e6cdeeddf9d9803e9df4648f9b5e0042927403ff2ec94"
+  ]
+ },
+ "Results": [
+  {
+   "Class": "os-pkgs",
+   "Packages": [
+    {
+     "ID": "curl@7.61.1-18.el8_4.2.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/curl@7.61.1-18.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "536323db5ce6f4a0"
+     },
+     "SrcName": "curl",
+     "SrcRelease": "18.el8_4.2",
+     "SrcVersion": "7.61.1"
+    },
+    {
+     "ID": "dbus-common@1.12.8-12.el8_4.2.noarch",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/dbus-common@1.12.8-12.el8_4.2?arch=noarch&distro=redhat-8.4&epoch=1",
+      "UID": "ea7155554566cb66"
+     },
+     "SrcEpoch": 1,
+     "SrcName": "dbus",
+     "SrcRelease": "12.el8_4.2",
+     "SrcVersion": "1.12.8"
+    },
+    {
+     "ID": "expat@2.2.5-4.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/expat@2.2.5-4.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "de862026452449bb"
+     },
+     "SrcName": "expat",
+     "SrcRelease": "4.el8",
+     "SrcVersion": "2.2.5"
+    },
+    {
+     "ID": "file-libs@5.33-16.el8_3.1.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/file-libs@5.33-16.el8_3.1?arch=x86_64&distro=redhat-8.4",
+      "UID": "149024b0a900ec5c"
+     },
+     "SrcName": "file",
+     "SrcRelease": "16.el8_3.1",
+     "SrcVersion": "5.33"
+    },
+    {
+     "ID": "gdb-gdbserver@8.2-15.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/gdb-gdbserver@8.2-15.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "82c61a52337494d5"
+     },
+     "SrcName": "gdb",
+     "SrcRelease": "15.el8",
+     "SrcVersion": "8.2"
+    },
+    {
+     "ID": "glib2@2.56.4-10.el8_4.1.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/glib2@2.56.4-10.el8_4.1?arch=x86_64&distro=redhat-8.4",
+      "UID": "89f4c9255401c025"
+     },
+     "SrcName": "glib2",
+     "SrcRelease": "10.el8_4.1",
+     "SrcVersion": "2.56.4"
+    },
+    {
+     "ID": "glibc@2.28-151.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/glibc@2.28-151.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "1691606de3fb8d4"
+     },
+     "SrcName": "glibc",
+     "SrcRelease": "151.el8",
+     "SrcVersion": "2.28"
+    },
+    {
+     "ID": "glibc-common@2.28-151.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/glibc-common@2.28-151.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "3202753e58807528"
+     },
+     "SrcName": "glibc",
+     "SrcRelease": "151.el8",
+     "SrcVersion": "2.28"
+    },
+    {
+     "ID": "gnutls@3.6.14-8.el8_3.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/gnutls@3.6.14-8.el8_3?arch=x86_64&distro=redhat-8.4",
+      "UID": "65da35b289c9efec"
+     },
+     "SrcName": "gnutls",
+     "SrcRelease": "8.el8_3",
+     "SrcVersion": "3.6.14"
+    },
+    {
+     "ID": "libacl@2.2.53-1.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libacl@2.2.53-1.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "a43d94f5eea04dcb"
+     },
+     "SrcName": "acl",
+     "SrcRelease": "1.el8",
+     "SrcVersion": "2.2.53"
+    },
+    {
+     "ID": "libarchive@3.3.3-1.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libarchive@3.3.3-1.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "355aac95d6874cba"
+     },
+     "SrcName": "libarchive",
+     "SrcRelease": "1.el8",
+     "SrcVersion": "3.3.3"
+    },
+    {
+     "ID": "libcurl@7.61.1-18.el8_4.2.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libcurl@7.61.1-18.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "40fe290557c7c12f"
+     },
+     "SrcName": "curl",
+     "SrcRelease": "18.el8_4.2",
+     "SrcVersion": "7.61.1"
+    },
+    {
+     "ID": "libssh@0.9.4-2.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libssh@0.9.4-2.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "ace34a863c5294ce"
+     },
+     "SrcName": "libssh",
+     "SrcRelease": "2.el8",
+     "SrcVersion": "0.9.4"
+    },
+    {
+     "ID": "libssh-config@0.9.4-2.el8.noarch",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libssh-config@0.9.4-2.el8?arch=noarch&distro=redhat-8.4",
+      "UID": "41bb1c5fe4f02e16"
+     },
+     "SrcName": "libssh",
+     "SrcRelease": "2.el8",
+     "SrcVersion": "0.9.4"
+    },
+    {
+     "ID": "libxml2@2.9.7-9.el8_4.2.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "96802bcd69e5864d"
+     },
+     "SrcName": "libxml2",
+     "SrcRelease": "9.el8_4.2",
+     "SrcVersion": "2.9.7"
+    },
+    {
+     "ID": "openldap@2.4.46-17.el8_4.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/openldap@2.4.46-17.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "bdb0d29b2187e7d5"
+     },
+     "SrcName": "openldap",
+     "SrcRelease": "17.el8_4",
+     "SrcVersion": "2.4.46"
+    },
+    {
+     "ID": "openssl-libs@1.1.1g-15.el8_3.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/openssl-libs@1.1.1g-15.el8_3?arch=x86_64&distro=redhat-8.4&epoch=1",
+      "UID": "c000486b0643cd11"
+     },
+     "SrcEpoch": 1,
+     "SrcName": "openssl",
+     "SrcRelease": "15.el8_3",
+     "SrcVersion": "1.1.1g"
+    },
+    {
+     "ID": "platform-python@3.6.8-39.el8_4.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/platform-python@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "a0e8dbc8d3802a8c"
+     },
+     "SrcName": "python3",
+     "SrcRelease": "39.el8_4",
+     "SrcVersion": "3.6.8"
+    },
+    {
+     "ID": "platform-python-setuptools@39.2.0-6.el8.noarch",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/platform-python-setuptools@39.2.0-6.el8?arch=noarch&distro=redhat-8.4",
+      "UID": "cd052658ff791e54"
+     },
+     "SrcName": "python-setuptools",
+     "SrcRelease": "6.el8",
+     "SrcVersion": "39.2.0"
+    },
+    {
+     "ID": "python3-libs@3.6.8-39.el8_4.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/python3-libs@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "9d49c9d59ae42a6d"
+     },
+     "SrcName": "python3",
+     "SrcRelease": "39.el8_4",
+     "SrcVersion": "3.6.8"
+    },
+    {
+     "ID": "python3-libxml2@2.9.7-9.el8_4.2.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/python3-libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "36db7156354039c3"
+     },
+     "SrcName": "libxml2",
+     "SrcRelease": "9.el8_4.2",
+     "SrcVersion": "2.9.7"
+    },
+    {
+     "ID": "python3-syspurpose@1.28.13-4.el8_4.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/python3-syspurpose@1.28.13-4.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "f4bbc3ce6b458ed4"
+     },
+     "SrcName": "subscription-manager",
+     "SrcRelease": "4.el8_4",
+     "SrcVersion": "1.28.13"
+    },
+    {
+     "ID": "rpm@4.14.3-14.el8_4.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/rpm@4.14.3-14.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "10e23bdee41fe339"
+     },
+     "SrcName": "rpm",
+     "SrcRelease": "14.el8_4",
+     "SrcVersion": "4.14.3"
+    },
+    {
+     "ID": "systemd-pam@239-45.el8_4.3.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/systemd-pam@239-45.el8_4.3?arch=x86_64&distro=redhat-8.4",
+      "UID": "c47877e8fc593b01"
+     },
+     "SrcName": "systemd",
+     "SrcRelease": "45.el8_4.3",
+     "SrcVersion": "239"
+    },
+    {
+     "ID": "vim-minimal@8.0.1763-15.el8.x86_64",
+     "Identifier": {
+      "PURL": "pkg:rpm/redhat/vim-minimal@8.0.1763-15.el8?arch=x86_64&distro=redhat-8.4&epoch=2",
+      "UID": "fdd384742e96d01d"
+     },
+     "SrcEpoch": 2,
+     "SrcName": "vim",
+     "SrcRelease": "15.el8",
+     "SrcVersion": "8.0.1763"
+    }
+   ],
+   "Target": "registry.access.redhat.com/ubi8/ubi:8.4 (redhat 8.4)",
+   "Type": "redhat",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "7.61.1-34.el8_10.21",
+     "InstalledVersion": "7.61.1-18.el8_4.2",
+     "PkgID": "curl@7.61.1-18.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/curl@7.61.1-18.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "536323db5ce6f4a0"
+     },
+     "PkgName": "curl",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-18924"
+    },
+    {
+     "InstalledVersion": "1:1.12.8-12.el8_4.2",
+     "PkgID": "dbus-common@1.12.8-12.el8_4.2.noarch",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/dbus-common@1.12.8-12.el8_4.2?arch=noarch&distro=redhat-8.4&epoch=1",
+      "UID": "ea7155554566cb66"
+     },
+     "PkgName": "dbus-common",
+     "Severity": "HIGH",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-143951"
+    },
+    {
+     "InstalledVersion": "1:1.12.8-12.el8_4.2",
+     "PkgID": "dbus-common@1.12.8-12.el8_4.2.noarch",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/dbus-common@1.12.8-12.el8_4.2?arch=noarch&distro=redhat-8.4&epoch=1",
+      "UID": "ea7155554566cb66"
+     },
+     "PkgName": "dbus-common",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-120749"
+    },
+    {
+     "FixedVersion": "2.5.0-1.el8_10",
+     "InstalledVersion": "2.2.5-4.el8",
+     "PkgID": "expat@2.2.5-4.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/expat@2.2.5-4.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "de862026452449bb"
+     },
+     "PkgName": "expat",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-59375"
+    },
+    {
+     "FixedVersion": "2.5.0-6.el8_10",
+     "InstalledVersion": "2.2.5-4.el8",
+     "PkgID": "expat@2.2.5-4.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/expat@2.2.5-4.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "de862026452449bb"
+     },
+     "PkgName": "expat",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-77214"
+    },
+    {
+     "InstalledVersion": "5.33-16.el8_3.1",
+     "PkgID": "file-libs@5.33-16.el8_3.1.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/file-libs@5.33-16.el8_3.1?arch=x86_64&distro=redhat-8.4",
+      "UID": "149024b0a900ec5c"
+     },
+     "PkgName": "file-libs",
+     "Severity": "MEDIUM",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2019-8905"
+    },
+    {
+     "InstalledVersion": "8.2-15.el8",
+     "PkgID": "gdb-gdbserver@8.2-15.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/gdb-gdbserver@8.2-15.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "82c61a52337494d5"
+     },
+     "PkgName": "gdb-gdbserver",
+     "Severity": "HIGH",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2026-6846"
+    },
+    {
+     "FixedVersion": "2.56.4-170.el8_10",
+     "InstalledVersion": "2.56.4-10.el8_4.1",
+     "PkgID": "glib2@2.56.4-10.el8_4.1.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/glib2@2.56.4-10.el8_4.1?arch=x86_64&distro=redhat-8.4",
+      "UID": "89f4c9255401c025"
+     },
+     "PkgName": "glib2",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-58016"
+    },
+    {
+     "FixedVersion": "2.28-251.el8_10.37",
+     "InstalledVersion": "2.28-151.el8",
+     "PkgID": "glibc@2.28-151.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/glibc@2.28-151.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "1691606de3fb8d4"
+     },
+     "PkgName": "glibc",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-4046"
+    },
+    {
+     "InstalledVersion": "2.28-151.el8",
+     "PkgID": "glibc-common@2.28-151.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/glibc-common@2.28-151.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "3202753e58807528"
+     },
+     "PkgName": "glibc-common",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-97399"
+    },
+    {
+     "FixedVersion": "3.6.16-4.el8",
+     "InstalledVersion": "3.6.14-8.el8_3",
+     "PkgID": "gnutls@3.6.14-8.el8_3.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/gnutls@3.6.14-8.el8_3?arch=x86_64&distro=redhat-8.4",
+      "UID": "65da35b289c9efec"
+     },
+     "PkgName": "gnutls",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-20232"
+    },
+    {
+     "InstalledVersion": "3.6.14-8.el8_3",
+     "PkgID": "gnutls@3.6.14-8.el8_3.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/gnutls@3.6.14-8.el8_3?arch=x86_64&distro=redhat-8.4",
+      "UID": "65da35b289c9efec"
+     },
+     "PkgName": "gnutls",
+     "Severity": "LOW",
+     "Status": "will_not_fix",
+     "VulnerabilityID": "CVE-2021-4209"
+    },
+    {
+     "FixedVersion": "2.4.0-1.el8_10",
+     "InstalledVersion": "2.2.53-1.el8",
+     "PkgID": "libacl@2.2.53-1.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libacl@2.2.53-1.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "a43d94f5eea04dcb"
+     },
+     "PkgName": "libacl",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-54369"
+    },
+    {
+     "InstalledVersion": "3.3.3-1.el8",
+     "PkgID": "libarchive@3.3.3-1.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libarchive@3.3.3-1.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "355aac95d6874cba"
+     },
+     "PkgName": "libarchive",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2025-1632"
+    },
+    {
+     "FixedVersion": "7.61.1-22.el8_6.4",
+     "InstalledVersion": "7.61.1-18.el8_4.2",
+     "PkgID": "libcurl@7.61.1-18.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libcurl@7.61.1-18.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "40fe290557c7c12f"
+     },
+     "PkgName": "libcurl",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-32208"
+    },
+    {
+     "FixedVersion": "7.61.1-30.el8_8.3",
+     "InstalledVersion": "7.61.1-18.el8_4.2",
+     "PkgID": "libcurl@7.61.1-18.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libcurl@7.61.1-18.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "40fe290557c7c12f"
+     },
+     "PkgName": "libcurl",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-27536"
+    },
+    {
+     "FixedVersion": "0.9.6-13.el8_9",
+     "InstalledVersion": "0.9.4-2.el8",
+     "PkgID": "libssh@0.9.4-2.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libssh@0.9.4-2.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "ace34a863c5294ce"
+     },
+     "PkgName": "libssh",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-48795"
+    },
+    {
+     "InstalledVersion": "0.9.4-2.el8",
+     "PkgID": "libssh@0.9.4-2.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libssh@0.9.4-2.el8?arch=x86_64&distro=redhat-8.4",
+      "UID": "ace34a863c5294ce"
+     },
+     "PkgName": "libssh",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-3731"
+    },
+    {
+     "InstalledVersion": "0.9.4-2.el8",
+     "PkgID": "libssh-config@0.9.4-2.el8.noarch",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libssh-config@0.9.4-2.el8?arch=noarch&distro=redhat-8.4",
+      "UID": "41bb1c5fe4f02e16"
+     },
+     "PkgName": "libssh-config",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-3731"
+    },
+    {
+     "FixedVersion": "2.9.7-21.el8_10.1",
+     "InstalledVersion": "2.9.7-9.el8_4.2",
+     "PkgID": "libxml2@2.9.7-9.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "96802bcd69e5864d"
+     },
+     "PkgName": "libxml2",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-49794"
+    },
+    {
+     "InstalledVersion": "2.9.7-9.el8_4.2",
+     "PkgID": "libxml2@2.9.7-9.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "96802bcd69e5864d"
+     },
+     "PkgName": "libxml2",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-0992"
+    },
+    {
+     "FixedVersion": "2.4.46-19.el8_10",
+     "InstalledVersion": "2.4.46-17.el8_4",
+     "PkgID": "openldap@2.4.46-17.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/openldap@2.4.46-17.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "bdb0d29b2187e7d5"
+     },
+     "PkgName": "openldap",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-2953"
+    },
+    {
+     "FixedVersion": "1:1.1.1k-14.el8_6",
+     "InstalledVersion": "1:1.1.1g-15.el8_3",
+     "PkgID": "openssl-libs@1.1.1g-15.el8_3.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/openssl-libs@1.1.1g-15.el8_3?arch=x86_64&distro=redhat-8.4&epoch=1",
+      "UID": "c000486b0643cd11"
+     },
+     "PkgName": "openssl-libs",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-5535"
+    },
+    {
+     "InstalledVersion": "1:1.1.1g-15.el8_3",
+     "PkgID": "openssl-libs@1.1.1g-15.el8_3.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/openssl-libs@1.1.1g-15.el8_3?arch=x86_64&distro=redhat-8.4&epoch=1",
+      "UID": "c000486b0643cd11"
+     },
+     "PkgName": "openssl-libs",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-34180"
+    },
+    {
+     "FixedVersion": "3.6.8-62.el8_10",
+     "InstalledVersion": "3.6.8-39.el8_4",
+     "PkgID": "platform-python@3.6.8-39.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/platform-python@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "a0e8dbc8d3802a8c"
+     },
+     "PkgName": "platform-python",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-0450"
+    },
+    {
+     "InstalledVersion": "3.6.8-39.el8_4",
+     "PkgID": "platform-python@3.6.8-39.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/platform-python@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "a0e8dbc8d3802a8c"
+     },
+     "PkgName": "platform-python",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2025-4516"
+    },
+    {
+     "FixedVersion": "39.2.0-8.el8_10",
+     "InstalledVersion": "39.2.0-6.el8",
+     "PkgID": "platform-python-setuptools@39.2.0-6.el8.noarch",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/platform-python-setuptools@39.2.0-6.el8?arch=noarch&distro=redhat-8.4",
+      "UID": "cd052658ff791e54"
+     },
+     "PkgName": "platform-python-setuptools",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-6345"
+    },
+    {
+     "InstalledVersion": "3.6.8-39.el8_4",
+     "PkgID": "python3-libs@3.6.8-39.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/python3-libs@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "9d49c9d59ae42a6d"
+     },
+     "PkgName": "python3-libs",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-0864"
+    },
+    {
+     "InstalledVersion": "3.6.8-39.el8_4",
+     "PkgID": "python3-libs@3.6.8-39.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/python3-libs@3.6.8-39.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "9d49c9d59ae42a6d"
+     },
+     "PkgName": "python3-libs",
+     "Severity": "LOW",
+     "Status": "end_of_life",
+     "VulnerabilityID": "CVE-2024-0397"
+    },
+    {
+     "FixedVersion": "2.9.7-21.el8_10.1",
+     "InstalledVersion": "2.9.7-9.el8_4.2",
+     "PkgID": "python3-libxml2@2.9.7-9.el8_4.2.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/python3-libxml2@2.9.7-9.el8_4.2?arch=x86_64&distro=redhat-8.4",
+      "UID": "36db7156354039c3"
+     },
+     "PkgName": "python3-libxml2",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2025-49794"
+    },
+    {
+     "InstalledVersion": "1.28.13-4.el8_4",
+     "PkgID": "python3-syspurpose@1.28.13-4.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/python3-syspurpose@1.28.13-4.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "f4bbc3ce6b458ed4"
+     },
+     "PkgName": "python3-syspurpose",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-9358"
+    },
+    {
+     "InstalledVersion": "4.14.3-14.el8_4",
+     "PkgID": "rpm@4.14.3-14.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/rpm@4.14.3-14.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "10e23bdee41fe339"
+     },
+     "PkgName": "rpm",
+     "Severity": "MEDIUM",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2026-103242"
+    },
+    {
+     "FixedVersion": "4.14.3-34.el8_10",
+     "InstalledVersion": "4.14.3-14.el8_4",
+     "PkgID": "rpm@4.14.3-14.el8_4.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/rpm@4.14.3-14.el8_4?arch=x86_64&distro=redhat-8.4",
+      "UID": "10e23bdee41fe339"
+     },
+     "PkgName": "rpm",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-78367"
+    },
+    {
+     "FixedVersion": "239-74.el8_8.2",
+     "InstalledVersion": "239-45.el8_4.3",
+     "PkgID": "systemd-pam@239-45.el8_4.3.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/systemd-pam@239-45.el8_4.3?arch=x86_64&distro=redhat-8.4",
+      "UID": "c47877e8fc593b01"
+     },
+     "PkgName": "systemd-pam",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2023-26604"
+    },
+    {
+     "InstalledVersion": "2:8.0.1763-15.el8",
+     "PkgID": "vim-minimal@8.0.1763-15.el8.x86_64",
+     "PkgIdentifier": {
+      "PURL": "pkg:rpm/redhat/vim-minimal@8.0.1763-15.el8?arch=x86_64&distro=redhat-8.4&epoch=2",
+      "UID": "fdd384742e96d01d"
+     },
+     "PkgName": "vim-minimal",
+     "Severity": "LOW",
+     "Status": "affected",
+     "VulnerabilityID": "CVE-2022-2946"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

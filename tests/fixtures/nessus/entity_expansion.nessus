@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<!DOCTYPE NessusClientData_v2 [
+<!ENTITY a "aaaaaaaaaa">
+<!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">
+<!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;">
+]>
+<NessusClientData_v2>
+<Policy><policyName>&c;</policyName></Policy>
+<Report name="entity test"></Report>
+</NessusClientData_v2>

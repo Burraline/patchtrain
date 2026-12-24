@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": "two",
+  "ArtifactName": 7,
+  "ArtifactType": [
+    "container_image"
+  ],
+  "Results": {
+    "Target": "x"
+  }
+}

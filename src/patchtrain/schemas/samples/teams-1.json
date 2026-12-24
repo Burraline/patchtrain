@@ -1,0 +1,45 @@
+{
+  "schema": "teams/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": {
+    "run_id": "run-1",
+    "rule_version": "0.1b",
+    "started_at": "2099-01-02T03:04:05Z"
+  },
+  "groups": [
+    {
+      "team": "app-team",
+      "domain": "APPLICATION_DEPENDENCY",
+      "actions": 2,
+      "findings": 2,
+      "act_now": 0
+    },
+    {
+      "team": "platform-team",
+      "domain": "CONTAINER_IMAGE",
+      "actions": 3,
+      "findings": 3,
+      "act_now": 0
+    },
+    {
+      "team": "python-team",
+      "domain": "-",
+      "actions": 0,
+      "findings": 0,
+      "act_now": 0
+    },
+    {
+      "team": "linux-team",
+      "domain": "-",
+      "actions": 0,
+      "findings": 0,
+      "act_now": 0
+    }
+  ],
+  "unknown_domains": []
+}

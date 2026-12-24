@@ -1,0 +1,13 @@
+# Synthetic teams for the scanner benchmark (SB-D3). A finding whose
+# owner does not accept its remediation domain goes to `unassigned`.
+teams:
+  - name: team-web
+    accepts: [application_dependency]
+  - name: team-java
+    accepts: [application_dependency]
+  - name: team-data
+    accepts: [application_dependency]
+  - name: team-legacy
+    accepts: [container_image]
+  - name: image-platform
+    accepts: [container_image]

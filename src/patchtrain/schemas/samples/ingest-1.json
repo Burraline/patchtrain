@@ -1,0 +1,50 @@
+{
+  "schema": "ingest/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": null,
+  "scan_id": "scan-d4a740cc1035",
+  "source_format": "trivy_json",
+  "adapter": "trivy",
+  "already_ingested": false,
+  "vex": null,
+  "assets": [
+    {
+      "asset_id": "image:registry.example.test/team/app:1.4.2",
+      "name": "image:registry.example.test/team/app:1.4.2",
+      "type": "container",
+      "exposure": "unknown",
+      "environment": "unknown",
+      "owner": "unknown"
+    }
+  ],
+  "counts": {
+    "assets": 1,
+    "findings": 5,
+    "new": 5,
+    "open": 5,
+    "reopened": 0,
+    "closed": 0,
+    "held_for_review": 0,
+    "held_as_filtered": 0,
+    "closed_by_complete": 0,
+    "refused": 0,
+    "skipped_informational": 0,
+    "skipped_results": 0,
+    "unmapped_findings": 0,
+    "graphless_results": 1,
+    "unreadable_graphs": 0,
+    "suffix_hosts": 0,
+    "unscoped_instances": 0,
+    "os_conflicts": 0,
+    "application_conflicts": 0,
+    "digest_only_images": 0,
+    "linked_images": 0,
+    "image_links": 0,
+    "merged_assets": 0
+  }
+}

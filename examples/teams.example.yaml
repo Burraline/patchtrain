@@ -1,0 +1,56 @@
+# Registered teams (V2-D10). Optional.
+#
+# Without this file, an owner in fleet_rules.yaml is free text and nothing is
+# checked. With it (evaluate --teams teams.yaml):
+#
+#   * every owner in fleet_rules.yaml must name a team below (or be `unknown`
+#     or `unassigned`, which are not teams), or the rules file is refused with
+#     the section and entry number;
+#   * a finding whose remediation domain its owner does not accept goes to the
+#     reserved owner `unassigned`, with the reason in its domain evidence. The
+#     tier, lifecycle state, queue and SLA do not change;
+#   * an owner a person chose for one asset in `asset_overrides` is the
+#     exception: it stays with that team, and evaluate prints a warning with
+#     the team and domain names and a count (never an asset name).
+#
+# Names: 1 to 64 letters, digits, `.`, `_` and `-`, starting with a letter or
+# digit, not ending with `.`, with no `..`. Two names that differ only by case
+# are refused. `unknown` and `unassigned` are reserved (V2-D22).
+#
+# `accepts`: the domains the team can execute. One or more of os_package,
+# appliance, installed_software, application_dependency.
+#
+# `destination`: only `csv_export` in v0.2a (the default): the sanitized queue
+# export, `patchtrain export --owner TEAM`. Nothing leaves the machine.
+# `output_dir` (optional): an existing folder for that export. The export file
+# rules apply (mode 0600, never over a file without --force), and neither the
+# folder nor any folder above it as written may be a symbolic link (on macOS
+# write /private/tmp, not /tmp).
+#
+# The file is untrusted input (decision 0014): at most 256 KiB, no YAML tags,
+# no aliases, no repeated keys. Error messages never repeat what the file says.
+# A test loads this file with the real loader, so it cannot drift.
+teams:
+  - name: linux-platform
+    accepts: [os_package]
+  - name: middleware-ops
+    accepts: [appliance]
+    destination: csv_export
+    output_dir: exports/middleware-ops
+  - name: endpoint-ops
+    accepts: [installed_software, os_package]
+  - name: app-platform
+    accepts: [application_dependency]
+  # The teams below complete the registry for examples/fleet_rules.example.yaml:
+  # every owner that file names is registered here, so the two files work
+  # together (evaluate --fleet-rules ... --teams ...).
+  - name: payments-platform
+    accepts: [os_package, installed_software]
+  - name: edge-ops
+    accepts: [os_package, appliance]
+  - name: workload-automation-ops
+    accepts: [os_package, installed_software]
+  - name: billing-dev
+    accepts: [installed_software, application_dependency]
+  - name: network-ops
+    accepts: [appliance]

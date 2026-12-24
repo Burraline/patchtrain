@@ -1,0 +1,14 @@
+{
+  "schema": "error/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "error",
+  "warnings": [],
+  "error": {
+    "code": "USAGE_ERROR",
+    "message": "No such option: --format",
+    "hint": "see patchtrain sync-feeds --help"
+  },
+  "run": null
+}

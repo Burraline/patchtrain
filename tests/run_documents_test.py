@@ -1,0 +1,617 @@
+"""The `ingest/1` and `evaluation/1` documents (OS-D4, OS-D11, OS-D12).
+
+Every file is a synthetic fixture (`example.test`) and no network is used.
+"""
+
+import datetime
+import json
+import pathlib
+import types
+
+import feed_fakes
+import jsonschema
+import pytest
+import referencing
+from typer import testing
+
+from patchtrain import cli
+from patchtrain.services import evaluate as evaluate_service
+from patchtrain.services import feeds as feed_service
+from patchtrain.services import output
+from patchtrain.services import run_documents
+
+_FIXTURES = pathlib.Path(__file__).parent / "fixtures"
+_SCHEMAS = (
+    pathlib.Path(__file__).resolve().parents[1] / "src/patchtrain/schemas"
+)
+_RHEL = str(_FIXTURES / "trivy" / "image_rhel9.json")
+_ALPINE = str(_FIXTURES / "trivy" / "image_alpine.json")
+_IMAGE = "image:registry.example.test/team/app:1.4.2"
+_NOW = datetime.datetime(2099, 1, 2, 3, 4, 5, 678, tzinfo=datetime.UTC)
+_runner = testing.CliRunner()
+
+# Two rules for one image: its npm packages go to app-team, the rest to
+# platform-team. The domain and ecosystem owners are not reached.
+_RULES = """\
+defaults:
+  exposure: internal
+  environment: production
+asset_ownership_rules:
+  - name: App dependencies
+    match_application: registry.example.test/team/app
+    domains: [application_dependency]
+    owner: app-team
+  - name: App image
+    match_application: registry.example.test/team/app
+    owner: platform-team
+domain_owners:
+  application_dependency: python-team
+ecosystem_owners:
+  rpm: linux-team
+"""
+
+
+def _schema(name):
+    return json.loads((_SCHEMAS / name).read_text(encoding="utf-8"))
+
+
+_REGISTRY = referencing.Registry().with_resources(
+    (schema["$id"], referencing.Resource.from_contents(schema))
+    for schema in map(
+        _schema,
+        (
+            "patchtrain-output-1.schema.json",
+            "ingest-1.schema.json",
+            "evaluation-1.schema.json",
+            "error-1.schema.json",
+            "report-1.schema.json",
+            "actions-1.schema.json",
+            "teams-1.schema.json",
+            "priority-vs-source-1.schema.json",
+            "exceptions-1.schema.json",
+            "coverage-review-1.schema.json",
+            "context-coverage-1.schema.json",
+            "upgrade-plan-3.schema.json",
+        ),
+    )
+)
+
+
+_SAMPLES = [
+    "ingest-1",
+    "evaluation-1",
+    "error-1",
+    "report-1",
+    "actions-1",
+    "teams-1",
+    "priority-vs-source-1",
+    "exceptions-1",
+    "coverage-review-1",
+    "context-coverage-1",
+    "upgrade-plan-3",
+]
+
+
+def _check(document, name):
+    jsonschema.Draft202012Validator(_schema(name), registry=_REGISTRY).validate(
+        document
+    )
+
+
+@pytest.fixture(name="db")
+def _db(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "_now", lambda: _NOW)
+    ids = iter(f"run-{n}" for n in range(1, 10))
+    monkeypatch.setattr(evaluate_service, "new_run_id", lambda: next(ids))
+    fetcher = feed_fakes.Fetcher()
+    monkeypatch.setattr(feed_service, "default_fetcher", lambda: fetcher)
+    path = tmp_path / "sg.duckdb"
+    (tmp_path / "rules.yaml").write_text(_RULES, encoding="utf-8")
+    assert _go(path, "sync-feeds").exit_code == 0
+    return path
+
+
+def _go(path, *args):
+    return _runner.invoke(cli.app, ["--db", str(path), *args])
+
+
+def _json(path, *args, exit_code=0):
+    result = _go(path, *args, "--format", "json")
+    assert result.exit_code == exit_code, result.stderr
+    return json.loads(result.stdout), result.stderr
+
+
+def _rules(path):
+    return ["--fleet-rules", str(path.parent / "rules.yaml")]
+
+
+def _asset(exposure="unknown", environment="unknown", owner="unknown"):
+    return {
+        "asset_id": _IMAGE,
+        "name": _IMAGE,
+        "type": "container",
+        "exposure": exposure,
+        "environment": environment,
+        "owner": owner,
+    }
+
+
+def test_ingest_json_prints_the_document_and_the_text_on_stderr(db):
+    document, stderr = _json(db, "ingest", _RHEL)
+    _check(document, "ingest-1.schema.json")
+    scan_id = document.pop("scan_id")
+    assert scan_id.startswith("scan-")
+    assert document == {
+        "schema": "ingest/1",
+        "standard": "patchtrain-output/1",
+        "core_version": document["core_version"],
+        "generated_at": "2099-01-02T03:04:05Z",
+        "status": "ok",
+        "warnings": [],
+        "error": None,
+        "run": None,
+        "source_format": "trivy_json",
+        "adapter": "trivy",
+        "already_ingested": False,
+        "vex": None,
+        "assets": [_asset()],
+        "counts": {
+            "assets": 1,
+            "findings": 5,
+            "new": 5,
+            "open": 5,
+            "reopened": 0,
+            "closed": 0,
+            "held_for_review": 0,
+            "held_as_filtered": 0,
+            "closed_by_complete": 0,
+            "refused": 0,
+            "skipped_informational": 0,
+            "skipped_results": 0,
+            "unmapped_findings": 0,
+            "graphless_results": 1,
+            "unreadable_graphs": 0,
+            "suffix_hosts": 0,
+            "unscoped_instances": 0,
+            "os_conflicts": 0,
+            "application_conflicts": 0,
+            "digest_only_images": 0,
+            "linked_images": 0,
+            "image_links": 0,
+            "merged_assets": 0,
+        },
+    }
+    assert f"Ingested {scan_id} (image_rhel9.json)" in stderr
+
+
+def test_ingest_without_json_prints_text_on_stdout(db):
+    result = _go(db, "ingest", _RHEL)
+    assert result.exit_code == 0
+    assert result.stdout.startswith("Ingested scan-")
+    assert "{" not in result.stdout
+
+
+def test_a_file_ingested_again_has_no_new_findings(db):
+    first, _ = _json(db, "ingest", _RHEL)
+    again, _ = _json(db, "ingest", _RHEL)
+    _check(again, "ingest-1.schema.json")
+    assert again["scan_id"] == first["scan_id"]
+    assert again["already_ingested"] is True
+    assert again["counts"]["new"] == 0
+
+
+def test_an_ingested_asset_carries_the_latest_run_context(db):
+    _go(db, "ingest", _RHEL)
+    _json(db, "evaluate", *_rules(db))
+    again, _ = _json(db, "ingest", _RHEL)
+    assert again["assets"] == [
+        _asset("internal", "production", "platform-team")
+    ]
+
+
+def test_a_failed_ingest_prints_the_ingest_error_document(db, tmp_path):
+    missing = tmp_path / "nothing.json"
+    document, stderr = _json(db, "ingest", str(missing), exit_code=1)
+    _check(document, "ingest-1.schema.json")
+    assert document["schema"] == "ingest/1"
+    assert document["status"] == "error"
+    assert document["error"]["code"] == "FILE_UNREADABLE"
+    assert "scan_id" not in document
+    assert stderr.startswith("error: ")
+
+
+def test_the_first_evaluation_lists_no_changes(db):
+    _go(db, "ingest", _RHEL)
+    document, stderr = _json(db, "evaluate", *_rules(db))
+    _check(document, "evaluation-1.schema.json")
+    assert document["run"] == {
+        "run_id": "run-1",
+        "rule_version": document["run"]["rule_version"],
+        "started_at": "2099-01-02T03:04:05Z",
+    }
+    assert document["previous_run_id"] is None
+    assert document["dry_run"] is False
+    assert document["changes"] == []
+    counts = document["counts"]
+    assert (counts["findings"], counts["assets"]) == (5, 1)
+    assert sum(counts["by_tier"].values()) == 5
+    assert sum(counts["by_queue"].values()) == 5
+    assert list(counts["by_tier"]) == [
+        "ACT_NOW",
+        "ACT_SOON",
+        "UNSCORED",
+        "TRACK",
+        "DEFER",
+    ]
+    assert "Run run-1" in stderr
+
+
+def test_one_asset_has_findings_with_different_owners(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, _ = _json(db, "evaluate", *_rules(db))
+    owners = {
+        (change["package"], change["after"]["owner"])
+        for change in document["changes"]
+    }
+    # The npm packages match the domain-limited rule; the OS packages take
+    # the rule with no domains, which is also the asset's own owner.
+    assert {owner for _, owner in owners} == {"app-team", "platform-team"}
+    assert all(
+        change["asset"] == _asset("internal", "production", "platform-team")
+        for change in document["changes"]
+    )
+
+
+def test_an_asset_with_only_domain_owners_has_an_unknown_owner(db):
+    rules = db.parent / "domains-only.yaml"
+    rules.write_text(
+        "domain_owners:\n"
+        "  application_dependency: python-team\n"
+        "ecosystem_owners:\n"
+        "  rpm: linux-team\n",
+        encoding="utf-8",
+    )
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, _ = _json(db, "evaluate", "--fleet-rules", str(rules))
+    assert {c["after"]["owner"] for c in document["changes"]} == {
+        "linux-team",
+        "python-team",
+    }
+    assert {c["asset"]["owner"] for c in document["changes"]} == {"unknown"}
+
+
+def test_a_new_exposure_is_a_change_with_before_and_after(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, _ = _json(db, "evaluate", *_rules(db))
+    _check(document, "evaluation-1.schema.json")
+    assert document["previous_run_id"] == "run-1"
+    change = document["changes"][0]
+    assert change["kind"] == "changed"
+    assert change["before"]["exposure"] == "unknown"
+    assert change["before"]["owner"] == "unknown"
+    assert change["after"]["exposure"] == "internal"
+    ids = [c["finding_id"] for c in document["changes"]]
+    assert ids == sorted(ids)
+    assert len(ids) == 5
+
+
+def test_the_same_evaluation_again_lists_no_changes(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    document, _ = _json(db, "evaluate", *_rules(db))
+    assert document["previous_run_id"] == "run-1"
+    assert document["changes"] == []
+
+
+def test_new_findings_are_new_and_have_no_before(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    _go(db, "ingest", _ALPINE)
+    document, _ = _json(db, "evaluate", *_rules(db))
+    kinds = {c["kind"] for c in document["changes"]}
+    assert kinds == {"new"}
+    assert all(c["before"] is None for c in document["changes"])
+    assert {c["asset"]["asset_id"] for c in document["changes"]} == {
+        "image:registry.example.test/tools/runner:3.20"
+    }
+
+
+def test_a_dry_run_compares_with_the_latest_run_and_has_no_run_id(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, stderr = _json(db, "evaluate", "--dry-run", *_rules(db))
+    _check(document, "evaluation-1.schema.json")
+    assert document["run"]["run_id"] is None
+    assert document["dry_run"] is True
+    assert document["previous_run_id"] == "run-1"
+    assert len(document["changes"]) == 5
+    # The dry run's own context, though nothing was stored.
+    assert document["changes"][0]["asset"] == _asset(
+        "internal", "production", "platform-team"
+    )
+    assert "Dry run: nothing was written." in stderr
+    again, _ = _json(db, "evaluate", "--dry-run")
+    assert again["previous_run_id"] == "run-1"
+    assert again["changes"] == []
+
+
+def test_run_json_gives_the_evaluation_with_the_ingest_inside(db):
+    document, stderr = _json(db, "run", _RHEL, *_rules(db))
+    _check(document, "evaluation-1.schema.json")
+    assert document["schema"] == "evaluation/1"
+    assert document["run"]["run_id"] == "run-1"
+    ingested = document["ingest"]
+    assert ingested["counts"]["findings"] == 5
+    assert ingested["assets"] == [_asset()]
+    assert "schema" not in ingested
+    assert stderr.index("Ingested scan-") < stderr.index("Run run-1")
+
+
+def test_evaluate_with_no_findings_prints_the_error_document(db):
+    document, _ = _json(db, "evaluate", exit_code=1)
+    _check(document, "evaluation-1.schema.json")
+    assert document["error"]["code"] == "NO_FINDINGS"
+    assert document["run"] is None
+
+
+@pytest.mark.parametrize("name", [n for n in _SAMPLES if n != "error-1"])
+def test_the_schemas_are_valid_2020_12_schemas(name):
+    jsonschema.Draft202012Validator.check_schema(_schema(f"{name}.schema.json"))
+
+
+def _vex_file(directory, statements):
+    path = directory / "vex.json"
+    path.write_text(
+        json.dumps(
+            {
+                "@context": "https://openvex.dev/ns/v0.2.0",
+                "@id": "https://example.test/vex/1",
+                "author": "Example Security",
+                "timestamp": "2099-01-15T00:00:00Z",
+                "version": 1,
+                "statements": statements,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return str(path)
+
+
+def _statement(**fields):
+    return {
+        "vulnerability": {"name": "CVE-2099-71001"},
+        "products": [{"@id": "pkg:maven/org.example.test/lib@1.0.0"}],
+        "status": "not_affected",
+        "justification": "vulnerable_code_not_in_execute_path",
+    } | fields
+
+
+def test_a_vex_file_gives_ingest_1_with_a_vex_object(db):
+    good = _statement()
+    bare = _statement(
+        vulnerability={"name": "CVE-2099-71002"}, justification=None
+    )
+    other = _statement(
+        vulnerability={"name": "CVE-2099-71003"},
+        products=[{"@id": "pkg:generic/example@1"}],
+    )
+    path = _vex_file(db.parent, [good, bare, other])
+    document, stderr = _json(db, "ingest", path)
+    _check(document, "ingest-1.schema.json")
+    assert {
+        key: document[key]
+        for key in (
+            "scan_id",
+            "source_format",
+            "already_ingested",
+            "vex",
+            "assets",
+            "counts",
+        )
+    } == {
+        "scan_id": None,
+        "source_format": "openvex",
+        "already_ingested": False,
+        "vex": {
+            "document_id": "https://example.test/vex/1",
+            "author": "Example Security",
+            "outcome": "added",
+            "statements": 1,
+            "refused": 1,
+            "unmatched": 1,
+        },
+        "assets": [],
+        "counts": None,
+    }
+    assert [w["code"] for w in document["warnings"]] == [
+        "VEX_STATEMENTS_REFUSED",
+        "VEX_PRODUCTS_UNMATCHED",
+    ]
+    assert "https://example.test/vex/1" in stderr
+    again, _ = _json(db, "ingest", path)
+    assert again["vex"]["outcome"] == "unchanged"
+    assert again["already_ingested"] is True
+
+
+def test_ingest_warnings_give_codes_and_counts_only():
+    result = types.SimpleNamespace(
+        refused_rows=2,
+        history=types.SimpleNamespace(
+            case_spellings=(("repo:a", "Team/App", "team/app"),),
+            held_filtered=3,
+        ),
+    )
+    assert run_documents.ingest_warnings(result) == [
+        output.Notice(
+            "ROWS_REFUSED", "2 rows or results of the file were refused"
+        ),
+        output.Notice(
+            "ASSET_SPELLINGS_MERGED",
+            "1 repositories were scanned under a spelling that differs only"
+            " in case, and are one asset",
+        ),
+        output.Notice(
+            "SCAN_LOOKS_FILTERED",
+            "3 findings are held for review because the report looks"
+            " filtered; re-ingest with --complete if it is not",
+        ),
+    ]
+
+
+def test_a_kept_owner_its_team_does_not_accept_is_a_warning():
+    result = types.SimpleNamespace(
+        owner_mismatches=(("web-team", "os_package", 4),)
+    )
+    assert run_documents.evaluation_warnings(result) == [
+        output.Notice(
+            "OWNER_NOT_ACCEPTED",
+            "4 findings kept with team web-team, which does not accept"
+            " os_package",
+        )
+    ]
+
+
+@pytest.mark.parametrize("name", _SAMPLES)
+def test_each_shipped_sample_meets_its_schema(name):
+    sample = json.loads(
+        (_SCHEMAS / "samples" / f"{name}.json").read_text(encoding="utf-8")
+    )
+    _check(sample, f"{name}.schema.json")
+    base, _, number = name.rpartition("-")
+    assert sample["schema"] == f"{base}/{number}"
+
+
+def test_report_json_meets_report_1(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    document, _ = _json(db, "report")
+    _check(document, "report-1.schema.json")
+    assert document["schema"] == "report/1"
+    assert document["dry_run"] is False
+    assert document["warnings"] == []
+    assert {f["asset"]["asset_id"] for f in document["findings"]} == {_IMAGE}
+    assert all(
+        f["asset"] == _asset("internal", "production", "platform-team")
+        for f in document["findings"]
+    )
+    # The finding's owner stays its own.
+    assert {f["owner"] for f in document["findings"]} == {
+        "app-team",
+        "platform-team",
+    }
+
+
+def test_a_dry_run_report_has_no_run_id_and_its_own_context(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, _ = _json(db, "report", "--dry-run")
+    _check(document, "report-1.schema.json")
+    assert document["dry_run"] is True
+    assert document["run"]["run_id"] is None
+    assert [w["code"] for w in document["warnings"]] == ["NO_FLEET_RULES"]
+
+
+def test_report_with_no_run_prints_the_report_error_document(db):
+    document, _ = _json(db, "report", exit_code=1)
+    _check(document, "report-1.schema.json")
+    assert document["error"]["code"] == "NO_RUN"
+
+
+_TEAMS = """\
+teams:
+  - name: app-team
+    accepts: [application_dependency]
+  - name: platform-team
+    accepts: [container_image, application_dependency]
+  - name: python-team
+    accepts: [application_dependency]
+  - name: linux-team
+    accepts: [container_image]
+"""
+
+
+@pytest.mark.parametrize(
+    ("command", "name"),
+    [
+        (("actions",), "actions-1"),
+        (("priority-vs-source",), "priority-vs-source-1"),
+        (("teams", "--teams", "{teams}"), "teams-1"),
+    ],
+)
+def test_each_run_document_meets_its_schema(db, command, name):
+    teams = db.parent / "teams.yaml"
+    teams.write_text(_TEAMS, encoding="utf-8")
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db), "--teams", str(teams))
+    args = [a.format(teams=teams) for a in command]
+    document, _ = _json(db, *args)
+    _check(document, f"{name}.schema.json")
+    assert document["schema"] == name.removesuffix("-1") + "/1"
+    assert document["run"]["run_id"] == "run-1"
+    assert document["warnings"] == []
+    assert "note" not in document and "run_id" not in document
+
+
+@pytest.mark.parametrize("command", ["actions", "priority-vs-source"])
+def test_a_run_document_with_no_run_is_its_error_document(db, command):
+    document, _ = _json(db, command, exit_code=1)
+    _check(document, f"{command}-1.schema.json")
+    assert document["error"]["code"] == "NO_RUN"
+
+
+def test_the_exception_list_meets_exceptions_1(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    finding_id = _json(db, "report")[0]["findings"][0]["finding_id"]
+    added = _go(
+        db,
+        "exception",
+        "add",
+        "finding",
+        finding_id,
+        "risk_accepted",
+        "--reason",
+        "Isolated test host.",
+        "--approved-by",
+        "sec-lead",
+        "--expires",
+        "2099-06-01",
+    )
+    assert added.exit_code == 0, added.output
+    document, _ = _json(db, "exception", "list")
+    _check(document, "exceptions-1.schema.json")
+    assert document["run"] is None
+    (exception,) = document["exceptions"]
+    assert exception["finding_id"] == finding_id
+    assert exception["exception_id"].startswith("exc-")
+    assert exception["expires_at"] == "2099-06-01T00:00:00Z"
+    assert exception["created_at"].endswith("Z")
+    assert "id" not in exception and "finding" not in exception
+
+
+def test_coverage_review_meets_coverage_review_1(db, monkeypatch):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    later = _NOW + datetime.timedelta(days=40)
+    monkeypatch.setattr(cli, "_now", lambda: later)
+    document, _ = _json(db, "coverage-review")
+    _check(document, "coverage-review-1.schema.json")
+    assert document["run"] is None
+    assert document["generated_at"] == "2099-02-11T03:04:05Z"
+    assert document["needs_review"] and all(
+        i["asset"] == _asset("internal", "production", "platform-team")
+        and i["last_observed_at"].endswith("Z")
+        for i in document["needs_review"]
+    )
+
+
+def test_context_coverage_meets_context_coverage_1(db):
+    _go(db, "ingest", _RHEL)
+    document, _ = _json(db, "context-coverage", *_rules(db))
+    _check(document, "context-coverage-1.schema.json")
+    assert document["run"] is None
+    assert document["rules_loaded"] is True
+    assert document["total_assets"] == 1

@@ -1,0 +1,197 @@
+{
+ "ArtifactName": "/benchmark/nodegoat",
+ "ArtifactType": "repository",
+ "Metadata": {},
+ "Results": [
+  {
+   "Class": "lang-pkgs",
+   "Packages": [
+    {
+     "ID": "body-parser@1.18.3",
+     "Identifier": {
+      "PURL": "pkg:npm/body-parser@1.18.3",
+      "UID": "d224c82e05ce63b2"
+     }
+    },
+    {
+     "ID": "marked@0.3.5",
+     "Identifier": {
+      "PURL": "pkg:npm/marked@0.3.5",
+      "UID": "e030175e0a50de39"
+     }
+    },
+    {
+     "ID": "ms@0.7.1",
+     "Identifier": {
+      "PURL": "pkg:npm/ms@0.7.1",
+      "UID": "4f3aad4d4edef66"
+     }
+    },
+    {
+     "ID": "path-to-regexp@0.1.7",
+     "Identifier": {
+      "PURL": "pkg:npm/path-to-regexp@0.1.7",
+      "UID": "bd21817428c8411b"
+     }
+    },
+    {
+     "ID": "qs@6.5.2",
+     "Identifier": {
+      "PURL": "pkg:npm/qs@6.5.2",
+      "UID": "e294f45491b69631"
+     }
+    },
+    {
+     "ID": "set-value@0.4.3",
+     "Identifier": {
+      "PURL": "pkg:npm/set-value@0.4.3",
+      "UID": "80ea095c31f753c9"
+     }
+    },
+    {
+     "ID": "set-value@2.0.0",
+     "Identifier": {
+      "PURL": "pkg:npm/set-value@2.0.0",
+      "UID": "30f7dfa3981bb70f"
+     }
+    },
+    {
+     "ID": "tar@4.4.8",
+     "Identifier": {
+      "PURL": "pkg:npm/tar@4.4.8",
+      "UID": "b13b5822e06bd9ae"
+     }
+    },
+    {
+     "ID": "uglify-js@2.4.24",
+     "Identifier": {
+      "PURL": "pkg:npm/uglify-js@2.4.24",
+      "UID": "2ba207bda4ec75df"
+     }
+    }
+   ],
+   "Target": "package-lock.json",
+   "Type": "npm",
+   "Vulnerabilities": [
+    {
+     "FixedVersion": "1.20.6, 2.3.0",
+     "InstalledVersion": "1.18.3",
+     "PkgID": "body-parser@1.18.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/body-parser@1.18.3",
+      "UID": "d224c82e05ce63b2"
+     },
+     "PkgName": "body-parser",
+     "Severity": "LOW",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-12590"
+    },
+    {
+     "FixedVersion": "4.0.10",
+     "InstalledVersion": "0.3.5",
+     "PkgID": "marked@0.3.5",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/marked@0.3.5",
+      "UID": "e030175e0a50de39"
+     },
+     "PkgName": "marked",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2022-21680"
+    },
+    {
+     "FixedVersion": "2.0.0",
+     "InstalledVersion": "0.7.1",
+     "PkgID": "ms@0.7.1",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/ms@0.7.1",
+      "UID": "4f3aad4d4edef66"
+     },
+     "PkgName": "ms",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2017-20162"
+    },
+    {
+     "FixedVersion": "1.9.0, 0.1.10, 8.0.0, 3.3.0, 6.3.0",
+     "InstalledVersion": "0.1.7",
+     "PkgID": "path-to-regexp@0.1.7",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/path-to-regexp@0.1.7",
+      "UID": "bd21817428c8411b"
+     },
+     "PkgName": "path-to-regexp",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2024-45296"
+    },
+    {
+     "FixedVersion": "6.16.0",
+     "InstalledVersion": "6.5.2",
+     "PkgID": "qs@6.5.2",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/qs@6.5.2",
+      "UID": "e294f45491b69631"
+     },
+     "PkgName": "qs",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-82417"
+    },
+    {
+     "FixedVersion": "2.0.1, 3.0.1",
+     "InstalledVersion": "0.4.3",
+     "PkgID": "set-value@0.4.3",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/set-value@0.4.3",
+      "UID": "80ea095c31f753c9"
+     },
+     "PkgName": "set-value",
+     "Severity": "CRITICAL",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2019-10747"
+    },
+    {
+     "FixedVersion": "4.0.1, 2.0.1, 3.0.3",
+     "InstalledVersion": "2.0.0",
+     "PkgID": "set-value@2.0.0",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/set-value@2.0.0",
+      "UID": "30f7dfa3981bb70f"
+     },
+     "PkgName": "set-value",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2021-23440"
+    },
+    {
+     "FixedVersion": "8.0.0",
+     "InstalledVersion": "4.4.8",
+     "PkgID": "tar@4.4.8",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/tar@4.4.8",
+      "UID": "b13b5822e06bd9ae"
+     },
+     "PkgName": "tar",
+     "Severity": "HIGH",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2026-140231"
+    },
+    {
+     "FixedVersion": ">=2.6.0",
+     "InstalledVersion": "2.4.24",
+     "PkgID": "uglify-js@2.4.24",
+     "PkgIdentifier": {
+      "PURL": "pkg:npm/uglify-js@2.4.24",
+      "UID": "2ba207bda4ec75df"
+     },
+     "PkgName": "uglify-js",
+     "Severity": "MEDIUM",
+     "Status": "fixed",
+     "VulnerabilityID": "CVE-2015-8858"
+    }
+   ]
+  }
+ ],
+ "SchemaVersion": 2
+}

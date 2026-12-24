@@ -1,0 +1,29 @@
+# Fleet rules for the Trivy demo: `patchtrain evaluate --fleet-rules <this file>`.
+#
+# An image or a repository has no hostname or address, so exposure and
+# environment rules that match a host name or a network cannot name it: only
+# `defaults` (and a per-asset override, which names a host) set them. The owner
+# can follow the application name, which for an image is its name without the
+# tag, so one rule covers every tag. Everything here is synthetic.
+defaults:
+  environment: production
+  exposure: internal
+
+asset_ownership_rules:
+  # The application layer of the `app` image goes to the team that builds it;
+  # the operating-system layer of the same image goes to the platform team.
+  - name: app image, application packages
+    match_application: registry.example.test/team/app
+    domains: [application_dependency]
+    owner: app-team
+  - name: app image, operating-system packages
+    match_application: registry.example.test/team/app
+    domains: [container_image]
+    owner: image-platform
+  - name: worker image
+    match_application: registry.example.test/team/worker
+    owner: tools-team
+
+domain_owners:
+  application_dependency: app-team
+  container_image: image-platform

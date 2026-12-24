@@ -1,0 +1,540 @@
+{
+ "matches": [
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "unknown",
+     "versions": []
+    },
+    "id": "CVE-2026-45447",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-3446"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.9-r3"
+     ]
+    },
+    "id": "CVE-2023-3446",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2024-4741"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.14-r0"
+     ]
+    },
+    "id": "CVE-2024-4741",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "busybox-binsh",
+    "purl": "pkg:apk/alpine/busybox-binsh@1.35.0-r29?arch=x86_64&distro=alpine-3.17.3&upstream=busybox",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "busybox"
+     }
+    ],
+    "version": "1.35.0-r29"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "",
+     "versions": []
+    },
+    "id": "CVE-2022-48174",
+    "severity": "Critical"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-6237"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.12-r3"
+     ]
+    },
+    "id": "CVE-2023-6237",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-9232"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.19-r0"
+     ]
+    },
+    "id": "CVE-2025-9232",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-3817"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.10-r0"
+     ]
+    },
+    "id": "CVE-2023-3817",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-69421"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.19-r0"
+     ]
+    },
+    "id": "CVE-2025-69421",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "unknown",
+     "versions": []
+    },
+    "id": "CVE-2026-7383",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-1255"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.8-r4"
+     ]
+    },
+    "id": "CVE-2023-1255",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-69420"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.19-r0"
+     ]
+    },
+    "id": "CVE-2025-69420",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2025-69419"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.19-r0"
+     ]
+    },
+    "id": "CVE-2025-69419",
+    "severity": "High"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-2975"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.9-r2"
+     ]
+    },
+    "id": "CVE-2023-2975",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-2975"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.9-r2"
+     ]
+    },
+    "id": "CVE-2023-2975",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2026-22796"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "3.0.19-r0"
+     ]
+    },
+    "id": "CVE-2026-22796",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "busybox-binsh",
+    "purl": "pkg:apk/alpine/busybox-binsh@1.35.0-r29?arch=x86_64&distro=alpine-3.17.3&upstream=busybox",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "busybox"
+     }
+    ],
+    "version": "1.35.0-r29"
+   },
+   "relatedVulnerabilities": [
+    {
+     "id": "CVE-2023-42364"
+    }
+   ],
+   "vulnerability": {
+    "fix": {
+     "state": "fixed",
+     "versions": [
+      "1.35.0-r31"
+     ]
+    },
+    "id": "CVE-2023-42364",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "unknown",
+     "versions": []
+    },
+    "id": "CVE-2026-75805",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "busybox-binsh",
+    "purl": "pkg:apk/alpine/busybox-binsh@1.35.0-r29?arch=x86_64&distro=alpine-3.17.3&upstream=busybox",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "busybox"
+     }
+    ],
+    "version": "1.35.0-r29"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "",
+     "versions": []
+    },
+    "id": "CVE-2025-60876",
+    "severity": "Medium"
+   }
+  },
+  {
+   "artifact": {
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.0.8-r3?arch=x86_64&distro=alpine-3.17.3&upstream=openssl",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "openssl"
+     }
+    ],
+    "version": "3.0.8-r3"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "unknown",
+     "versions": []
+    },
+    "id": "CVE-2026-54872",
+    "severity": "Low"
+   }
+  },
+  {
+   "artifact": {
+    "name": "busybox",
+    "purl": "pkg:apk/alpine/busybox@1.35.0-r29?arch=x86_64&distro=alpine-3.17.3",
+    "type": "apk",
+    "upstreams": [
+     {
+      "name": "busybox"
+     }
+    ],
+    "version": "1.35.0-r29"
+   },
+   "relatedVulnerabilities": [],
+   "vulnerability": {
+    "fix": {
+     "state": "",
+     "versions": []
+    },
+    "id": "CVE-2024-58251",
+    "severity": "Low"
+   }
+  }
+ ],
+ "descriptor": {
+  "name": "grype",
+  "version": "0.122.1"
+ },
+ "distro": {
+  "name": "alpine",
+  "version": "3.17.3"
+ },
+ "source": {
+  "target": {
+   "imageID": "sha256:0dac3dc27b1ad570e6c3a7f7cd29e88e7130ff0cad31b2ec5a0f222fbe971bdb",
+   "repoDigests": [
+    "index.docker.io/library/node@sha256:434215b487a329c9e867202ff89e704d3a75e554822e07f3e0c0f9e606121b33"
+   ],
+   "userInput": "node:14-alpine"
+  },
+  "type": "image"
+ }
+}

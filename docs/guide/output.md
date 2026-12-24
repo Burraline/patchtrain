@@ -1,0 +1,181 @@
+# JSON output
+
+The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D13 and design section 5.8, as of 2026-12-24.
+
+The standard is `patchtrain-output/1`. Its shared schema, `src/patchtrain/schemas/patchtrain-output-1.schema.json`, ships inside the package. A schema's `$id` is its name, not a web page to open; the files themselves are in the package. Errors, exit codes and every command's JSON document follow it. Each document has its own section below, with its schema.
+
+## The common start
+
+Every document begins with the same eight fields, then carries its own body:
+
+```json
+{
+  "schema": "evaluation/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0",
+  "generated_at": "2026-12-24T08:15:00Z",
+  "status": "ok",
+  "warnings": [{"code": "FEED_STALE", "message": "osv_npm is 9 days old"}],
+  "error": null,
+  "run": {"run_id": "run-1a2b3c4d", "rule_version": "0.1b", "started_at": "2026-12-24T08:14:51Z"}
+}
+```
+
+- `schema` names the document and its number, such as `report/1`.
+- `run` is the evaluation run the document comes from. It holds at least `run_id`, `rule_version` and `started_at`, and is `null` in a document that has no run. A dry run has a `run` object whose `run_id` is `null`.
+- `warnings` lists each warning as a `code` and a `message`. The same warnings are printed as text on standard error.
+
+## Versions
+
+Adding a field keeps a document's number. Removing a field, renaming one or changing its meaning raises the number. A reader should ignore fields it does not know, and refuse a number it does not know.
+
+## Shared words and the asset
+
+Tier, queue, lifecycle, asset type, exposure and environment have one list of values each, defined in the shared schema and kept equal to the code by a test. Exposure and environment are `unknown` when no rule gave one.
+
+An asset is the same object in every document:
+
+```json
+{"asset_id": "asset-1", "name": "web01.example.test", "type": "host", "exposure": "unknown", "environment": "production", "owner": "unassigned"}
+```
+
+`owner` is a team name, `unassigned` or `unknown`. Asset and finding IDs stay the same between runs.
+
+`exposure` and `environment` are what the latest run decided for the asset. `owner` is the asset's own owner: its `asset_overrides` entry, else the first `asset_ownership_rules` entry with no `domains`, else `unknown`. An asset's owner and a finding's owner can differ: with a rule limited to some domains, or the `domain_owners` and `ecosystem_owners` maps, one asset's findings can go to several teams. Route by the finding's own owner, not its asset's. An asset that no run has evaluated yet is `unknown` throughout.
+
+## Times and unknown values
+
+Times are RFC 3339 in UTC and end in `Z`. Readers also accept `+00:00`, the form `upgrade-plan/1` and `upgrade-plan/2` wrote. A value that is not known is `null`, never an empty string or a guess.
+
+## Errors and exit codes
+
+| Exit code | Meaning |
+| :--- | :--- |
+| 0 | It worked. |
+| 1 | It failed. With `--format json`, standard output holds the common start with `"status": "error"` and `error` holding `code`, `message` and `hint`. |
+| 2 | The command line was wrong. When it asks for JSON, standard output holds the same error document with code `USAGE_ERROR` and schema `error/1`; the usage text goes to standard error. |
+
+The command line asks for JSON when its last `--format`, before any `--`, is `json`. An error message never repeats text from a scanned or imported file. A code never changes meaning and is never reused; the wording of a message can change.
+
+The text of an error always goes to standard error as `error: ...` (and `hint: ...` when there is one), with or without JSON.
+
+## Error and warning codes
+
+A warning's meaning starts with "Warning:". A later version may add codes, so a reader should accept one it does not know. The shared schema lists the codes of this version under `known_codes`.
+
+| Code | Meaning |
+| :--- | :--- |
+| `ACTOR_UNKNOWN` | The user running the command cannot be told; give --actor. |
+| `ASSET_AMBIGUOUS` | More than one asset has the name given; give the asset ID. |
+| `ASSET_NOT_IN_RUN` | No finding of the run is on the asset given. |
+| `ASSET_NOT_MERGED` | The asset given is not a merged asset. |
+| `ASSET_SPELLINGS_MERGED` | Warning: repositories scanned under spellings that differ only in case are one asset. |
+| `DATABASE_OUT_OF_DATE` | The database schema is older than this Patchtrain; run init-db. |
+| `DATABASE_ROW_INVALID` | A stored row breaks a rule and must be corrected by hand. |
+| `DATABASE_TOO_OLD` | The database was made before the schema was started afresh and cannot be opened. |
+| `DATABASE_UNAVAILABLE` | The database file is missing or in use by another process. |
+| `EXCEPTION_ALREADY_REVOKED` | The exception given is already revoked. |
+| `EXCEPTION_NOT_FOUND` | No exception has the ID given. |
+| `FEED_EXTRACT_MISSING` | A stored feed snapshot has no extract; run sync-feeds --offline. |
+| `FEED_INVALID` | A stored feed snapshot or extract cannot be read or does not match its hash. |
+| `FEED_MISSING` | A feed the command needs has no snapshot; run sync-feeds. |
+| `FEED_SYNC_FAILED` | A feed could not be downloaded or its download was refused. |
+| `FILE_EXISTS` | The output file exists; give --force to replace it. |
+| `FILE_INVALID` | A file given is not valid for its format. |
+| `FILE_NOT_RECOGNISED` | A scan file fits no adapter, or not the one asked for. |
+| `FILE_TOO_LARGE` | A file given is larger than the limit. |
+| `FILE_UNREADABLE` | A file given cannot be read. |
+| `FILE_UNWRITABLE` | A file cannot be written. |
+| `FINDING_ALREADY_FIXED` | The finding given is already fixed. |
+| `FINDING_NOT_FOUND` | No finding has the ID given. |
+| `INTERNAL_ERROR` | An unexpected failure; the traceback is on standard error. It is printed as `error/1`, with exit code 1. |
+| `NOTHING_TO_PLAN` | The run has no finding to plan. |
+| `NO_FINDINGS` | No finding has been stored; ingest a scan first. |
+| `NO_FLEET_RULES` | Warning: the run used no fleet rules, so every asset's exposure, environment and owner is unknown. |
+| `NO_RUN` | No evaluation run has been stored; run evaluate first. |
+| `OPTION_NOT_APPLICABLE` | An option given does not apply to the file or scan read. |
+| `OWNER_NOT_ACCEPTED` | Warning: a chosen owner was kept although its team does not accept the domain. |
+| `PLAN_INPUTS_MISSING` | Warning: the plan could not use some inputs, so targets may be missing or too low. |
+| `PATH_REFUSED` | A path is a symbolic link, not a regular file or folder, or does not exist. |
+| `ROWS_REFUSED` | Warning: rows or results of a scan file were refused. |
+| `SCAN_LOOKS_FILTERED` | Warning: findings are held for review because the report looks filtered. |
+| `SCAN_NOT_NEWEST` | A filtered scan is older than one already stored for the same artifact. |
+| `SCAN_OUT_OF_ORDER` | A scan is older than one already stored for the same assets. |
+| `SETTINGS_INVALID` | A settings file (fleet rules, teams, domains, column mapping or registry exclusions) is missing or invalid. |
+| `SUGGESTIONS_NOT_ACCEPTED` | Warning: suggestions for retired projects were not accepted. |
+| `SYNC_INCOMPLETE` | A feed sync stopped part way; what was received is kept, and running sync-feeds again continues it. |
+| `TEAMS_FILE_NOT_USED` | Warning: the latest run did not use this teams file; run evaluate with --teams to apply it. |
+| `TEAM_HAS_NO_FOLDER` | The team has no output_dir in teams.yaml. |
+| `TEAM_NOT_FOUND` | No registered team has the name given. |
+| `UNKNOWN_DOMAINS` | Warning: domains in the run are not in the domain table in use; give the same --domains the run used. |
+| `USAGE_ERROR` | The command line is wrong; exit code 2. |
+| `VEX_PRODUCTS_UNMATCHED` | Warning: VEX products have no supported package URL and match no finding. |
+| `VEX_STATEMENTS_REFUSED` | Warning: VEX not_affected statements with no justification were left out. |
+
+## `ingest/1`
+
+`ingest FILE --format json` prints `ingest/1` (schema `ingest-1.schema.json`). `run` is `null`. The body has `scan_id`, `source_format`, `adapter` (the adapter that read a generic CSV, else `null`), `already_ingested`, `vex`, `assets` (the assets the scan covered, each the asset object) and `counts`. In `counts`, `findings` is the findings kept, `new` those seen for the first time, `closed` those the scan proved gone, `held_for_review` those it did not see but could not prove gone, and `refused` the rows or results refused; the rest are the counts the text output gives. A file ingested before has `already_ingested` true and `new` 0.
+
+An OpenVEX or CSAF VEX file gives the same document with `scan_id` `null`, `source_format` `openvex` or `csaf_vex`, no assets, `counts` `null`, and `vex` holding `document_id`, `author`, `outcome` (`added`, `replaced`, `unchanged` or `older`), `statements` (kept), `refused` and `unmatched`. `document_id` and `author` are text taken from the VEX file as it is: treat them as untrusted input, and escape them before showing them.
+
+Warnings: `ROWS_REFUSED`, `ASSET_SPELLINGS_MERGED` and `SCAN_LOOKS_FILTERED` for a scan, `VEX_STATEMENTS_REFUSED` and `VEX_PRODUCTS_UNMATCHED` for a VEX file.
+
+## `evaluation/1`
+
+`evaluate --format json` prints `evaluation/1` (schema `evaluation-1.schema.json`). The body has `previous_run_id` (the run before, `null` for the first run), `dry_run`, `counts` (`findings`, `assets`, `by_tier` and `by_queue`, every value listed, zero included) and `changes`. `changes` lists, by finding ID, each finding that is `new`, `closed`, or `changed` (a new tier, queue, owner or exposure) since the run before. Each entry has `finding_id`, `asset` (the asset object), `advisory`, `package`, `kind`, and `before` and `after` with `tier`, `queue`, `owner` (the finding's) and `exposure`; `before` is `null` for a new finding and `after` for a closed one. The first run lists no changes.
+
+Each change carries the whole asset object, so the document grows with the number of changes. The largest document comes from a run where every finding changes, such as the first run with fleet rules after runs without them: on a trial fleet of 29,731 findings that was 21 MB. Size a reader's limit for that case.
+
+`evaluate --dry-run --format json` compares with the latest stored run, writes nothing, and has `dry_run` true and `run.run_id` `null`. `run FILE --format json` prints `evaluation/1` with the scan's `ingest/1` body under `ingest`, and the warnings of both.
+
+Warning: `OWNER_NOT_ACCEPTED`, one for each team and domain where an owner chosen in `asset_overrides` was kept although its team does not accept the domain.
+
+## `report/1`
+
+`report --format json` prints `report/1` (schema `report-1.schema.json`). `run` adds `fleet_rules_hash`, `operating_systems` (the families read with `--operating-system`, or `null` for every family), `scan_ids`, `feed_snapshot_ids` and `vex_sha256s` to the common fields. The body has `dry_run`, `findings`, `credits` and `runtimes`. Each finding carries `asset`, the asset object, and its own `owner`, which can differ from the asset's. `exception_id` and `sla_due_at` are `null` when there is none. `credits` holds the feed credits the run needs: show them with any output made from the report. `runtimes` lists each asset's own Java line, read from its build files, with the asset object.
+
+`report --dry-run --format json` evaluates without writing, and has `dry_run` true and `run.run_id` `null`.
+
+Warning: `NO_FLEET_RULES`, for a run without fleet rules. Unknown exposure and environment are then treated as internet-facing production.
+
+## `actions/1`
+
+`actions --format json` prints `actions/1` (schema `actions-1.schema.json`). The body has `groups`, one entry per queue and domain with the counts `actions`, `findings`, `act_now`, `with_ceiling`, `still_vulnerable` and `changes`, and `changes`, the finding IDs of each change in each queue and domain. It holds counts and finding IDs only: no host name, address or remediation key.
+
+An action is one remediation key: findings that one fix resolves. A finding with no known fix in an installed-software or unknown domain counts as its own action. Keys stored before v0.2a have no domain and count that way. A change is what one person does: the binaries of one source package, or a kernel family, are one OS package change; every dependency of one image is one rebuild; one package in one repository is one bump. Other domains count a change per action.
+
+## `teams/1`
+
+`teams --teams FILE --format json` prints `teams/1` (schema `teams-1.schema.json`). The body has `groups`, one entry per team and domain with the counts `actions`, `findings` and `act_now` (a team with no finding has one entry of zeros, with domain `-`), and `unknown_domains`, the stored domains that the domain table in use does not have.
+
+Counts only, with no host name or address. An action is one remediation key; a finding with no known fix in an installed-software or unknown domain counts as its own action.
+
+Warnings: `TEAMS_FILE_NOT_USED`, when the latest run did not use this teams file (run `evaluate --teams` to apply it), and `UNKNOWN_DOMAINS`, when `unknown_domains` is not empty (give the same `--domains` the run used).
+
+## `priority-vs-source/1`
+
+`priority-vs-source --format json` prints `priority-vs-source/1` (schema `priority-vs-source-1.schema.json`). The body has `long_sla_days`, and `tiers`, the counts for `ACT_NOW`, `ACT_SOON`, `TRACK` and `DEFER`. It holds counts only.
+
+A finding the source gave no severity, SLA or breached flag is counted under `no_source_data`, not in `medium_or_low`, `not_breached` or `long_sla`. `status_not_affected` and `status_no_fix` are a Trivy report's own status (`will not fix` also counts deferred and end of life); they are counted separately and do not change the other counts. `as_urgent` and `less_urgent` use two bands: a source Critical or High matches `ACT_NOW` and `ACT_SOON`, and a source Medium or Low matches `TRACK` and `DEFER`. A source Critical or High in `TRACK` or `DEFER`, or a source SLA already past in `DEFER`, is less urgent, and only less urgent; in `ACT_NOW` and `ACT_SOON`, `medium_or_low` is the more urgent count.
+
+## Documents with no run
+
+These three describe the database, not one run, so `run` is `null`.
+
+- **`exceptions/1`:** `exception list --format json` (schema `exceptions-1.schema.json`). The body has `exceptions`, each with `exception_id`, `status`, `type`, `scope`, `finding_id`, `advisory`, `package`, `target`, `approved_by`, `reason`, `created_at`, `expires_at` and `revoked_at`. `approved_by` and `reason` are audit text typed by a person, not authentication.
+- **`coverage-review/1`:** `coverage-review --format json` (schema `coverage-review-1.schema.json`). `generated_at` is the time staleness is measured against. The body has `stale_days`, `needs_review` (each with `last_observed_at` and `days_unobserved`) and `assumed_closures`. Each entry's `asset` is the asset object, with the context of the latest run that holds the asset, or `unknown` when no run does.
+- **`context-coverage/1`:** `context-coverage --format json` (schema `context-coverage-1.schema.json`). The body has `total_assets`, `total_findings`, `rules_loaded`, `coverage`, `suggestions` and `skipped_provider_ids`, a count.
+
+## `upgrade-plan/3`
+
+`plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
+
+Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's `missing_inputs` says what and how to fix it), and `SUGGESTIONS_NOT_ACCEPTED`, when suggestions for retired projects were left out. The full lines, with package names, also go to standard error. A failure with no `--output` prints the `upgrade-plan/3` error document on standard output.
+
+`upgrade-plan/1` and `upgrade-plan/2` stay in the package for readers of older files, and their times may end in `+00:00`.
+
+Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
+
+## Streams
+
+With `--format json`, standard output holds the document and nothing else. Progress and warnings in text go to standard error, so `patchtrain report --format json > report.json` gives a file that parses.

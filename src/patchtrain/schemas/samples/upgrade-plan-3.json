@@ -1,0 +1,178 @@
+{
+  "schema": "upgrade-plan/3",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-02-01T09:00:00Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": {
+    "run_id": "run-plan",
+    "rule_version": "r1",
+    "started_at": "2099-02-01T08:00:00Z",
+    "fleet_rules_hash": "none",
+    "scan_ids": [
+      "scan-1"
+    ],
+    "feed_snapshot_ids": [
+      "osv-1",
+      "registry_maven-1"
+    ]
+  },
+  "assets": [
+    {
+      "asset": {
+        "asset_id": "repo:example.test/app",
+        "name": "app",
+        "type": "repo",
+        "exposure": "unknown",
+        "environment": "unknown",
+        "owner": "unknown"
+      },
+      "runtimes": [
+        {
+          "runtime": "java",
+          "line": "java 8 (Red Hat: ended 2099-01-31)",
+          "ended": true
+        }
+      ],
+      "packages": [
+        {
+          "purl": "pkg:maven/org.example/lib@1.0.0",
+          "ecosystem": "maven",
+          "name": "org.example:lib",
+          "installed_version": "1.0.0",
+          "target": "2.0.1",
+          "own_target": "2.0.1",
+          "target_reason": "clears all 2 open advisories (published)",
+          "ceiling": null,
+          "modules": [],
+          "checks": {
+            "advisories_cleared": 2,
+            "release": "registry not checked",
+            "compatibility": "not validated"
+          },
+          "set_by": {
+            "advisories": [],
+            "floor": false,
+            "aligned": false
+          },
+          "path": [],
+          "findings": [
+            {
+              "advisory": "CVE-2099-0001",
+              "finding_id": "4bcbdbd5-23db-5c6b-9414-c36bb9ab08f6",
+              "tier": "ACT_SOON",
+              "lifecycle": "PATCH_AVAILABLE",
+              "exception_id": "EX-1",
+              "fixed_version": "1.4.2"
+            },
+            {
+              "advisory": "CVE-2099-0002",
+              "finding_id": "24ca7a1e-8410-597d-8f9a-6044d7972b39",
+              "tier": "ACT_SOON",
+              "lifecycle": "PATCH_AVAILABLE",
+              "exception_id": null,
+              "fixed_version": "2.0.1"
+            }
+          ],
+          "expected_breaks": [
+            "java 8 -> 17",
+            "Known break"
+          ],
+          "direct_parents": [
+            "org.example:parent@1.0"
+          ],
+          "parent_bumps": []
+        },
+        {
+          "purl": "pkg:npm/qs@6.7.0",
+          "ecosystem": "npm",
+          "name": "qs",
+          "installed_version": "6.7.0",
+          "target": null,
+          "own_target": null,
+          "target_reason": "no fixed version is known",
+          "ceiling": null,
+          "modules": [],
+          "checks": {
+            "advisories_cleared": 0,
+            "release": null,
+            "compatibility": "not validated"
+          },
+          "set_by": null,
+          "path": [],
+          "findings": [
+            {
+              "advisory": "GHSA-aaaa-bbbb-cccc",
+              "finding_id": "27a91529-0f57-5fc9-96b9-fe4981d7cf8a",
+              "tier": "ACT_SOON",
+              "lifecycle": "PATCH_AVAILABLE",
+              "exception_id": null,
+              "fixed_version": null
+            }
+          ],
+          "expected_breaks": [],
+          "direct_parents": [],
+          "parent_bumps": []
+        }
+      ],
+      "not_planned": {
+        "not_affected": 1,
+        "no_purl": 1
+      },
+      "missing_inputs": [],
+      "stages": [
+        {
+          "id": "runtime",
+          "kind": "runtime",
+          "title": "Move the application from Java 8 to Java 17",
+          "steps": [],
+          "breaks": [
+            "a package target needs Java 17 (that package's installed release needs Java 8)"
+          ],
+          "notes": [
+            "Confirm the installed versions run on that Java before the later stages."
+          ],
+          "gate": "Build and run the tests before the next stage."
+        },
+        {
+          "id": "independent",
+          "kind": "independent",
+          "title": "Upgrade the packages that move on their own",
+          "steps": [
+            {
+              "package": "org.example:lib",
+              "from": "1.0.0",
+              "to": "2.0.1",
+              "breaks": [
+                "Known break"
+              ]
+            }
+          ],
+          "breaks": [
+            "Known break"
+          ],
+          "notes": [],
+          "gate": "Build and run the tests before the next stage."
+        },
+        {
+          "id": "person",
+          "kind": "person",
+          "title": "Left to a person",
+          "steps": [
+            {
+              "package": "qs",
+              "from": "6.7.0",
+              "why": "no target"
+            }
+          ],
+          "breaks": [],
+          "notes": [],
+          "gate": ""
+        }
+      ],
+      "accepted_suggestions": []
+    }
+  ]
+}

@@ -1,0 +1,3621 @@
+{
+ "seed": 20261213,
+ "size": 250,
+ "rows": [
+  {
+   "id": "S001",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2010-4756",
+   "package": "libc-bin",
+   "version": "2.24-11+deb9u3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S002",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2015-3276",
+   "package": "libldap-common",
+   "version": "2.4.44+dfsg-5+deb9u2",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S003",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2016-9843",
+   "package": "rsync",
+   "version": "3.1.2-1+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S004",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2017-7189",
+   "package": "php7.0-xml",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S005",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2017-8923",
+   "package": "php7.0-cli",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S006",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2017-9118",
+   "package": "php7.0-mysql",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S007",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2017-9119",
+   "package": "php7.0-common",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S008",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-14600",
+   "package": "libx11-data",
+   "version": "2:1.6.4-3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S009",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-19518",
+   "package": "php7.0-xml",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S010",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-2562",
+   "package": "libmariadbclient18",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S011",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-2640",
+   "package": "mariadb-client-core-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S012",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-2755",
+   "package": "mariadb-server",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S013",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-2817",
+   "package": "mariadb-server",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S014",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-3064",
+   "package": "mariadb-client-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S015",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-5730",
+   "package": "libkrb5-3",
+   "version": "1.15-1+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S016",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-0217",
+   "package": "apache2-data",
+   "version": "2.4.25-3+deb9u5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S017",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-11041",
+   "package": "php7.0-cli",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S018",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-11045",
+   "package": "php7.0",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S019",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-11046",
+   "package": "php7.0-mysql",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S020",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-11048",
+   "package": "php7.0-opcache",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S021",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-25013",
+   "package": "libc-bin",
+   "version": "2.24-11+deb9u3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S022",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-2537",
+   "package": "mariadb-client-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S023",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-2537",
+   "package": "mariadb-server-core-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S024",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-2627",
+   "package": "libmariadbclient18",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S025",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-2627",
+   "package": "mariadb-common",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S026",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-2805",
+   "package": "mariadb-server-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S027",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-5827",
+   "package": "libsqlite3-0",
+   "version": "3.16.2-5+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S028",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-6977",
+   "package": "php7.0-xml",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S029",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-9020",
+   "package": "php7.0-gd",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S030",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-9022",
+   "package": "php7.0-gd",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S031",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-9640",
+   "package": "php7.0-mysql",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S032",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-9675",
+   "package": "php7.0-cli",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S033",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-10878",
+   "package": "perl-modules-5.24",
+   "version": "5.24.1-3+deb9u4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S034",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-14363",
+   "package": "libx11-6",
+   "version": "2:1.6.4-3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S035",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-14812",
+   "package": "mariadb-server",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S036",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-19131",
+   "package": "libtiff5",
+   "version": "4.0.8-2+deb9u2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S037",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-2752",
+   "package": "libmariadbclient18",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S038",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-36226",
+   "package": "libldap-2.4-2",
+   "version": "2.4.44+dfsg-5+deb9u2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S039",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7060",
+   "package": "libapache2-mod-php7.0",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S040",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7062",
+   "package": "php7.0",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S041",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7062",
+   "package": "php7.0-cli",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S042",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7063",
+   "package": "libapache2-mod-php7.0",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S043",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7064",
+   "package": "php7.0-common",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S044",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7066",
+   "package": "php7.0-pgsql",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S045",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7068",
+   "package": "php7.0",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S046",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7068",
+   "package": "php7.0-readline",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S047",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-7070",
+   "package": "php7.0-xml",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S048",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2020-9490",
+   "package": "apache2-data",
+   "version": "2.4.25-3+deb9u5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S049",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2021-21704",
+   "package": "php7.0-xml",
+   "version": "7.0.30-0+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S050",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2021-3541",
+   "package": "libxml2",
+   "version": "2.9.4+dfsg1-2.2+deb9u2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S051",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2021-37600",
+   "package": "libmount1",
+   "version": "2.29.2-1+deb9u1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S052",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2021-40812",
+   "package": "libgd3",
+   "version": "2.2.4-2+deb9u2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S053",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2021-4160",
+   "package": "libssl1.1",
+   "version": "1.1.0f-3+deb9u2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S054",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-26377",
+   "package": "apache2-utils",
+   "version": "2.4.25-3+deb9u5",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S055",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27377",
+   "package": "mariadb-server",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S056",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27384",
+   "package": "mariadb-client-core-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S057",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27385",
+   "package": "mariadb-common",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S058",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27406",
+   "package": "libfreetype6",
+   "version": "2.6.3-3.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S059",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27455",
+   "package": "mariadb-server",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S060",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27456",
+   "package": "mariadb-server-core-10.1",
+   "version": "10.1.26-0+deb9u1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S061",
+   "target": "dvwa",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-30522",
+   "package": "apache2",
+   "version": "2.4.25-3+deb9u5",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S062",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2010-4756",
+   "package": "libc6",
+   "version": "2.31-13+deb11u5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S063",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2025-7338",
+   "package": "multer",
+   "version": "1.4.5-lts.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S064",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-136270",
+   "package": "libc6",
+   "version": "2.31-13+deb11u5",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "S065",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-137200",
+   "package": "engine.io",
+   "version": "4.1.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S066",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-140230",
+   "package": "tar",
+   "version": "4.4.19",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S067",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-26960",
+   "package": "tar",
+   "version": "6.1.15",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S068",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "3.0.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S069",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-28390",
+   "package": "libssl1.1",
+   "version": "1.1.1n-0+deb11u4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S070",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-35190",
+   "package": "libssl1.1",
+   "version": "1.1.1n-0+deb11u4",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "S071",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-45822",
+   "package": "decode-uri-component",
+   "version": "0.2.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S072",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-4800",
+   "package": "lodash",
+   "version": "4.17.21",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S073",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-48779",
+   "package": "ws",
+   "version": "7.4.6",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S074",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-53486",
+   "package": "decompress",
+   "version": "4.2.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S075",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-53655",
+   "package": "tar",
+   "version": "6.1.15",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S076",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-54872",
+   "package": "libssl1.1",
+   "version": "1.1.1n-0+deb11u4",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "S077",
+   "target": "juice-shop",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-75806",
+   "package": "openssl",
+   "version": "1.1.1n-0+deb11u4",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "S078",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-83611",
+   "package": "@xmldom/xmldom",
+   "version": "0.8.7",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S079",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-90711",
+   "package": "proxy-addr",
+   "version": "2.0.7",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S080",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-92933",
+   "package": "vm2",
+   "version": "3.9.17",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S081",
+   "target": "juice-shop",
+   "ecosystem": "npm",
+   "advisory": "GHSA-2jcg-qqmg-46q6",
+   "package": "monorepo-symlink-test",
+   "version": "0.0.0",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S082",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2022-48174",
+   "package": "busybox-binsh",
+   "version": "1.35.0-r29",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S083",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-1255",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S084",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-2975",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S085",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-2975",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S086",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-3446",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S087",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-3817",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S088",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-42364",
+   "package": "busybox-binsh",
+   "version": "1.35.0-r29",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S089",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2023-6237",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S090",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2024-4741",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S091",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2024-58251",
+   "package": "busybox",
+   "version": "1.35.0-r29",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S092",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2025-60876",
+   "package": "busybox-binsh",
+   "version": "1.35.0-r29",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S093",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2025-69419",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S094",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2025-69420",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S095",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2025-69421",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S096",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2025-9232",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S097",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2026-22796",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S098",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2026-45447",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S099",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2026-54872",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S100",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2026-7383",
+   "package": "libssl3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S101",
+   "target": "node14",
+   "ecosystem": "apk",
+   "advisory": "CVE-2026-75805",
+   "package": "libcrypto3",
+   "version": "3.0.8-r3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S102",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2015-8858",
+   "package": "uglify-js",
+   "version": "2.4.24",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S103",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2017-20162",
+   "package": "ms",
+   "version": "0.7.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S104",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2018-21270",
+   "package": "stringstream",
+   "version": "0.0.5",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S105",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2020-7788",
+   "package": "ini",
+   "version": "1.3.4",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S106",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2020-8203",
+   "package": "lodash",
+   "version": "4.13.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S107",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2021-23337",
+   "package": "lodash",
+   "version": "4.17.11",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S108",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2021-23440",
+   "package": "set-value",
+   "version": "2.0.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S109",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2021-43138",
+   "package": "async",
+   "version": "2.6.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S110",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2022-21680",
+   "package": "marked",
+   "version": "0.3.5",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S111",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2024-45296",
+   "package": "path-to-regexp",
+   "version": "0.1.7",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S112",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2025-13465",
+   "package": "lodash",
+   "version": "4.13.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S113",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2025-54798",
+   "package": "tmp",
+   "version": "0.1.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S114",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-106446",
+   "package": "handlebars",
+   "version": "4.0.5",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S115",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-12143",
+   "package": "form-data",
+   "version": "2.0.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S116",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-12590",
+   "package": "body-parser",
+   "version": "1.18.3",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S117",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-137197",
+   "package": "cross-spawn",
+   "version": "4.0.2",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S118",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-140005",
+   "package": "websocket-driver",
+   "version": "0.7.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S119",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-140231",
+   "package": "tar",
+   "version": "4.4.8",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S120",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "5.0.15",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S121",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "7.1.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S122",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-53655",
+   "package": "tar",
+   "version": "2.2.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S123",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-54490",
+   "package": "websocket-driver",
+   "version": "0.7.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S124",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-69152",
+   "package": "brace-expansion",
+   "version": "1.1.6",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S125",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-73566",
+   "package": "tar",
+   "version": "2.2.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S126",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-77301",
+   "package": "adm-zip",
+   "version": "0.4.4",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S127",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "CVE-2026-82417",
+   "package": "qs",
+   "version": "6.5.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S128",
+   "target": "nodegoat",
+   "ecosystem": "npm",
+   "advisory": "MAL-2023-462",
+   "package": "fsevents",
+   "version": "1.2.9",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S129",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2019-20477",
+   "package": "pyyaml",
+   "version": "5.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S130",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2022-29361",
+   "package": "werkzeug",
+   "version": "2.0.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S131",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2023-30861",
+   "package": "flask",
+   "version": "2.0.3",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S132",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2023-41164",
+   "package": "django",
+   "version": "4.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S133",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-0727",
+   "package": "cryptography",
+   "version": "39.0.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S134",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-39689",
+   "package": "certifi",
+   "version": "2022.12.7",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S135",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-4340",
+   "package": "sqlparse",
+   "version": "0.3.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S136",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-45231",
+   "package": "django",
+   "version": "3.2.18",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S137",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-45231",
+   "package": "django",
+   "version": "4.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S138",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-49767",
+   "package": "werkzeug",
+   "version": "2.0.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S139",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2024-56201",
+   "package": "jinja2",
+   "version": "3.0.1",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S140",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2025-66471",
+   "package": "urllib3",
+   "version": "1.26.9",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S141",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-102271",
+   "package": "pyjwt",
+   "version": "2.4.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S142",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-102598",
+   "package": "werkzeug",
+   "version": "2.2.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S143",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-112391",
+   "package": "pillow",
+   "version": "8.0.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S144",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-113717",
+   "package": "virtualenv",
+   "version": "21.9.1",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S145",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-114134",
+   "package": "black",
+   "version": "26.1.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S146",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-27199",
+   "package": "werkzeug",
+   "version": "2.1.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S147",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-33034",
+   "package": "django",
+   "version": "4.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S148",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-42309",
+   "package": "pillow",
+   "version": "12.1.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S149",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-48588",
+   "package": "django",
+   "version": "3.2.18",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S150",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-53877",
+   "package": "django",
+   "version": "4.2.0",
+   "scanners": [
+    "osv"
+   ]
+  },
+  {
+   "id": "S151",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-54060",
+   "package": "pillow",
+   "version": "8.0.0",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S152",
+   "target": "pygoat",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-6873",
+   "package": "django",
+   "version": "4.2",
+   "scanners": [
+    "grype",
+    "osv",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S153",
+   "target": "python38",
+   "ecosystem": "deb",
+   "advisory": "CVE-2023-31439",
+   "package": "libudev1",
+   "version": "241-7~deb10u9",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S154",
+   "target": "python38",
+   "ecosystem": "pypi",
+   "advisory": "CVE-2026-59890",
+   "package": "setuptools",
+   "version": "57.5.0",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S155",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2019-8905",
+   "package": "file-libs",
+   "version": "5.33-16.el8_3.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S156",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2021-20232",
+   "package": "gnutls",
+   "version": "3.6.14-8.el8_3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S157",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2021-4209",
+   "package": "gnutls",
+   "version": "3.6.14-8.el8_3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S158",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2022-2946",
+   "package": "vim-minimal",
+   "version": "2:8.0.1763-15.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S159",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2022-32208",
+   "package": "libcurl",
+   "version": "7.61.1-18.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S160",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2023-26604",
+   "package": "systemd-pam",
+   "version": "239-45.el8_4.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S161",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2023-27536",
+   "package": "libcurl",
+   "version": "7.61.1-18.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S162",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2023-2953",
+   "package": "openldap",
+   "version": "2.4.46-17.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S163",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2023-48795",
+   "package": "libssh",
+   "version": "0.9.4-2.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S164",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2024-0397",
+   "package": "python3-libs",
+   "version": "3.6.8-39.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S165",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2024-0450",
+   "package": "platform-python",
+   "version": "3.6.8-39.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S166",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2024-5535",
+   "package": "openssl-libs",
+   "version": "1:1.1.1g-15.el8_3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S167",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2024-6345",
+   "package": "platform-python-setuptools",
+   "version": "39.2.0-6.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S168",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2025-1632",
+   "package": "libarchive",
+   "version": "3.3.3-1.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S169",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2025-4516",
+   "package": "platform-python",
+   "version": "3.6.8-39.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S170",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2025-49794",
+   "package": "libxml2",
+   "version": "2.9.7-9.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S171",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2025-49794",
+   "package": "python3-libxml2",
+   "version": "2.9.7-9.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S172",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2025-59375",
+   "package": "expat",
+   "version": "2.2.5-4.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S173",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-0864",
+   "package": "python3-libs",
+   "version": "3.6.8-39.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S174",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-0992",
+   "package": "libxml2",
+   "version": "2.9.7-9.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S175",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-103242",
+   "package": "rpm",
+   "version": "4.14.3-14.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S176",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-120749",
+   "package": "dbus-common",
+   "version": "1:1.12.8-12.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S177",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-143951",
+   "package": "dbus-common",
+   "version": "1:1.12.8-12.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S178",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-18924",
+   "package": "curl",
+   "version": "7.61.1-18.el8_4.2",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S179",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-34180",
+   "package": "openssl-libs",
+   "version": "1:1.1.1g-15.el8_3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S180",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-3731",
+   "package": "libssh",
+   "version": "0.9.4-2.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S181",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-3731",
+   "package": "libssh-config",
+   "version": "0.9.4-2.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S182",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-4046",
+   "package": "glibc",
+   "version": "2.28-151.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S183",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-54369",
+   "package": "libacl",
+   "version": "2.2.53-1.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S184",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-55693",
+   "package": "vim-minimal",
+   "version": "2:8.0.1763-15.el8",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S185",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-58016",
+   "package": "glib2",
+   "version": "2.56.4-10.el8_4.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S186",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-6846",
+   "package": "gdb-gdbserver",
+   "version": "8.2-15.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S187",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-73076",
+   "package": "vim-minimal",
+   "version": "2:8.0.1763-15.el8",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S188",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-77214",
+   "package": "expat",
+   "version": "2.2.5-4.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S189",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-78367",
+   "package": "rpm",
+   "version": "4.14.3-14.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S190",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-9358",
+   "package": "python3-syspurpose",
+   "version": "1.28.13-4.el8_4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S191",
+   "target": "ubi8",
+   "ecosystem": "rpm",
+   "advisory": "CVE-2026-97399",
+   "package": "glibc-common",
+   "version": "2.28-151.el8",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S192",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2013-4235",
+   "package": "login",
+   "version": "1:4.8.1-1ubuntu5.20.04.5",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S193",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2019-1010024",
+   "package": "libc-bin",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S194",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-3219",
+   "package": "gpgv",
+   "version": "2.2.19-3ubuntu2.4",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S195",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2024-10041",
+   "package": "libpam-runtime",
+   "version": "1.3.1-5ubuntu4.7",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S196",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2025-13151",
+   "package": "libtasn1-6",
+   "version": "4.16.0-2ubuntu0.1",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S197",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-0861",
+   "package": "libc-bin",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S198",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-114691",
+   "package": "libstdc++6",
+   "version": "10.5.0-1ubuntu1~20.04",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S199",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-126765",
+   "package": "libc6",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S200",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-4046",
+   "package": "libc6",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S201",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-53613",
+   "package": "bsdutils",
+   "version": "1:2.34-0.1ubuntu9.6",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S202",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-84243",
+   "package": "libc6",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S203",
+   "target": "ubuntu2004",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-86805",
+   "package": "libc-bin",
+   "version": "2.31-0ubuntu9.17",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S204",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2018-5709",
+   "package": "libkrb5support0",
+   "version": "1.19.2-2ubuntu0.3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S205",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-21342",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S206",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-21349",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S207",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-21350",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S208",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-39144",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S209",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-39151",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S210",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2021-39153",
+   "package": "com.thoughtworks.xstream:xstream",
+   "version": "1.4.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S211",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-27943",
+   "package": "binutils",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S212",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2022-40735",
+   "package": "openssl",
+   "version": "3.0.2-0ubuntu1.12",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S213",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2023-4639",
+   "package": "io.undertow:undertow-core",
+   "version": "2.3.10.Final",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S214",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2023-5156",
+   "package": "libc6",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S215",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2023-6378",
+   "package": "ch.qos.logback:logback-classic",
+   "version": "1.4.11",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S216",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2024-10041",
+   "package": "libpam-runtime",
+   "version": "1.4.0-11ubuntu2.3",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S217",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2024-22257",
+   "package": "org.springframework.security:spring-security-core",
+   "version": "6.1.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S218",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2024-29857",
+   "package": "org.bouncycastle:bctls-jdk18on",
+   "version": "1.71",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S219",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2024-34447",
+   "package": "org.bouncycastle:bcprov-jdk18on",
+   "version": "1.71",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S220",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2024-38821",
+   "package": "org.springframework.security:spring-security-web",
+   "version": "6.1.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S221",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2024-4603",
+   "package": "libssl3",
+   "version": "3.0.2-0ubuntu1.12",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S222",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2025-14813",
+   "package": "org.bouncycastle:bcprov-jdk18on",
+   "version": "1.71",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S223",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2025-14831",
+   "package": "libgnutls30",
+   "version": "3.7.3-4ubuntu1.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S224",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2025-22233",
+   "package": "org.springframework:spring-context",
+   "version": "6.0.13",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S225",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2025-5278",
+   "package": "coreutils",
+   "version": "8.32-4.1ubuntu1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S226",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2025-69418",
+   "package": "libssl3",
+   "version": "3.0.2-0ubuntu1.12",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S227",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2025-69652",
+   "package": "binutils-x86-64-linux-gnu",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S228",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2025-8916",
+   "package": "org.bouncycastle:bcpkix-jdk18on",
+   "version": "1.71",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S229",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-107778",
+   "package": "libkrb5-3",
+   "version": "1.19.2-2ubuntu0.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S230",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-112318",
+   "package": "libk5crypto3",
+   "version": "1.19.2-2ubuntu0.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S231",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-115819",
+   "package": "locales",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S232",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-121757",
+   "package": "libc-bin",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S233",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-146837",
+   "package": "libc-bin",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype"
+   ]
+  },
+  {
+   "id": "S234",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-15003",
+   "package": "libctf0",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S235",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-18401",
+   "package": "com.fasterxml.jackson.core:jackson-core",
+   "version": "2.15.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S236",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-19542",
+   "package": "libc6",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S237",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-19542",
+   "package": "locales",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S238",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-28387",
+   "package": "openssl",
+   "version": "3.0.2-0ubuntu1.12",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S239",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-41901",
+   "package": "org.thymeleaf:thymeleaf-spring6",
+   "version": "3.1.1.RELEASE",
+   "scanners": [
+    "trivy"
+   ]
+  },
+  {
+   "id": "S240",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-47838",
+   "package": "org.springframework.security:spring-security-web",
+   "version": "6.1.5",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S241",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-53613",
+   "package": "util-linux",
+   "version": "2.37.2-4ubuntu3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S242",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-58470",
+   "package": "wget",
+   "version": "1.21.2-2ubuntu1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S243",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-5928",
+   "package": "libc6",
+   "version": "2.35-0ubuntu3.4",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S244",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-63076",
+   "package": "libssl3",
+   "version": "3.0.2-0ubuntu1.12",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S245",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-75140",
+   "package": "org.jsoup:jsoup",
+   "version": "1.16.1",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S246",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-90802",
+   "package": "binutils",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S247",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-90803",
+   "package": "libctf0",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S248",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-90804",
+   "package": "binutils-common",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S249",
+   "target": "webgoat",
+   "ecosystem": "maven",
+   "advisory": "CVE-2026-91777",
+   "package": "com.fasterxml.jackson.core:jackson-databind",
+   "version": "2.15.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  },
+  {
+   "id": "S250",
+   "target": "webgoat",
+   "ecosystem": "deb",
+   "advisory": "CVE-2026-91780",
+   "package": "libctf-nobfd0",
+   "version": "2.38-4ubuntu2.3",
+   "scanners": [
+    "grype",
+    "trivy"
+   ]
+  }
+ ],
+ "companions": [
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2018-16487",
+   "package": "lodash",
+   "version": "2.4.2"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2022-3517",
+   "package": "minimatch",
+   "version": "3.0.4"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2024-28863",
+   "package": "tar",
+   "version": "4.4.19"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2024-28863",
+   "package": "tar",
+   "version": "6.1.15"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "3.0.8"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "3.1.2"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "grype",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "5.1.6"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2018-16487",
+   "package": "lodash",
+   "version": "2.4.2"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2022-3517",
+   "package": "minimatch",
+   "version": "3.0.4"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2024-28863",
+   "package": "tar",
+   "version": "4.4.19"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2024-28863",
+   "package": "tar",
+   "version": "6.1.15"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "3.0.8"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "3.1.2"
+  },
+  {
+   "target": "juice-shop",
+   "tool": "trivy",
+   "advisory": "CVE-2026-26996",
+   "package": "minimatch",
+   "version": "5.1.6"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "grype",
+   "advisory": "CVE-2019-10747",
+   "package": "set-value",
+   "version": "0.4.3"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2014-10064",
+   "package": "qs",
+   "version": "0.6.6"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2017-1000048",
+   "package": "qs",
+   "version": "5.2.1"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2017-1000048",
+   "package": "qs",
+   "version": "6.2.1"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2018-16487",
+   "package": "lodash",
+   "version": "2.4.2"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2018-16487",
+   "package": "lodash",
+   "version": "4.13.1"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2018-20834",
+   "package": "tar",
+   "version": "2.2.1"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2019-10744",
+   "package": "lodash",
+   "version": "4.17.11"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2019-10747",
+   "package": "set-value",
+   "version": "0.4.3"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2020-28500",
+   "package": "lodash",
+   "version": "4.17.20"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2020-7788",
+   "package": "ini",
+   "version": "1.3.5"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2021-32803",
+   "package": "tar",
+   "version": "4.4.8"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2022-24999",
+   "package": "qs",
+   "version": "6.3.2"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "version": "4.0.0"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "version": "5.1.0"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "version": "6.0.5"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-21538",
+   "package": "cross-spawn",
+   "version": "7.0.3"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-13465",
+   "package": "lodash",
+   "version": "4.17.21"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-54798",
+   "package": "tmp",
+   "version": "0.0.24"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-5889",
+   "package": "brace-expansion",
+   "version": "1.1.11"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-7783",
+   "package": "form-data",
+   "version": "0.1.4"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-7783",
+   "package": "form-data",
+   "version": "1.0.1"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-7783",
+   "package": "form-data",
+   "version": "2.1.4"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-7783",
+   "package": "form-data",
+   "version": "2.3.3"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "3.2.11"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "6.0.4"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "7.0.5"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "7.0.6"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144291",
+   "package": "glob",
+   "version": "7.1.3"
+  },
+  {
+   "target": "nodegoat",
+   "tool": "trivy",
+   "advisory": "CVE-2019-10747",
+   "package": "set-value",
+   "version": "0.4.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2020-35653",
+   "package": "pillow",
+   "version": "8.0.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.0.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.2.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-30861",
+   "package": "flask",
+   "version": "2.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-31047",
+   "package": "django",
+   "version": "3.2.18"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-31047",
+   "package": "django",
+   "version": "4.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2023-46136",
+   "package": "werkzeug",
+   "version": "2.3.7"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2024-22195",
+   "package": "jinja2",
+   "version": "3.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2024-34069",
+   "package": "werkzeug",
+   "version": "3.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-101917",
+   "package": "pyjwt",
+   "version": "2.8.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-112390",
+   "package": "pillow",
+   "version": "12.1.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.2.5"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.3.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "grype",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2019-20477",
+   "package": "pyyaml",
+   "version": "5.1.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2020-35653",
+   "package": "pillow",
+   "version": "8.0.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2022-29361",
+   "package": "werkzeug",
+   "version": "2.0.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.2.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-30861",
+   "package": "flask",
+   "version": "2.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-31047",
+   "package": "django",
+   "version": "3.2.18"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-31047",
+   "package": "django",
+   "version": "4.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-31047",
+   "package": "django",
+   "version": "4.2.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2023-46136",
+   "package": "werkzeug",
+   "version": "2.3.7"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-22195",
+   "package": "jinja2",
+   "version": "3.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2024-34069",
+   "package": "werkzeug",
+   "version": "3.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2025-45768",
+   "package": "pyjwt",
+   "version": "2.8.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-112390",
+   "package": "pillow",
+   "version": "12.1.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-144304",
+   "package": "certifi",
+   "version": "2026.7.22"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.2.5"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.3.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "osv",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.0.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-23934",
+   "package": "werkzeug",
+   "version": "2.2.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-30861",
+   "package": "flask",
+   "version": "2.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2023-46136",
+   "package": "werkzeug",
+   "version": "2.3.7"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2024-22195",
+   "package": "jinja2",
+   "version": "3.1.2"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2024-34069",
+   "package": "werkzeug",
+   "version": "3.0.1"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2026-101917",
+   "package": "pyjwt",
+   "version": "2.8.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.2.5"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "2.3.3"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.0"
+  },
+  {
+   "target": "pygoat",
+   "tool": "trivy",
+   "advisory": "CVE-2026-27205",
+   "package": "flask",
+   "version": "3.0.2"
+  }
+ ]
+}
