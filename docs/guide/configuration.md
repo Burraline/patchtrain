@@ -1,6 +1,6 @@
 # Configuration
 
-The two optional files that tell Patchtrain about the fleet, and the settings that change how it runs. Source: `examples/fleet_rules.example.yaml`, `examples/teams.example.yaml` and the code at `main`, as of 2026-12-24. The example files are loaded by a test, so they cannot drift from the real loaders.
+The two optional files that tell Patchtrain about the fleet, and the settings that change how it runs. Source: `examples/fleet_rules.example.yaml`, `examples/teams.example.yaml` and the code at `main`, as of 2026-12-25. The example files are loaded by a test, so they cannot drift from the real loaders.
 
 ## Why configure anything
 
@@ -67,6 +67,10 @@ patchtrain evaluate --fleet-rules fleet_rules.yaml --teams teams.yaml --domains 
 - **Give every command the same file.** `evaluate`, `run`, `context-coverage`, `teams` and `export` take `--domains` (or `PATCHTRAIN_DOMAINS`), because the fleet rules and the teams file name its domains; without it they refuse a name the shipped table does not have.
 - **Stored decisions keep the name.** A decision made with an added domain still reads after the file is removed.
 - The file is untrusted input: at most 128 KiB, no YAML tags, no aliases, no repeated keys; errors name the location and never repeat the text.
+
+## Schemas for the settings files
+
+The package ships a JSON Schema (2020-12) for each settings file, in `src/patchtrain/schemas/`: `settings-fleet-rules-1.schema.json`, `settings-teams-1.schema.json`, `settings-domains-1.schema.json` and `settings-csv-mapping-1.schema.json` (a generic CSV column mapping). Each is generated from the model that checks the file, and a test fails if the two drift apart, so an editor or a form can use them to check a file as it is written. A schema cannot say everything Patchtrain checks, such as a regular expression's syntax, a CIDR block, a domain that a domains file adds, or that a rule has exactly one matcher, so Patchtrain's own reading of the file stays the final check.
 
 ## Environment variables
 

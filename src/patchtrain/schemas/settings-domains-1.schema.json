@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/settings-domains-1.schema.json",
+  "$defs": {
+    "CaseEntry": {
+      "additionalProperties": false,
+      "description": "One `cases` entry of a rule.",
+      "properties": {
+        "when": {
+          "$ref": "#/$defs/When"
+        },
+        "because": {
+          "title": "Because",
+          "type": "string"
+        }
+      },
+      "required": [
+        "when",
+        "because"
+      ],
+      "title": "CaseEntry",
+      "type": "object"
+    },
+    "NewDomain": {
+      "additionalProperties": false,
+      "description": "One `domains` entry.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "NewDomain",
+      "type": "object"
+    },
+    "RuleEntry": {
+      "additionalProperties": false,
+      "description": "One `rules` entry.",
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/CaseEntry"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "cases"
+      ],
+      "title": "RuleEntry",
+      "type": "object"
+    },
+    "When": {
+      "additionalProperties": false,
+      "description": "The conditions of one case; all that are set must hold.",
+      "properties": {
+        "asset_type": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Type"
+        },
+        "ecosystem": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ecosystem"
+        },
+        "source_format": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Format"
+        },
+        "source_class": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Class"
+        },
+        "cpe_rule": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpe Rule"
+        }
+      },
+      "title": "When",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The shape of domains.yaml, read by evaluate, run, teams and context-coverage (--domains). Some checks cannot be written in a schema, such as a regular expression's syntax, a CIDR block, a domain name a domains file adds, or that a rule has exactly one matcher: Patchtrain's own reading of the file is the final check.",
+  "properties": {
+    "domains": {
+      "items": {
+        "$ref": "#/$defs/NewDomain"
+      },
+      "maxItems": 50,
+      "title": "Domains",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleEntry"
+      },
+      "maxItems": 100,
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "title": "Patchtrain settings: domains.yaml",
+  "type": "object"
+}

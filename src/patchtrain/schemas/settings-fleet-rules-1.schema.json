@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/settings-fleet-rules-1.schema.json",
+  "$defs": {
+    "Environment": {
+      "description": "Deployment environment of an asset.",
+      "enum": [
+        "production",
+        "non-production",
+        "unknown"
+      ],
+      "title": "Environment",
+      "type": "string"
+    },
+    "Exposure": {
+      "description": "Network exposure of an asset.",
+      "enum": [
+        "internet",
+        "internal",
+        "unknown"
+      ],
+      "title": "Exposure",
+      "type": "string"
+    },
+    "JavaVendor": {
+      "description": "A JDK builder whose end-of-life dates are known (V4-D30).\n\nEach has its own endoflife.date list: `eclipse-temurin`,\n`amazon-corretto`, `redhat-build-of-openjdk` and `oracle-jdk`.",
+      "enum": [
+        "temurin",
+        "corretto",
+        "redhat",
+        "oracle"
+      ],
+      "title": "JavaVendor",
+      "type": "string"
+    },
+    "PackageEcosystem": {
+      "description": "Where a package comes from (design section 4.3, `package_ecosystem`).",
+      "enum": [
+        "rpm",
+        "deb",
+        "apk",
+        "pypi",
+        "npm",
+        "maven",
+        "go",
+        "cargo",
+        "rubygems",
+        "appliance",
+        "product"
+      ],
+      "title": "PackageEcosystem",
+      "type": "string"
+    },
+    "Defaults": {
+      "additionalProperties": false,
+      "description": "The `defaults:` section.",
+      "properties": {
+        "environment": {
+          "$ref": "#/$defs/Environment",
+          "default": "unknown"
+        },
+        "exposure": {
+          "$ref": "#/$defs/Exposure",
+          "default": "unknown"
+        }
+      },
+      "title": "Defaults",
+      "type": "object"
+    },
+    "EnvironmentRule": {
+      "additionalProperties": false,
+      "properties": {
+        "cidr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cidr"
+        },
+        "hostname_regex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname Regex"
+        },
+        "application": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Application"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        }
+      },
+      "required": [
+        "environment"
+      ],
+      "title": "EnvironmentRule",
+      "type": "object"
+    },
+    "ExposureRule": {
+      "additionalProperties": false,
+      "properties": {
+        "cidr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cidr"
+        },
+        "hostname_regex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname Regex"
+        },
+        "application": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Application"
+        },
+        "exposure": {
+          "$ref": "#/$defs/Exposure"
+        }
+      },
+      "required": [
+        "exposure"
+      ],
+      "title": "ExposureRule",
+      "type": "object"
+    },
+    "JavaVendors": {
+      "additionalProperties": false,
+      "description": "`java_vendors`: the JDK vendor where no build file names one (V4-D30).\n\nAn asset's own entry wins over its team's.",
+      "properties": {
+        "teams": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JavaVendor"
+          },
+          "maxProperties": 5000,
+          "title": "Teams",
+          "type": "object"
+        },
+        "assets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JavaVendor"
+          },
+          "maxProperties": 5000,
+          "title": "Assets",
+          "type": "object"
+        }
+      },
+      "title": "JavaVendors",
+      "type": "object"
+    },
+    "Override": {
+      "additionalProperties": false,
+      "description": "One `asset_overrides` entry.",
+      "properties": {
+        "fqdn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fqdn"
+        },
+        "ip_address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ip Address"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Environment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exposure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Exposure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner"
+        }
+      },
+      "title": "Override",
+      "type": "object"
+    },
+    "OwnershipRule": {
+      "additionalProperties": false,
+      "description": "One `asset_ownership_rules` entry.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "match_cpe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Cpe"
+        },
+        "match_hostname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Hostname"
+        },
+        "match_application": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Application"
+        },
+        "domains": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domains"
+        }
+      },
+      "required": [
+        "name",
+        "owner"
+      ],
+      "title": "OwnershipRule",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "description": "The `policy:` section.",
+      "properties": {
+        "epss_hysteresis": {
+          "default": 0.02,
+          "title": "Epss Hysteresis",
+          "type": "number"
+        }
+      },
+      "title": "Policy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The shape of fleet_rules.yaml, read by evaluate, run and context-coverage (--fleet-rules). Some checks cannot be written in a schema, such as a regular expression's syntax, a CIDR block, a domain name a domains file adds, or that a rule has exactly one matcher: Patchtrain's own reading of the file is the final check.",
+  "properties": {
+    "defaults": {
+      "$ref": "#/$defs/Defaults",
+      "default": {
+        "environment": "unknown",
+        "exposure": "unknown"
+      }
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy",
+      "default": {
+        "epss_hysteresis": 0.02
+      }
+    },
+    "asset_overrides": {
+      "items": {
+        "$ref": "#/$defs/Override"
+      },
+      "maxItems": 5000,
+      "title": "Asset Overrides",
+      "type": "array"
+    },
+    "exposure_rules": {
+      "items": {
+        "$ref": "#/$defs/ExposureRule"
+      },
+      "maxItems": 5000,
+      "title": "Exposure Rules",
+      "type": "array"
+    },
+    "environment_rules": {
+      "items": {
+        "$ref": "#/$defs/EnvironmentRule"
+      },
+      "maxItems": 5000,
+      "title": "Environment Rules",
+      "type": "array"
+    },
+    "asset_ownership_rules": {
+      "items": {
+        "$ref": "#/$defs/OwnershipRule"
+      },
+      "maxItems": 5000,
+      "title": "Asset Ownership Rules",
+      "type": "array"
+    },
+    "domain_owners": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Domain Owners",
+      "type": "object"
+    },
+    "ecosystem_owners": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PackageEcosystem"
+      },
+      "title": "Ecosystem Owners",
+      "type": "object"
+    },
+    "minor_releases_may_break": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PackageEcosystem"
+      },
+      "title": "Minor Releases May Break",
+      "type": "object"
+    },
+    "successors": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PackageEcosystem"
+      },
+      "title": "Successors",
+      "type": "object"
+    },
+    "retired_alternatives": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PackageEcosystem"
+      },
+      "title": "Retired Alternatives",
+      "type": "object"
+    },
+    "java_vendors": {
+      "$ref": "#/$defs/JavaVendors",
+      "default": {
+        "teams": {},
+        "assets": {}
+      }
+    }
+  },
+  "title": "Patchtrain settings: fleet_rules.yaml",
+  "type": "object"
+}

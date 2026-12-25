@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/settings-csv-mapping-1.schema.json",
+  "additionalProperties": false,
+  "description": "The shape of a generic CSV column mapping, read by ingest (--mapping). Some checks cannot be written in a schema, such as a regular expression's syntax, a CIDR block, a domain name a domains file adds, or that a rule has exactly one matcher: Patchtrain's own reading of the file is the final check.",
+  "properties": {
+    "columns": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Columns",
+      "type": "object"
+    },
+    "domain_suffix": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domain Suffix"
+    },
+    "cloud_account_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cloud Account Id"
+    },
+    "cloud_region": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cloud Region"
+    },
+    "agent_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent Source"
+    }
+  },
+  "required": [
+    "columns"
+  ],
+  "title": "Patchtrain settings: a generic CSV column mapping",
+  "type": "object"
+}
