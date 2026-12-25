@@ -1,0 +1,51 @@
+{
+  "schema": "feeds/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": null,
+  "last_sync_at": "2099-01-02T03:00:00Z",
+  "feeds": [
+    {
+      "feed": "cisa_kev",
+      "in_last_sync": true,
+      "latest_snapshot": {
+        "snapshot_id": "cisa_kev-20990102T030000Z",
+        "fetched_at": "2099-01-02T03:00:00Z",
+        "age_hours": 0.1
+      },
+      "last_attempt": {
+        "outcome": "ok",
+        "error_code": null,
+        "attempted_at": "2099-01-02T03:00:00Z"
+      }
+    },
+    {
+      "feed": "first_epss",
+      "in_last_sync": true,
+      "latest_snapshot": {
+        "snapshot_id": "first_epss-20990101T030000Z",
+        "fetched_at": "2099-01-01T03:00:00Z",
+        "age_hours": 24.1
+      },
+      "last_attempt": {
+        "outcome": "failed",
+        "error_code": "FEED_SYNC_FAILED",
+        "attempted_at": "2099-01-02T03:00:00Z"
+      }
+    },
+    {
+      "feed": "ubuntu_vex",
+      "in_last_sync": false,
+      "latest_snapshot": null,
+      "last_attempt": {
+        "outcome": "not_tried",
+        "error_code": null,
+        "attempted_at": null
+      }
+    }
+  ]
+}

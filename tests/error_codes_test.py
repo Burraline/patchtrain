@@ -156,7 +156,7 @@ def test_a_wrong_command_line_asking_for_json_gets_error_1(capsys):
 
 
 def test_a_command_with_no_format_option_still_gets_json(capsys):
-    code, out, err = _run(capsys, ["sync-feeds", "--format", "json"])
+    code, out, err = _run(capsys, ["init-db", "--format", "json"])
     assert code == 2
     assert json.loads(out)["error"]["message"] == "No such option: --format"
     assert "Usage:" in err

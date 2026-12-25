@@ -15,8 +15,8 @@ import pathlib
 _SRC = pathlib.Path(__file__).parent.parent / "src"
 _LIMIT = 100
 _ALLOWED = {
-    "src/patchtrain/cli.py::sync_feeds": 294,
-    "src/patchtrain/services/feeds.py::sync_feeds": 236,
+    "src/patchtrain/cli.py::sync_feeds": 288,
+    "src/patchtrain/services/feeds.py::sync_feeds": 231,
 }
 
 

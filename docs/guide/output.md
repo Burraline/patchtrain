@@ -1,6 +1,6 @@
 # JSON output
 
-The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D25 and design section 5.8, as of 2026-12-25.
+The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D27 and design section 5.8, as of 2026-12-25.
 
 The standard is `patchtrain-output/1`. Its shared schema, `src/patchtrain/schemas/patchtrain-output-1.schema.json`, ships inside the package. A schema's `$id` is its name, not a web page to open; the files themselves are in the package. Errors, exit codes and every command's JSON document follow it. Each document has its own section below, with its schema.
 
@@ -197,6 +197,17 @@ Without `--format json`, `context-coverage --assets` prints the same as a table.
 
 The IDs can name a host: an unmerged asset ID such as `ip:192.0.2.30` does. A failure prints the `change/1` error document.
 
+## `feeds/1`
+
+`sync-feeds --format json` prints `feeds/1` (schema `feeds-1.schema.json`) after the sync, and `sync-feeds --list --format json` prints it without downloading anything. It names feeds and snapshots only, never fleet data. `run` is always `null`. The body has `last_sync_at`, the time of the latest sync that tried any feed (or `null`), and `feeds`, one entry per feed in Patchtrain's feed order:
+
+- `feed`: its name. New feeds may be added within `feeds/1`.
+- `in_last_sync`: whether the latest sync that tried any feed tried this one.
+- `latest_snapshot`: the newest stored copy, with `snapshot_id`, `fetched_at` and `age_hours`, or `null`. `age_hours` is the age of the copy's content (from `fetched_at` to the generation time, to one decimal), not of the last check: a download that found nothing new, or failed, leaves it growing. `last_attempt.attempted_at` gives when the feed was last tried.
+- `last_attempt`: `outcome` is `ok`, `failed` (with its `error_code`, such as `FEED_SYNC_FAILED`) or `not_tried`, and `attempted_at` is when.
+
+A sync that stops at a failed feed remembers the failure, and the feeds after it keep their earlier attempt, as `in_last_sync` false shows. An `--offline` sync tries nothing, so it changes no attempt. A failed sync prints the `feeds/1` error document, which has `error` and no `feeds` list, like every error document; run `sync-feeds --list --format json` afterwards to read each feed's state, the failure included.
+
 ## `upgrade-plan/3`
 
 `plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `credits` is the run's feed credits, the same list `report/1` gives; they must be shown with anything made from the plan. A plan written before `credits` existed has no such field. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
@@ -205,7 +216,7 @@ Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's
 
 `upgrade-plan/1` and `upgrade-plan/2` stay in the package for readers of older files, and their times may end in `+00:00`.
 
-Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `assets/1`, `change/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
+Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `assets/1`, `change/1`, `feeds/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
 
 ## Streams
 
