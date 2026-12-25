@@ -223,7 +223,7 @@ def _table(data: AssetList) -> str:
         *(f"Warning: {notice.message}" for notice in data.warnings),
         "",
         "ASSET".ljust(_ASSET_WIDTH)
-        + "  TYPE       EXPOSURE              ENVIRONMENT             "
+        + "  TYPE       EXPOSURE              ENVIRONMENT                "
         + "OWNER".ljust(28)
         + f"  {tiers}  LAST SCAN",
     ]
@@ -233,8 +233,8 @@ def _table(data: AssetList) -> str:
         lines.append(
             f"{report.clean_middle(entry.name, _ASSET_WIDTH):<{_ASSET_WIDTH}}"
             f"  {entry.asset_type.value:<9}"
-            f"  {_shown(entry.context.exposure):<20}"
-            f"  {_shown(entry.context.environment):<22}"
+            f"  {report.clean_text(_shown(entry.context.exposure), 20):<20}"
+            f"  {report.clean_text(_shown(entry.context.environment), 25):<25}"
             f"  {report.clean_text(_shown(entry.context.owner), 28):<28}"
             f"  {counts}  {scanned}"
         )
