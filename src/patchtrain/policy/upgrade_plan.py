@@ -755,9 +755,11 @@ def credit_lines(plan: Mapping[str, Any]) -> list[str]:
     Returns:
         `CREDITS_HEADING`, then one line per credit: printable ASCII, with
         each run of white space, line breaks included, folded to one
-        space. Only the heading when the plan has no credits.
+        space. Nothing when the plan has no credits, as a plan written
+        before `credits` existed has none.
     """
-    return [CREDITS_HEADING] + ["- " + text for text in _credits(plan)]
+    found = _credits(plan)
+    return [CREDITS_HEADING, *("- " + text for text in found)] if found else []
 
 
 def _credits(plan: Mapping[str, Any]) -> list[str]:
@@ -824,11 +826,12 @@ def renovate(plan: Mapping[str, Any]) -> Emitted:
             rule["matchCurrentVersion"] = f"/^{re.escape(installed)}$/"
         rule["allowedVersions"] = f"/^{re.escape(target)}$/"
         rules.append(rule)
-    config = {
-        "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-        "description": _credits(plan),
-        "packageRules": rules,
+    config: dict[str, Any] = {
+        "$schema": "https://docs.renovatebot.com/renovate-schema.json"
     }
+    if credited := _credits(plan):
+        config["description"] = credited
+    config["packageRules"] = rules
     return Emitted(
         json.dumps(config, indent=2) + "\n",
         len(rules),

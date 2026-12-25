@@ -1349,3 +1349,13 @@ def test_the_cli_plan_gives_the_same_credits_as_the_report(env, tmp_path):
     assert reported.exit_code == 0, reported.output
     assert plan["credits"] == json.loads(reported.stdout)["credits"]
     assert plan["credits"][0].startswith("Exploit probabilities: EPSS")
+
+
+def test_a_plan_without_credits_gets_no_credits_section():
+    plan = dict(_maven_plan())
+    del plan["credits"]
+    assert upgrade_plan.credit_lines(plan) == []
+    assert "Where the data comes from" not in upgrade_plan.brief(plan).text
+    rewrite = upgrade_plan.openrewrite(plan).text
+    assert not rewrite.startswith("# Where the data comes from")
+    assert "description" not in json.loads(upgrade_plan.renovate(plan).text)
