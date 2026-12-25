@@ -71,10 +71,11 @@ def test_a_new_database_is_one_schema_file_with_its_marker(tmp_path):
         (3, "advisory references"),
         (4, "run assets"),
         (5, "owner source"),
+        (6, "feed attempts"),
     ]
     assert marker == [(2,)]
-    # 30, schema_migrations and the marker.
-    assert (tables, views) == (32, 3)
+    # 31, schema_migrations and the marker.
+    assert (tables, views) == (33, 3)
 
 
 def _chain_database(path):

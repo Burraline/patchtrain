@@ -1,0 +1,19 @@
+# Package names that must never be sent to the public registries
+# (registry.npmjs.org, pypi.org, repo1.maven.org, index.crates.io,
+# proxy.golang.org) by `sync-feeds`.
+#
+# One rule per line, with no space in it. A rule matches every package name
+# that starts with it, ignoring case. Lines starting with # and blank lines
+# are ignored; a comment must be on its own line, never after a rule (a rule
+# with a space or a # in it is refused).
+#
+# List your INTERNAL and PRIVATE packages here, for example:
+#   @acme/            every package of the npm scope @acme
+#   com.acme.         every Maven group under com.acme.
+#   acme-internal-    PyPI packages named acme-internal-...
+#
+# The first `sync-feeds` creates this file empty and sends the names of ALL
+# your npm, PyPI, Maven, Cargo, Go and Ruby packages in that run, before
+# anything is listed
+# here. From the next run on, a name that starts with a rule below is never
+# sent. An empty file (just these comments) holds nothing back.

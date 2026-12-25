@@ -1,5 +1,7 @@
 """Feed synchronization and loading use cases."""
 
+import contextlib
+import contextvars
 import dataclasses
 import datetime
 import functools
@@ -7,7 +9,7 @@ import logging
 import os
 import pathlib
 import time
-from collections.abc import Callable, Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from typing import Any, Final
 
 import duckdb
@@ -37,6 +39,7 @@ from patchtrain.policy import upgrade_warnings
 from patchtrain.services import errors
 from patchtrain.services import feed_progress
 from patchtrain.services import redhat_mirror
+from patchtrain.store import feed_attempts
 from patchtrain.store import repository
 from patchtrain.store import snapshots
 
@@ -65,6 +68,57 @@ class PartialSyncError(errors.UserError):
     def __init__(self, message: str, results: list["FeedSyncResult"]) -> None:
         super().__init__(message)
         self.results = results
+
+
+_ATTEMPTS: contextvars.ContextVar[
+    dict[enums.FeedName, tuple[str, str | None]] | None
+] = contextvars.ContextVar("feed_attempts", default=None)
+"""The outcome of each feed tried while `recording_attempts` is open."""
+_FAILED_CODE: Final = "FEED_SYNC_FAILED"
+
+
+def _note(
+    feed: enums.FeedName, error: Exception | None = None, code: str = ""
+) -> None:
+    """Notes that a feed was tried, and how it went (OS-D27).
+
+    Args:
+        feed: The feed.
+        error: The failure, or None when the download was stored.
+        code: The error code to note instead of the failure's own.
+    """
+    seen = _ATTEMPTS.get()
+    if seen is None:
+        return
+    if error is None and not code:
+        seen[feed] = ("ok", None)
+        return
+    seen[feed] = ("failed", code or getattr(error, "code", _FAILED_CODE))
+
+
+@contextlib.contextmanager
+def recording_attempts(
+    con: duckdb.DuckDBPyConnection, now: datetime.datetime
+) -> Iterator[None]:
+    """Stores the outcome of each feed a sync inside it tries (OS-D27).
+
+    The outcomes are stored when the block ends, also when it fails, so a
+    failed download is remembered until the next sync tries the feed.
+
+    Args:
+        con: The sync's open, writable connection.
+        now: The sync time, stored as each attempt's time.
+
+    Yields:
+        Nothing.
+    """
+    seen: dict[enums.FeedName, tuple[str, str | None]] = {}
+    token = _ATTEMPTS.set(seen)
+    try:
+        yield
+    finally:
+        _ATTEMPTS.reset(token)
+        feed_attempts.record(con, seen, now)
 
 
 def default_downloader() -> http.FileDownloader:
@@ -761,9 +815,11 @@ def _sync_amazon(
                 content = amazon.download(fetch, feed)
                 parsed = amazon.parse(content, feed)
             except feed_errors.FeedError as error:
+                _note(feed, error)
                 raise errors.UserError(
                     f"{feed.value}: {error}", code="FEED_SYNC_FAILED"
                 ) from error
+            _note(feed)
             snapshot, changed = snapshots.write_snapshot(
                 con,
                 directory,
@@ -1948,6 +2004,7 @@ def _sync_single(
         today = _todays_epss(con, directory, now)
     if today is not None:
         stored, scores = today
+        _note(spec.name)
         return FeedSyncResult(
             spec.name, stored, False, spec.count(scores), not_fetched=True
         )
@@ -1961,7 +2018,11 @@ def _sync_single(
             )
         content, changed = snapshots.read_snapshot(directory, snapshot), False
     else:
-        content = _download_valid(spec, fetch)
+        try:
+            content = _download_valid(spec, fetch)
+        except errors.UserError as error:
+            _note(spec.name, error)
+            raise
         snapshot, changed = snapshots.write_snapshot(
             con,
             directory,
@@ -1970,6 +2031,7 @@ def _sync_single(
             fetched_at=now,
             extension=spec.extension,
         )
+        _note(spec.name)
     return FeedSyncResult(
         spec.name, snapshot, changed, spec.count(spec.parse(content))
     )
@@ -2177,6 +2239,7 @@ def _sync_registry(
         results.append(
             _log(FeedSyncResult(source.feed, snapshot, changed, len(packages)))
         )
+        _note(source.feed, None, "SYNC_INCOMPLETE" if failure else "")
         if failure is not None:
             raise errors.UserError(
                 f"{failure}. The answers received are kept; run sync-feeds"
@@ -2440,9 +2503,13 @@ def _sync_optional(
             snapshot, changed = held, False
             count = spec.count(_read(directory, held))
     except feed_errors.FeedError as error:
+        if download:
+            _note(spec.feed, error)
         raise errors.UserError(
             f"{spec.feed.value}: {error}", code="FEED_SYNC_FAILED"
         ) from error
+    if download:
+        _note(spec.feed)
     results.append(_log(FeedSyncResult(spec.feed, snapshot, changed, count)))
 
 
@@ -2738,9 +2805,13 @@ def _sync_ubuntu_vex(
                     now,
                 )
     except feed_errors.FeedError as error:
+        if download:
+            _note(feed, error)
         raise errors.UserError(
             f"{feed.value}: {error}", code="FEED_SYNC_FAILED"
         ) from error
+    if download:
+        _note(feed)
     results.append(
         _log(
             FeedSyncResult(
@@ -2914,9 +2985,13 @@ def _sync_osv_debian_file(
                     now,
                 )
     except feed_errors.FeedError as error:
+        if download:
+            _note(feed, error)
         raise errors.UserError(
             f"{feed.value}: {error}", code="FEED_SYNC_FAILED"
         ) from error
+    if download:
+        _note(feed)
     results.append(
         _log(
             FeedSyncResult(
@@ -3103,12 +3178,14 @@ def _sync_osv(
             try:
                 fetched = _osv_fetch(con, directory, feed, fetch, conditional)
                 if isinstance(fetched, FeedSyncResult):
+                    _note(feed)
                     results.append(_log(fetched))
                     continue
                 content, sent = fetched
                 summary = osv.validate(content, feed)
             except (feed_errors.FeedError, errors.UserError) as error:
                 failed = True
+                _note(feed, error)
                 warn(f"warning: {feed.value}: {error}; not updated")
         if feed in requested and not failed:
             snapshot, changed = snapshots.write_snapshot(
@@ -3123,6 +3200,7 @@ def _sync_osv(
                 snapshots.set_validators(
                     con, snapshot, sent.etag, sent.last_modified
                 )
+            _note(feed)
             count = summary.records
         else:
             held = snapshots.latest_snapshot(con, feed)
@@ -3453,13 +3531,16 @@ def _sync_redhat(
                 manifest, stopped = error.manifest, error
             snapshots.commit_staged(directory, name)
         except feed_errors.FeedError as error:
+            _note(name, error)
             raise errors.UserError(
                 f"{name.value}: {error}", code="FEED_SYNC_FAILED"
             ) from error
         except snapshots.LinkedFolderError as error:
+            _note(name, error, "PATH_REFUSED")
             raise errors.UserError(str(error), code="PATH_REFUSED") from error
         finally:
             snapshots.discard_staged(directory, name)
+        _note(name, stopped, "SYNC_INCOMPLETE" if stopped else "")
     snapshot, changed = snapshots.write_snapshot(
         con,
         directory,

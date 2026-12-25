@@ -39,6 +39,7 @@ from patchtrain.services import errors
 from patchtrain.services import evaluate as evaluate_service
 from patchtrain.services import exceptions as exception_service
 from patchtrain.services import export as export_service
+from patchtrain.services import feed_list
 from patchtrain.services import feed_progress
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import fleet_rules as fleet_rules_service
@@ -159,6 +160,7 @@ _DOCUMENTS = {
     "exception add": changes.SCHEMA,
     "exception revoke": changes.SCHEMA,
     "snapshots prune": changes.SCHEMA,
+    "sync-feeds": feed_list.SCHEMA,
 }
 """The document each command with `--format json` gives (OS-D13)."""
 
@@ -1559,6 +1561,82 @@ def _echo_feed_results(results: list[feed_service.FeedSyncResult]) -> None:
         )
 
 
+def _download_notices(
+    osv_feeds: Sequence[enums.FeedName],
+    amazon_linux: bool,
+    distributions: tuple[bool, bool, bool],
+    ubuntu_vex: bool,
+) -> None:
+    """Says on standard error what a sync will download, before it starts.
+
+    Args:
+        osv_feeds: The OSV feeds asked for.
+        amazon_linux: Amazon Linux advisories are downloaded.
+        distributions: The Debian tracker, Alpine SecDB and Ubuntu's OVAL
+            data are downloaded, in that order.
+        ubuntu_vex: Ubuntu's VEX archive is downloaded.
+    """
+    if osv_feeds:
+        typer.echo(feed_service.osv_notice(osv_feeds), err=True)
+    if amazon_linux:
+        typer.echo(
+            "Downloading Amazon Linux advisories (AL2 and AL2023). No package"
+            " or CVE of yours is sent.",
+            err=True,
+        )
+    distros = [
+        name
+        for name, wanted in zip(
+            (
+                "the Debian Security Tracker",
+                "Alpine SecDB",
+                "Ubuntu's OVAL data",
+            ),
+            distributions,
+        )
+        if wanted
+    ]
+    if distros:
+        named = " and ".join(
+            [", ".join(distros[:-1]), distros[-1]]
+            if len(distros) > 1
+            else distros
+        )
+        typer.echo(
+            f"Downloading {named}. No package or CVE of yours is sent.",
+            err=True,
+        )
+    if ubuntu_vex:
+        typer.echo(
+            "Downloading Ubuntu's VEX archive (about 89 MB) and reading it,"
+            " which takes about 6 minutes. No package or CVE of yours is"
+            " sent.",
+            err=True,
+        )
+
+
+def _list_feeds(path: pathlib.Path, report_format: Any) -> None:
+    """Prints each feed's stored copy and last download (`--list`, OS-D26).
+
+    Args:
+        path: The database.
+        report_format: Table or JSON (`feeds/1`).
+
+    Raises:
+        typer.Exit: The database cannot be read.
+    """
+    now = _now()
+    try:
+        with database.connection(path, readonly=True) as con:
+            entries = feed_list.build(con)
+    except errors.UserError as error:
+        raise _fail(error) from error
+    if report_format == report_service.ReportFormat.JSON:
+        typer.echo(feed_list.render_json(entries, now))
+    else:
+        typer.echo(feed_list.render_table(entries, now))
+
+
 _OPERATING_SYSTEM_HELP = (
     "Read only these OS families: rhel (Rocky and Alma follow it),"
     " amazon-linux, debian, alpine, ubuntu. Repeat the option, or give a"
@@ -1732,6 +1810,17 @@ def sync_feeds(
         envvar="PATCHTRAIN_OPERATING_SYSTEMS",
         help=_OPERATING_SYSTEM_HELP,
     ),
+    list_only: bool = typer.Option(
+        False,
+        "--list",
+        help="List each feed's newest stored copy and last download; download"
+        " nothing.",
+    ),
+    report_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (feeds/1).",
+    ),
 ) -> None:
     """Downloads and snapshots the feeds that evaluate reads.
 
@@ -1748,6 +1837,11 @@ def sync_feeds(
     --operating-system, only the families named are downloaded.
     """
     path = _settings(ctx).db
+    if list_only:
+        _list_feeds(path, report_format)
+        return
+    as_json = report_format == report_service.ReportFormat.JSON
+    ctx.with_resource(_text_to_stderr(as_json))
     selected = _operating_systems(operating_systems)
     if selected is not None:
         # The selection first, then each --no-* option (V2B-D27).
@@ -1797,39 +1891,12 @@ def sync_feeds(
         )
     except errors.UserError as error:
         raise _fail(error) from error
-    if osv_feeds and not offline:
-        typer.echo(feed_service.osv_notice(osv_feeds), err=True)
-    if amazon_linux and not offline:
-        typer.echo(
-            "Downloading Amazon Linux advisories (AL2 and AL2023). No package"
-            " or CVE of yours is sent.",
-            err=True,
-        )
-    distros = [
-        name
-        for name, wanted in (
-            ("the Debian Security Tracker", debian_tracker),
-            ("Alpine SecDB", alpine_secdb),
-            ("Ubuntu's OVAL data", ubuntu_oval),
-        )
-        if wanted
-    ]
-    if distros and not offline:
-        named = " and ".join(
-            [", ".join(distros[:-1]), distros[-1]]
-            if len(distros) > 1
-            else distros
-        )
-        typer.echo(
-            f"Downloading {named}. No package or CVE of yours is sent.",
-            err=True,
-        )
-    if ubuntu_vex and not offline:
-        typer.echo(
-            "Downloading Ubuntu's VEX archive (about 89 MB) and reading it,"
-            " which takes about 6 minutes. No package or CVE of yours is"
-            " sent.",
-            err=True,
+    if not offline:
+        _download_notices(
+            osv_feeds,
+            amazon_linux,
+            (debian_tracker, alpine_secdb, ubuntu_oval),
+            ubuntu_vex,
         )
     started = time.monotonic()
     progress = feed_progress.ProgressWriter(
@@ -1855,25 +1922,26 @@ def sync_feeds(
                     maven_lines,
                 )
                 _echo_registry_plan(plan)
-            results = feed_service.sync_feeds(
-                con,
-                feed_service.snapshot_directory(path),
-                now=_now(),
-                offline=offline,
-                redhat_mirror_enabled=redhat_mirror,
-                progress=progress,
-                amazon_enabled=amazon_linux,
-                debian_enabled=debian_tracker,
-                alpine_enabled=alpine_secdb,
-                ubuntu_enabled=ubuntu_oval,
-                ubuntu_vex_enabled=ubuntu_vex,
-                registry_enabled=send_names,
-                registry_exclude=exclude,
-                planned_registry=plan,
-                warn=warn,
-                osv_feeds=osv_feeds,
-                **feed_service.bundle_fetchers(ca_bundle),
-            )
+            with feed_service.recording_attempts(con, _now()):
+                results = feed_service.sync_feeds(
+                    con,
+                    feed_service.snapshot_directory(path),
+                    now=_now(),
+                    offline=offline,
+                    redhat_mirror_enabled=redhat_mirror,
+                    progress=progress,
+                    amazon_enabled=amazon_linux,
+                    debian_enabled=debian_tracker,
+                    alpine_enabled=alpine_secdb,
+                    ubuntu_enabled=ubuntu_oval,
+                    ubuntu_vex_enabled=ubuntu_vex,
+                    registry_enabled=send_names,
+                    registry_exclude=exclude,
+                    planned_registry=plan,
+                    warn=warn,
+                    osv_feeds=osv_feeds,
+                    **feed_service.bundle_fetchers(ca_bundle),
+                )
     except feed_service.PartialSyncError as error:
         # The other feeds are stored: say so before the failure.
         progress.finish()
@@ -1884,6 +1952,10 @@ def sync_feeds(
         raise _fail(error) from error
     _echo_feed_results(results)
     typer.echo(f"Finished in {time.monotonic() - started:.1f} s.", err=True)
+    if as_json:
+        with database.connection(path, readonly=True) as con:
+            entries = feed_list.build(con)
+        _print_document(json.loads(feed_list.render_json(entries, _now())))
 
 
 def _echo_registry_plan(plan: feed_service.RegistryPlan) -> None:

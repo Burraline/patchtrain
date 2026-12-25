@@ -349,6 +349,13 @@ CREATE TABLE feed_validators (               -- the HTTP validators of a feed's 
     last_modified         VARCHAR
 );
 
+CREATE TABLE feed_attempts (                 -- each feed's latest download attempt (OS-D27), for the feeds page
+    feed_name             VARCHAR PRIMARY KEY,
+    attempted_at          TIMESTAMP NOT NULL,  -- the sync's start; feeds sharing the newest one were in the latest sync
+    outcome               VARCHAR NOT NULL,    -- ok or failed
+    error_code            VARCHAR              -- the failure's error code, such as FEED_SYNC_FAILED
+);
+
 CREATE TABLE feed_extracts (                 -- an extract of a snapshot, read by evaluate instead of the whole file
     snapshot_id           VARCHAR PRIMARY KEY, -- the snapshot it was built from
     format_version        INTEGER NOT NULL,    -- the extract format; another format is rebuilt
@@ -743,7 +750,7 @@ Priority says how urgent a finding is. The remediation domain says what kind of 
 * **Images and parents (HI-D2 to HI-D5).** A finding a host row places on an image is classified by the image rules (`CONTAINER_IMAGE` for its OS packages, `APPLICATION_DEPENDENCY` for language packages), never by the host's. A row that names a parent component puts the finding in the parent's domain (`APPLIANCE` on an appliance asset, else `INSTALLED_SOFTWARE`) and makes the parent `vendor/product` the action's component, with the parent's fixed version or `none` as the fix; an appliance asset's own product still wins (V2-D12).
 * **Not here.** Cloud configuration is not a domain. Repository and filesystem findings are placed by the same rules (a language package gives `APPLICATION_DEPENDENCY`). Version selection and the upgrade ceiling are section 5.6.
 
-### 5.8. Output Standard (`patchtrain-output/1`, OS-D1 to OS-D25)
+### 5.8. Output Standard (`patchtrain-output/1`, OS-D1 to OS-D27)
 
 Status 2026-12-24: the owner answered questions 2 and 3, and the status of each row is recorded with the OS rows; for OS-D13 and the table below, the owner's "yes bring plan in line as well" answers the `plan` question, and its covering the rest of the table is a reading of that answer, not a separate question, which the owner was told of and has not objected to (decision 0030). Source: SV-D9 of the `patchtrain-server` design, accepted 2026-12-24.
 
@@ -819,6 +826,7 @@ Status 2026-12-24: the owner answered questions 2 and 3, and the status of each 
 * **Plan credits (OS-D23).** `services/report.run_credits(run, rows)` gives the credits of a run, and `report/1` and `plan` both call it, so the two lists cannot differ. `services/plan.build` passes the run's rows, not only the planned assets', so a plan of one asset credits the same feeds as the report. `policy/upgrade_plan.credit_lines` folds each credit to printable ASCII on one line for the OpenRewrite comment, the Renovate `description` and the brief's last section.
 * **Change documents (OS-D24, OS-D25).** `services/changes` writes `change/1` for the five commands that change data. The services return what they stored: `coverage_review.close_finding` a `Closed` (the finding ID and the stripped actor and reason), `merges.undo_merge` its `UndoneMerge` with the checked actor and reason, and `exceptions.revoke_exception` a `Revoked` (the exception with `revoked_at` set, and the revoke's name and reason). `exceptions.entry` writes one exception for both `exceptions/1` and `change/1`. `snapshots prune` gives `null` actor and reason, as nothing records them.
 * **Settings schemas (OS-D31).** `services/settings_schemas` makes each settings file's schema from its pydantic model (`SettingsModel` in `services/fleet_rules`, `services/teams`, `services/domains` and `ingest/generic_csv`) with `model_json_schema()`. It drops the leading underscore of private model names and adds `$schema`, `$id`, a title and a description of what the schema cannot check. `tools/gen_settings_schemas.py` writes the files, and `tests/settings_schemas_test.py` compares each shipped file with a fresh one and checks the example files against them.
+* **Feeds (OS-D26, OS-D27).** `services/feeds.recording_attempts` wraps a sync. Each step that downloads a feed notes `ok` or `failed` with the error code (`_note`), including an optional feed whose failure the sync only warns about, and the outcomes are stored in `feed_attempts` when the sync ends, also when it fails. `services/feed_list` reads the newest snapshot and attempt of every feed for `feeds/1` and the `--list` table; feeds sharing the newest `attempted_at` were in the latest sync.
 * **Not here.** The other documents of SV-D9, such as `change/1` and `feeds/1`, come later, each on this standard.
 
 ## 6. Security, Concurrency & Operational Model

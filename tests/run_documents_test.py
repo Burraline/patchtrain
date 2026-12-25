@@ -17,6 +17,7 @@ from typer import testing
 
 from patchtrain import cli
 from patchtrain.domain import records
+from patchtrain.feeds import errors as feed_errors
 from patchtrain.services import evaluate as evaluate_service
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import output
@@ -76,6 +77,7 @@ _REGISTRY = referencing.Registry().with_resources(
             "assets-1.schema.json",
             "upgrade-plan-3.schema.json",
             "change-1.schema.json",
+            "feeds-1.schema.json",
         ),
     )
 )
@@ -95,6 +97,7 @@ _SAMPLES = [
     "assets-1",
     "upgrade-plan-3",
     "change-1",
+    "feeds-1",
 ]
 
 
@@ -1021,3 +1024,95 @@ def test_change_1_needs_the_action_s_own_fields():
         check_change(sample | {"actor": None})
     with pytest.raises(jsonschema.ValidationError):
         check_change(sample | {"dry_run": True})
+
+
+# --- feeds/1 (OS-D26, OS-D27) --------------------------------------------
+
+
+def _feeds(document):
+    return {entry["feed"]: entry for entry in document["feeds"]}
+
+
+def test_sync_feeds_json_prints_feeds_1_after_the_sync(db):
+    document, stderr = _json(db, "sync-feeds")
+    _check(document, "feeds-1.schema.json")
+    assert "cisa_kev:" in stderr
+    feeds = _feeds(document)
+    assert document["last_sync_at"] == "2099-01-02T03:04:05Z"
+    assert feeds["cisa_kev"]["last_attempt"] == {
+        "outcome": "ok",
+        "error_code": None,
+        "attempted_at": "2099-01-02T03:04:05Z",
+    }
+    assert feeds["cisa_kev"]["in_last_sync"] is True
+    assert feeds["cisa_kev"]["latest_snapshot"]["age_hours"] == 0.0
+    # Off by default: never asked for, so never tried.
+    assert feeds["ubuntu_vex"] == {
+        "feed": "ubuntu_vex",
+        "in_last_sync": False,
+        "latest_snapshot": None,
+        "last_attempt": {
+            "outcome": "not_tried",
+            "error_code": None,
+            "attempted_at": None,
+        },
+    }
+
+
+def test_sync_feeds_list_reads_without_downloading(db, monkeypatch):
+    def refuse():
+        raise AssertionError("--list must not download")
+
+    monkeypatch.setattr(feed_service, "default_fetcher", refuse)
+    later = _NOW + datetime.timedelta(hours=30)
+    monkeypatch.setattr(cli, "_now", lambda: later)
+    document, _ = _json(db, "sync-feeds", "--list")
+    _check(document, "feeds-1.schema.json")
+    kev = _feeds(document)["cisa_kev"]
+    assert kev["latest_snapshot"]["age_hours"] == 30.0
+    assert kev["last_attempt"]["outcome"] == "ok"
+    table = _go(db, "sync-feeds", "--list")
+    assert table.exit_code == 0, table.output
+    assert table.stdout.splitlines()[0].startswith("FEED ")
+    assert any(
+        line.startswith("cisa_kev ") and line.rstrip().endswith("ok")
+        for line in table.stdout.splitlines()
+    )
+
+
+def test_a_failed_download_is_remembered_with_its_code(db, monkeypatch):
+    fetcher = feed_fakes.Fetcher()
+    fetcher.overrides["secdb.alpinelinux.org"] = feed_errors.FetchError(
+        "connection reset"
+    )
+    monkeypatch.setattr(feed_service, "default_fetcher", lambda: fetcher)
+    later = _NOW + datetime.timedelta(hours=1)
+    monkeypatch.setattr(cli, "_now", lambda: later)
+    document, _ = _json(db, "sync-feeds", exit_code=1)
+    _check(document, "feeds-1.schema.json")
+    assert document["status"] == "error"
+    listed, _ = _json(db, "sync-feeds", "--list")
+    feeds = _feeds(listed)
+    assert feeds["alpine_secdb"]["last_attempt"] == {
+        "outcome": "failed",
+        "error_code": "FEED_SYNC_FAILED",
+        "attempted_at": "2099-01-02T04:04:05Z",
+    }
+    assert feeds["alpine_secdb"]["in_last_sync"] is True
+    assert feeds["cisa_kev"]["last_attempt"]["attempted_at"] == (
+        "2099-01-02T04:04:05Z"
+    )
+    # Ubuntu comes after Alpine: this sync never reached it, so its row
+    # is the first sync's.
+    assert feeds["ubuntu_noble"]["in_last_sync"] is False
+    assert feeds["ubuntu_noble"]["last_attempt"]["attempted_at"] == (
+        "2099-01-02T03:04:05Z"
+    )
+
+
+def test_an_offline_sync_tries_nothing(db, monkeypatch):
+    later = _NOW + datetime.timedelta(hours=2)
+    monkeypatch.setattr(cli, "_now", lambda: later)
+    document, _ = _json(db, "sync-feeds", "--offline")
+    assert document["last_sync_at"] == "2099-01-02T03:04:05Z"
+    assert _feeds(document)["cisa_kev"]["latest_snapshot"]["age_hours"] == 2.0
