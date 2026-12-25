@@ -29,6 +29,7 @@ from patchtrain.ingest import trivy_graph
 from patchtrain.services import errors, ingest_scope
 from patchtrain.store import filtered
 from patchtrain.store import lockfiles as lockfile_store
+from patchtrain.store import merges
 from patchtrain.store import repository
 
 _CHUNK = 1024 * 1024
@@ -784,6 +785,91 @@ def _apply_lockfiles(
     return listed, len(rows)
 
 
+def _check_stored_scope(
+    con: duckdb.DuckDBPyConnection,
+    scope: ingest_scope.Scope | None,
+    file_path: pathlib.Path,
+    asset_ids: Sequence[str],
+) -> None:
+    """Checks a file stored before against `--scope`, merges included.
+
+    `--complete` on a stored scan closes findings, so the scan's assets,
+    and every asset merged with them since, must be in scope.
+
+    Args:
+        con: An open connection.
+        scope: The scope given, or None.
+        file_path: The file, for the message.
+        asset_ids: The stored scan's assets.
+
+    Raises:
+        UserError: An asset is outside the scope (OS-D28).
+    """
+    _check_scope(scope, file_path, asset_ids)
+    if scope is None:
+        return
+    try:
+        merges.check_scope(con, asset_ids, scope.allows)
+    except merges.OutOfScopeError as error:
+        raise errors.UserError(
+            f"{file_path.name}: {error}, so nothing was stored",
+            code="OUT_OF_SCOPE",
+        ) from error
+
+
+def _linked(parsed: records.ParsedScan) -> set[str]:
+    """Every asset a scan's links name (a host's image or repository).
+
+    Args:
+        parsed: What the adapter read.
+
+    Returns:
+        The asset IDs at either end of a link.
+    """
+    pairs = (*parsed.links, *parsed.sources, *parsed.deployed)
+    return {asset_id for pair in pairs for asset_id in pair}
+
+
+def _save(
+    con: duckdb.DuckDBPyConnection,
+    scan: records.ScanRecord,
+    parsed: records.ParsedScan,
+    hold_filtered: bool,
+    scope: ingest_scope.Scope | None,
+) -> records.HistorySummary:
+    """Stores the scan, with its scope checked again after its merges.
+
+    Args:
+        con: An open, writable connection.
+        scan: The scan row.
+        parsed: What the adapter read.
+        hold_filtered: Hold absent findings of a vanished class.
+        scope: The scope given, or None.
+
+    Returns:
+        How many history rows of each status the scan wrote.
+
+    Raises:
+        UserError: The scan is older than a stored scan of its hosts, or a
+            merge would join an asset outside `scope` to one of the file's
+            (OS-D28). Nothing is stored.
+    """
+    allow = scope.allows if scope is not None else None
+    try:
+        return repository.save_scan(
+            con, scan, parsed, hold_filtered=hold_filtered, allow=allow
+        )
+    except repository.OutOfOrderScanError as error:
+        raise errors.UserError(
+            f"{scan.source_filename}: {error}", code="SCAN_OUT_OF_ORDER"
+        ) from error
+    except merges.OutOfScopeError as error:
+        raise errors.UserError(
+            f"{scan.source_filename}: {error}, so nothing was stored",
+            code="OUT_OF_SCOPE",
+        ) from error
+
+
 def _holds(choice: scanners.Choice, complete: bool) -> bool:
     """Says whether a scan holds the findings a filter may have hidden.
 
@@ -965,7 +1051,7 @@ def ingest_file(
     scan_id = _scan_id(file_path, mapping_bytes)
     if repository.scan_exists(con, scan_id):
         assets = repository.scan_asset_ids(con, scan_id)
-        _check_scope(scope, file_path, assets)
+        _check_stored_scope(con, scope, file_path, assets)
         done = _already_ingested(con, scan_id, file_path, choice, complete)
         return _with_project_files(con, assets, java, lockfiles, now, done)
     parse, scan_format = _parser_for(
@@ -973,7 +1059,7 @@ def ingest_file(
     )
     parsed = _parse_file(file_path, parse, choice, now, max_bytes)
     assets = [a.asset_id for a in parsed.assets]
-    _check_scope(scope, file_path, assets)
+    _check_scope(scope, file_path, [*assets, *_linked(parsed)])
     if assume_credentialed:
         parsed = _assume_credentialed(parsed)
     if java is not None or lockfiles:
@@ -984,14 +1070,7 @@ def ingest_file(
     )
     given = artifact_path is not None
     scan = dataclasses.replace(scan, artifact_path_given=given)
-    try:
-        history = repository.save_scan(
-            con, scan, parsed, hold_filtered=_holds(choice, complete)
-        )
-    except repository.OutOfOrderScanError as error:
-        raise errors.UserError(
-            f"{file_path.name}: {error}", code="SCAN_OUT_OF_ORDER"
-        ) from error
+    history = _save(con, scan, parsed, _holds(choice, complete), scope)
     stored = _stored_result(
         scan_id, file_path, parsed, history, scan_format, choice
     )

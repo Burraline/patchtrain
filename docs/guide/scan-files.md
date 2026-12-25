@@ -64,7 +64,9 @@ Other notes:
 
 With a scope, every asset the file names must match an entry, or `ingest` refuses the whole file with `OUT_OF_SCOPE`, exits 1 and stores nothing. The message gives how many assets are outside, never which. A file stored before is checked the same way, so `--complete` on it cannot close findings outside the scope.
 
-An asset matches by its asset ID only, the ID its findings are stored and closed under. A name or address the file gives beside it does not count. An asset whose ID comes from a cloud instance or agent ID (`cloud:`, `agent:`), or a filesystem path (`fs:`), matches no entry. A VEX file is refused with `OUT_OF_SCOPE`, since its statements apply to every asset (OS-D28, OS-D29).
+An asset matches by its asset ID only, the ID its findings are stored and closed under. A name or address the file gives beside it does not count. An asset whose ID comes from a cloud instance or agent ID (`cloud:`, `agent:`), or a filesystem path (`fs:`), matches no entry. A file cannot reach another asset through a link or a merge either. A host's image or source repository is named by the file, so it must match too. When storing the file would merge one of its assets with a stored asset outside the scope, in either direction, or one of its assets is already merged with one, the file is refused with `OUT_OF_SCOPE` and nothing is stored. For example, an address `ip:192.0.2.5` stored under `--scope cidr:192.0.2.0/24` is not merged into `fqdn:e.example.test` by a file given only `--scope host:*.example.test`. Give both entries to store it.
+
+A VEX file is refused with `OUT_OF_SCOPE`, since its statements apply to every asset (OS-D28, OS-D29).
 
 ```
 $ patchtrain ingest hosts.nessus --scope host:*.web.example.test --scope cidr:10.20.0.0/16

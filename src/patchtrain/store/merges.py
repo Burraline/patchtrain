@@ -14,7 +14,7 @@ The caller reports a merge by asset IDs only, and nothing here logs.
 import datetime
 import enum
 import ipaddress
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
 
 import duckdb
 
@@ -245,10 +245,64 @@ def count_merged_findings(
     return int(row[0]) if row else 0
 
 
+class OutOfScopeError(ValueError):
+    """Storing the scan would reach an asset its caller may not touch.
+
+    The scan's own assets are checked before it is stored; this is the
+    check after its merges, when an asset outside the scope would join one
+    of the scan's assets (OS-D28). The message has a count only.
+
+    Attributes:
+        assets: How many assets outside the scope the scan reached.
+    """
+
+    def __init__(self, assets: int) -> None:
+        noun, verb = ("asset", "is") if assets == 1 else ("assets", "are")
+        super().__init__(
+            f"{assets} stored {noun} outside --scope {verb} or would be"
+            " merged with an asset of the file"
+        )
+        self.assets = assets
+
+
+def check_scope(
+    con: duckdb.DuckDBPyConnection,
+    asset_ids: Sequence[str],
+    allow: Callable[[str], bool] | None,
+) -> None:
+    """Refuses a scan whose merges reach an asset outside the scope.
+
+    Every asset in the merge group of a scan's asset counts: one merged
+    into it, the one it is merged into, and their own merges, whether the
+    merge is older or this scan's.
+
+    Args:
+        con: An open connection: inside the scan's transaction, after the
+            merges, or for a scan stored before.
+        asset_ids: The scan's assets.
+        allow: The scope check, or None.
+
+    Raises:
+        OutOfScopeError: An asset of a group is outside the scope.
+    """
+    if allow is None:
+        return
+    rows = con.execute(
+        "SELECT DISTINCT b.asset_id FROM asset_root a"
+        " JOIN asset_root b ON a.root_asset_id = b.root_asset_id"
+        " WHERE a.asset_id IN (SELECT unnest(?))",
+        [list(asset_ids)],
+    ).fetchall()
+    outside = sum(1 for (asset_id,) in rows if not allow(str(asset_id)))
+    if outside:
+        raise OutOfScopeError(outside)
+
+
 def apply_scan(
     con: duckdb.DuckDBPyConnection,
     assets: Iterable[records.AssetRecord],
     observed_at: datetime.datetime,
+    allow: Callable[[str], bool] | None = None,
 ) -> tuple[list[records.AssetMerge], int, int]:
     """Runs the whole merge step for one scan (after assets and findings).
 
@@ -259,11 +313,19 @@ def apply_scan(
         con: An open connection inside a transaction.
         assets: The assets of the scan, already stored.
         observed_at: The scan time as stored (naive UTC).
+        allow: Says whether an asset ID is in the caller's scope (`ingest
+            --scope`, OS-D28), or None for no scope. After the merges, every
+            asset in the merge group of one of the scan's assets must be
+            allowed.
 
     Returns:
         The merges performed (with their finding counts), the skipped count
         (IP pairs and identity conflicts), and the assets left unmerged
         because their identity matched two or more stronger assets.
+
+    Raises:
+        OutOfScopeError: A merge group holds an asset outside `allow`. The
+            caller's transaction must be rolled back.
     """
     asset_list = list(assets)
     pairs = record_aliases(con, asset_list, observed_at)
@@ -271,6 +333,7 @@ def apply_scan(
     identities.record(con, asset_list, observed_at)
     outcome = identities.merge(con, asset_list, observed_at)
     merged.extend(outcome.merges)
+    check_scope(con, [a.asset_id for a in asset_list], allow)
     merge_findings(
         con,
         sorted(

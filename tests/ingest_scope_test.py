@@ -8,6 +8,7 @@ import pathlib
 import pytest
 from typer.testing import CliRunner
 
+import acceptance_support as support
 from patchtrain import cli
 from patchtrain.services import ingest_scope
 from patchtrain.store import db
@@ -256,3 +257,138 @@ def test_a_bad_value_is_a_usage_error(tmp_path):
     assert result.exit_code == 2
     assert "a cidr: value is a network with a prefix length" in result.stderr
     assert "10.20.0.1" not in result.stderr
+
+
+# --- merges (a scan must not reach another asset through a merge) ----------
+
+
+def _nessus(tmp_path, stem, name, address, fqdn=True):
+    items = [
+        support.scan_info(True),
+        support.item(900001, "Widget flaw", cves=("CVE-2099-10001",)),
+    ]
+    return support.scan(
+        tmp_path / f"{stem}.nessus",
+        [support.host(name, address, items, fqdn=fqdn)],
+    )
+
+
+def _merged(tmp_path):
+    con = db.connect(tmp_path / "p.duckdb")
+    try:
+        return con.execute(
+            "SELECT asset_id, merged_into_asset_id FROM assets"
+            " ORDER BY asset_id"
+        ).fetchall()
+    finally:
+        con.close()
+
+
+def test_a_merge_folding_in_an_asset_outside_the_scope_is_refused(tmp_path):
+    """The case from review: an address stored first, then its name."""
+    first = _nessus(tmp_path, "a", "192.0.2.5", "192.0.2.5", fqdn=False)
+    stored = _run(tmp_path, str(first), "--scope", "cidr:192.0.2.0/24")
+    assert stored.exit_code == 0, stored.output
+    second = _nessus(tmp_path, "b", "e.example.test", "192.0.2.5")
+    result = _run(tmp_path, str(second), "--scope", "host:*.example.test")
+    assert (result.exit_code, result.stdout) == (1, "")
+    assert result.stderr == (
+        "error: b.nessus: 1 stored asset outside --scope is or would be"
+        " merged with an asset of the file, so nothing was stored\n"
+    )
+    assert "192.0.2.5" not in result.stderr
+    assert _merged(tmp_path) == [("ip:192.0.2.5", None)]
+    assert _counts(tmp_path)[0] == 1
+
+
+def test_the_same_merge_is_stored_when_both_are_in_scope(tmp_path):
+    first = _nessus(tmp_path, "a", "192.0.2.5", "192.0.2.5", fqdn=False)
+    assert _run(tmp_path, str(first)).exit_code == 0
+    second = _nessus(tmp_path, "b", "e.example.test", "192.0.2.5")
+    result = _run(
+        tmp_path,
+        str(second),
+        "--scope",
+        "host:*.example.test",
+        "--scope",
+        "cidr:192.0.2.0/24",
+    )
+    assert result.exit_code == 0, result.output
+    assert _merged(tmp_path) == [
+        ("fqdn:e.example.test", None),
+        ("ip:192.0.2.5", "fqdn:e.example.test"),
+    ]
+
+
+def test_a_file_asset_joining_a_group_with_an_outside_member_is_refused(
+    tmp_path,
+):
+    """Merged before: the address is in scope, but its group is not."""
+    first = _nessus(tmp_path, "a", "192.0.2.5", "192.0.2.5", fqdn=False)
+    second = _nessus(tmp_path, "b", "e.example.test", "192.0.2.5")
+    assert _run(tmp_path, str(first)).exit_code == 0
+    assert _run(tmp_path, str(second)).exit_code == 0
+    third = _nessus(tmp_path, "c", "192.0.2.5", "192.0.2.5", fqdn=False)
+    result = _run(tmp_path, str(third), "--scope", "cidr:192.0.2.0/24")
+    assert result.exit_code == 1
+    assert "1 stored asset outside --scope" in result.stderr
+    assert _counts(tmp_path)[0] == 2
+
+
+def test_a_link_to_an_asset_outside_the_scope_is_refused(tmp_path):
+    """A host that runs an image names the image too."""
+    path = _write(
+        tmp_path,
+        "l.csv",
+        "HostName,Image,CveId,ProductVendor,ProductName,ProductVersion\n"
+        "web1.web.example.test,other/app:1.0,CVE-2099-10001,acme,widget,1.0\n",
+    )
+    mapping = _write(
+        tmp_path,
+        "m.yaml",
+        "columns:\n  host: [HostName]\n  container_image: [Image]\n"
+        "  cve: [CveId]\n  vendor: [ProductVendor]\n"
+        "  product: [ProductName]\n  version: [ProductVersion]\n",
+    )
+    scope = ("--scope", "host:*.web.example.test")
+    result = _run(tmp_path, str(path), "--mapping", str(mapping), *scope)
+    assert result.exit_code == 1, result.output
+    assert "1 of the file's 2 assets is outside --scope" in result.stderr
+    assert _counts(tmp_path) == (0, 0, 0)
+    both = _run(
+        tmp_path,
+        str(path),
+        "--mapping",
+        str(mapping),
+        *scope,
+        "--scope",
+        "image:other/app",
+    )
+    assert both.exit_code == 0, both.output
+
+
+def test_a_stored_file_whose_asset_was_merged_since_is_refused(tmp_path):
+    first = _nessus(tmp_path, "a", "192.0.2.5", "192.0.2.5", fqdn=False)
+    second = _nessus(tmp_path, "b", "e.example.test", "192.0.2.5")
+    assert _run(tmp_path, str(first)).exit_code == 0
+    assert _run(tmp_path, str(second)).exit_code == 0
+    again = _run(tmp_path, str(first), "--scope", "cidr:192.0.2.0/24")
+    assert again.exit_code == 1
+    assert "1 stored asset outside --scope" in again.stderr
+
+
+def test_an_address_after_its_name_stays_a_separate_asset(tmp_path):
+    """The other direction: the name is stored, then the address arrives.
+
+    Core merges only when the stronger identity arrives, so the address
+    stands alone and the stored name is not touched.
+    """
+    named = _nessus(tmp_path, "a", "e.example.test", "192.0.2.5")
+    assert _run(tmp_path, str(named)).exit_code == 0
+    address = _nessus(tmp_path, "b", "192.0.2.5", "192.0.2.5", fqdn=False)
+    result = _run(tmp_path, str(address), "--scope", "cidr:192.0.2.0/24")
+    assert result.exit_code == 0, result.output
+    assert _merged(tmp_path) == [
+        ("fqdn:e.example.test", None),
+        ("ip:192.0.2.5", None),
+    ]
