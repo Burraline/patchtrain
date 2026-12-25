@@ -43,7 +43,7 @@ Each team has a `name`, the remediation domains it `accepts`, and optionally a `
 
 With a teams file:
 
-- Every owner named in the fleet rules must be a registered team, or the rules file is refused with the section and entry number. `unknown` and `unassigned` are reserved and are not teams.
+- Every owner named in the fleet rules must be a registered team, or the rules file is refused with the section and entry number. `unknown` and `unassigned` are reserved and are not teams. `evaluate` (with `--dry-run` too) checks this first, before it reads findings or feed snapshots, so a bad owner is reported even on a database with neither.
 - A finding whose owner's team does not accept its domain goes to the reserved owner `unassigned`, with the reason in its domain evidence. The queue, tier and SLA do not change.
 - An owner chosen for one asset in `asset_overrides` stays, and `evaluate` prints a warning with counts and team and domain names only.
 - `teams --teams FILE` counts actions per team and domain. `export --owner TEAM` writes one team's findings, to `--output` or the team's `output_dir`.

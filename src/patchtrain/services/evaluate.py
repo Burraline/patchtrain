@@ -3357,16 +3357,18 @@ def evaluate(
     loaded = loaded_rules or (
         fleet_rules.load(fleet_rules_path) if fleet_rules_path else None
     )
+    rules = loaded.rules if loaded else fleet.FleetRules()
+    registered = loaded_teams.teams if loaded_teams else None
+    # The settings files are checked before anything is read from the
+    # database or the feeds, so a dry run reports a bad owner even with no
+    # findings or snapshots.
+    if registered is not None:
+        team_service.check_owners(rules, registered)
     stored = repository.latest_findings(con)
     asset_os = repository.asset_os(con)
     feeds = _load_run_feeds(con, snapshot_dir, stored, asset_os)
     if not stored and not repository.has_findings(con):
         raise NothingToEvaluateError("no findings stored; ingest a scan first")
-
-    rules = loaded.rules if loaded else fleet.FleetRules()
-    registered = loaded_teams.teams if loaded_teams else None
-    if registered is not None:
-        team_service.check_owners(rules, registered)
     read = (rules, registered, loaded_domains, apply_vex)
     inputs = _read_inputs(con, stored, feeds, asset_os, *read)
     inputs, statuses = _with_java(con, snapshot_dir, stored, inputs, rules, now)
