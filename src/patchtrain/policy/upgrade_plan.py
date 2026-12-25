@@ -534,7 +534,11 @@ def openrewrite(plan: Mapping[str, Any]) -> Emitted:
         in_stages.extend(left)
     text = yaml.safe_dump_all(documents, sort_keys=False, allow_unicode=False)
     if documents:
-        text = _left_out_comment([i for i, _ in recipes], in_stages) + text
+        text = (
+            "".join(f"# {line}\n" for line in credit_lines(plan))
+            + _left_out_comment([i for i, _ in recipes], in_stages)
+            + text
+        )
     reasons = [
         reason
         for count, reason in (
@@ -739,6 +743,31 @@ def _maven_steps(item: Mapping[str, Any]) -> tuple[list[dict[str, Any]], int]:
     return steps, skipped
 
 
+CREDITS_HEADING: Final = "Where the data comes from:"
+
+
+def credit_lines(plan: Mapping[str, Any]) -> list[str]:
+    """The plan's feed credits for a hand-off file (OS-D23).
+
+    Args:
+        plan: An `upgrade-plan/3` document.
+
+    Returns:
+        `CREDITS_HEADING`, then one line per credit: printable ASCII, with
+        each run of white space, line breaks included, folded to one
+        space. Only the heading when the plan has no credits.
+    """
+    return [CREDITS_HEADING] + ["- " + text for text in _credits(plan)]
+
+
+def _credits(plan: Mapping[str, Any]) -> list[str]:
+    """Each credit as printable ASCII on one line."""
+    return [
+        _UNPRINTABLE.sub("?", " ".join(str(credit).split()))
+        for credit in plan.get("credits", ())
+    ]
+
+
 def renovate(plan: Mapping[str, Any]) -> Emitted:
     """The plan's targets as Renovate `packageRules` (JSON).
 
@@ -797,6 +826,7 @@ def renovate(plan: Mapping[str, Any]) -> Emitted:
         rules.append(rule)
     config = {
         "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+        "description": _credits(plan),
         "packageRules": rules,
     }
     return Emitted(
@@ -881,6 +911,7 @@ def brief(plan: Mapping[str, Any]) -> Emitted:
         if len(names) > 1:
             lines.append(f"Asset {name}:")
         lines.extend(_brief_lines(item))
+    lines.extend(credit_lines(plan))
     return Emitted("\n".join(lines) + "\n", package_count(plan))
 
 

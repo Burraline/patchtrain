@@ -25,6 +25,7 @@ from patchtrain.policy import upgrade_stages
 from patchtrain.services import errors
 from patchtrain.services import export as export_service
 from patchtrain.services import output as output_standard
+from patchtrain.services import report
 from patchtrain.services import run_documents
 from patchtrain.store import lockfiles
 from patchtrain.store import repository
@@ -164,6 +165,7 @@ def build(
             )
             for asset_id in sorted(chosen)
         ],
+        report.run_credits(run, rows),
         now,
     )
 
@@ -171,6 +173,7 @@ def build(
 def document(
     run: records.EvaluationRun,
     assets: Iterable[Mapping[str, Any]],
+    feed_credits: Sequence[str],
     now: datetime.datetime | None = None,
 ) -> dict[str, Any]:
     """The `upgrade-plan/3` document of some assets' plans.
@@ -181,6 +184,8 @@ def document(
         run: The stored run the plans come from.
         assets: `upgrade_plan.asset_plan` results, in the order to write
             them.
+        feed_credits: The run's feed credits, as `report.run_credits`
+            gives them (OS-D23).
         now: The generation time, cut to the second; the current time when
             None.
 
@@ -197,7 +202,8 @@ def document(
     }
     when = now.replace(microsecond=0) if now else None
     return output_standard.start(upgrade_plan.SCHEMA, run_json, (), when) | {
-        "assets": list(assets)
+        "assets": list(assets),
+        "credits": list(feed_credits),
     }
 
 

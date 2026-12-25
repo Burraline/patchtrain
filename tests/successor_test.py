@@ -14,7 +14,6 @@ from upgrade_plan_test import _row
 from patchtrain.domain import enums
 from patchtrain.feeds import registry
 from patchtrain.policy import successors
-from patchtrain.policy import upgrade_plan
 from patchtrain.services import evaluate
 from patchtrain.services import fleet_rules
 
@@ -282,7 +281,7 @@ def test_the_brief_says_alternative_not_expected_break():
     )
     plan = plan_doc.document(_RUN, [plan_doc.asset_plan("a", "app", [row])])
 
-    brief = upgrade_plan.brief(plan).text
+    brief = plan_doc.brief_body(plan)
 
     assert (
         "Alternative: dom4j:dom4j has no fix; move to org.dom4j:dom4j" in brief
@@ -301,7 +300,7 @@ def test_the_brief_keeps_the_closest_alternative_and_drops_the_links():
     )
     plan = plan_doc.document(_RUN, [plan_doc.asset_plan("a", "app", [row])])
 
-    brief = upgrade_plan.brief(plan).text
+    brief = plan_doc.brief_body(plan)
 
     assert (
         "Alternative: org.apache.tiles:tiles-core has no fix and no successor"
@@ -467,7 +466,7 @@ def test_the_brief_shows_an_accepted_alternative():
     )
     plan = plan_doc.document(_RUN, [plan_doc.asset_plan("a", "app", [row])])
 
-    brief = upgrade_plan.brief(plan).text
+    brief = plan_doc.brief_body(plan)
 
     assert "Alternative (accepted from Patchtrain's suggestion)" in brief
     assert "https://" not in brief

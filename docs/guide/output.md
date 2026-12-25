@@ -1,6 +1,6 @@
 # JSON output
 
-The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D22 and design section 5.8, as of 2026-12-25.
+The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D23 and design section 5.8, as of 2026-12-25.
 
 The standard is `patchtrain-output/1`. Its shared schema, `src/patchtrain/schemas/patchtrain-output-1.schema.json`, ships inside the package. A schema's `$id` is its name, not a web page to open; the files themselves are in the package. Errors, exit codes and every command's JSON document follow it. Each document has its own section below, with its schema.
 
@@ -184,7 +184,7 @@ Without `--format json`, `context-coverage --assets` prints the same as a table.
 
 ## `upgrade-plan/3`
 
-`plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
+`plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `credits` is the run's feed credits, the same list `report/1` gives; they must be shown with anything made from the plan. A plan written before `credits` existed has no such field. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
 
 Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's `missing_inputs` says what and how to fix it), and `SUGGESTIONS_NOT_ACCEPTED`, when suggestions for retired projects were left out. The full lines, with package names, also go to standard error. A failure with no `--output` prints the `upgrade-plan/3` error document on standard output.
 

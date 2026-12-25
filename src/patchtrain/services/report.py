@@ -8,7 +8,7 @@ import pathlib
 import re
 import unicodedata
 from typing import Any, Final
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 import duckdb
 
@@ -264,13 +264,29 @@ def _notes(data: ReportData) -> tuple[str, ...]:
 
 def _credits(data: ReportData) -> tuple[str, ...]:
     """The EPSS and KEV credit, then the credits of the feeds the run used."""
+    return run_credits(data.run, data.rows)
+
+
+def run_credits(
+    run: records.EvaluationRun, rows: Iterable[records.ReportRow]
+) -> tuple[str, ...]:
+    """The credits any output made from a run must show (V2B-D21, OS-D23).
+
+    `report` and `plan` give the same list for the same run.
+
+    Args:
+        run: The stored run.
+        rows: The run's report rows; Red Hat is credited only when one of
+            them was judged from a Red Hat entry.
+
+    Returns:
+        The EPSS and KEV credit, then one credit per lifecycle feed the run
+        used, each once.
+    """
     redhat_read = any(
-        lifecycle_reason(row) in _REDHAT_ENTRY_REASONS for row in data.rows
+        lifecycle_reason(row) in _REDHAT_ENTRY_REASONS for row in rows
     )
-    return (
-        _SOURCES_NOTE,
-        *feed_credits(data.run.feed_snapshot_ids, redhat_read),
-    )
+    return (_SOURCES_NOTE, *feed_credits(run.feed_snapshot_ids, redhat_read))
 
 
 def _families_note(families: tuple[str, ...]) -> str:
