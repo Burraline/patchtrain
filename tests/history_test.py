@@ -9,6 +9,7 @@ from patchtrain.domain import identity
 from patchtrain.domain import records
 from patchtrain.store import db
 from patchtrain.store import repository
+from patchtrain.store import runs
 
 _ASSET = "fqdn:host-001.example.test"
 _OTHER = "fqdn:host-002.example.test"
@@ -321,3 +322,24 @@ def test_a_finding_another_scanner_skipped_is_still_outstanding(con):
     assert "CVE-2099-40001" not in {
         s.finding.advisory_id for s in repository.latest_findings(con)
     }
+
+
+# --- first seen (OS-D16) ------------------------------------------------------
+
+
+def test_first_seen_is_the_first_time_ever_after_a_reopening(con):
+    finding = _package()
+    _scan(con, 1, finding, creds=True)
+    _scan(con, 2, creds=True)
+    _scan(con, 3, finding, creds=True)
+    fid = str(identity.finding_id(*finding.natural_key))
+    assert runs.first_seen(con, [fid]) == {fid: _T0 + _DAY}
+
+
+def test_first_seen_leaves_out_findings_no_scan_reported(con):
+    finding = _package()
+    _scan(con, 1, finding, creds=True)
+    fid = str(identity.finding_id(*finding.natural_key))
+    other = "00000000-0000-0000-0000-000000000001"
+    assert runs.first_seen(con, [fid, other]) == {fid: _T0 + _DAY}
+    assert runs.first_seen(con, []) == {}

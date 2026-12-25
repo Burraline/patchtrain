@@ -50,6 +50,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-04T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "ACT_NOW",
+          "reason": "rule 1: KEV, internet/unknown, prod/unknown"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "ACT_NOW and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Example OpenSSL update available",
       "asset": {
         "asset_id": "fqdn:host-001.example.test",
@@ -100,6 +130,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-04T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "ACT_NOW",
+          "reason": "rule 1: KEV, internet/unknown, prod/unknown"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "ACT_NOW and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Example OpenSSL update available",
       "asset": {
         "asset_id": "ip:192.0.2.20",
@@ -150,6 +210,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-09T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "ACT_SOON",
+          "reason": "rule 6: EPSS >= 0.10, internet/unknown"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "ACT_SOON and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Informational item that carries a CVE",
       "asset": {
         "asset_id": "ip:192.0.2.20",
@@ -200,6 +290,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-09T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "ACT_SOON",
+          "reason": "rule 9: EPSS [0.05, 0.10), internet/unknown, prod/unknown"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "ACT_SOON and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Bad score and bad CVE text",
       "asset": {
         "asset_id": "host:host-003@198.51.100.0/24",
@@ -250,6 +370,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-09T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "UNSCORED",
+          "reason": "rule 15: No EPSS, CVSS < 7.0 or none"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "UNSCORED and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Example weak TLS configuration",
       "asset": {
         "asset_id": "fqdn:host-001.example.test",
@@ -300,6 +450,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-01-09T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "UNSCORED",
+          "reason": "rule 15: No EPSS, CVSS < 7.0 or none"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "UNSCORED and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Example low finding",
       "asset": {
         "asset_id": "fqdn:host-002.example.test",
@@ -350,6 +530,36 @@
       "owner": "unknown",
       "exception_id": null,
       "sla_due_at": "2099-02-01T03:04:05Z",
+      "first_seen_at": "2099-01-02T03:04:05Z",
+      "compensating_control_required": false,
+      "steps": [
+        {
+          "step": "lifecycle",
+          "result": "UNKNOWN",
+          "reason": "not an RPM package finding"
+        },
+        {
+          "step": "domain",
+          "result": "UNKNOWN",
+          "reason": "no rule places it"
+        },
+        {
+          "step": "owner",
+          "result": "unknown",
+          "reason": "no fleet rule names an owner",
+          "source": "none"
+        },
+        {
+          "step": "priority",
+          "result": "TRACK",
+          "reason": "rule 11: EPSS < 0.05, internet/unknown, prod/unknown"
+        },
+        {
+          "step": "queue",
+          "result": "TRIAGE_REVIEW",
+          "reason": "TRACK and UNKNOWN give TRIAGE_REVIEW"
+        }
+      ],
       "title": "Example OpenSSL update available",
       "asset": {
         "asset_id": "fqdn:host-001.example.test",

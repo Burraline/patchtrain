@@ -151,6 +151,28 @@
                   }
                 ]
               },
+              "first_seen_at": {
+                "description": "When a stored scan first reported the finding open, the first time ever, also when it was closed and reopened since (OS-D16); null when no stored scan did. Added within report/1, so older files may lack it.",
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+                  }
+                ]
+              },
+              "compensating_control_required": {
+                "description": "Whether the finding needs a compensating control now, until the fix lands (OS-D17): the ACT_NOW and ACT_SOON cells of the MODERNIZATION and COMPENSATING_CONTROL columns, or a compensating_control exception. A TRACK finding in the COMPENSATING_CONTROL queue has false. Added within report/1, so older files may lack it.",
+                "type": "boolean"
+              },
+              "steps": {
+                "description": "The steps behind the decision, in the order evaluate takes them (OS-D18): lifecycle, domain, owner, priority and queue, then exception when an exception changed the outcome. Added within report/1, so older files may lack it.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/step"
+                }
+              },
               "title": {
                 "type": [
                   "string",
@@ -314,7 +336,12 @@
                       ]
                     },
                     "still_vulnerable": {
-                      "type": "boolean"
+                      "description": "yes when an advisory of the package affects the line's newest release, unassessed when the advisories name lines on both sides of this one but not it, else no (V4-D6).",
+                      "enum": [
+                        "yes",
+                        "no",
+                        "unassessed"
+                      ]
                     }
                   }
                 }
@@ -427,6 +454,48 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "step": {
+      "description": "One step of a decision (OS-D18). result is the value a program reads; reason is plain text, or null when the run stored none.",
+      "type": "object",
+      "required": [
+        "step",
+        "result",
+        "reason"
+      ],
+      "properties": {
+        "step": {
+          "enum": [
+            "lifecycle",
+            "domain",
+            "owner",
+            "priority",
+            "queue",
+            "exception"
+          ]
+        },
+        "result": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "Owner step only: which layer of the fleet rules chose the owner; null for a run stored before it was recorded.",
+          "enum": [
+            "asset_override",
+            "ownership_rule",
+            "domain_owner",
+            "ecosystem_owner",
+            "team_registry",
+            "none",
+            null
+          ]
         }
       }
     }

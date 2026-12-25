@@ -3164,6 +3164,7 @@ def _dry_rows(
     ids = [finding.asset_id for finding in by_finding.values()]
     built_into, built_from = links.built_counts(con, ids)
     deployed_to, deployed_from = links.deployed_counts(con, ids)
+    seen = runs.first_seen(con, (d.finding_id for d in decisions))
     return sorted(
         (
             records.ReportRow(
@@ -3195,6 +3196,10 @@ def _dry_rows(
                 upgrade_path=d.upgrade_path,
                 parent_bumps=d.parent_bumps,
                 target_evidence=d.target_evidence,
+                remediation_domain=d.remediation_domain,
+                domain_evidence=d.domain_evidence,
+                owner_source=d.owner_source,
+                first_seen_at=seen.get(str(d.finding_id)),
                 asset_name=names.get(by_finding[d.finding_id].asset_id, ""),
                 runs_on_hosts=hosts.get(by_finding[d.finding_id].asset_id, 0),
                 built_into_images=built_into.get(

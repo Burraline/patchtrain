@@ -409,3 +409,69 @@ def test_ip_override_still_works_beside_the_new_keys():
     ).rules
     asset = fleet.AssetFacts(ip_address=str(ipaddress.ip_address("192.0.2.7")))
     assert _owner(rules, asset, domain=_D.OS_PACKAGE) == "edge-ops"
+
+
+# --- which layer chose the owner (OS-D18) -------------------------------------
+
+
+def _source(rules, ecosystem=None, domain=None):
+    return fleet_context.resolve(
+        rules, _HOST, ecosystem=ecosystem, domain=domain
+    ).owner_source
+
+
+_S = enums.OwnerSource
+
+
+@pytest.mark.parametrize(
+    "rules, source",
+    [
+        (
+            _rules(
+                asset_overrides=(
+                    fleet.AssetOverride(
+                        fqdn="host-001.example.test", owner="named"
+                    ),
+                ),
+                domain_owners={_D.OS_PACKAGE: "by-domain"},
+            ),
+            _S.ASSET_OVERRIDE,
+        ),
+        (
+            _rules(
+                asset_ownership_rules=(
+                    fleet.OwnershipRule(
+                        "r", "by-rule", match_hostname=re.compile("host")
+                    ),
+                ),
+                domain_owners={_D.OS_PACKAGE: "by-domain"},
+            ),
+            _S.OWNERSHIP_RULE,
+        ),
+        (
+            _rules(
+                domain_owners={_D.OS_PACKAGE: "by-domain"},
+                ecosystem_owners={_E.RPM: "by-ecosystem"},
+            ),
+            _S.DOMAIN_OWNER,
+        ),
+        (_rules(ecosystem_owners={_E.RPM: "by-ecosystem"}), _S.ECOSYSTEM_OWNER),
+        (_rules(), _S.NONE),
+    ],
+)
+def test_the_context_names_the_layer_that_chose_the_owner(rules, source):
+    assert _source(rules, ecosystem=_E.RPM, domain=_D.OS_PACKAGE) == source
+
+
+def test_an_override_with_no_owner_falls_through_to_the_next_layer():
+    rules = _rules(
+        asset_overrides=(
+            fleet.AssetOverride(
+                fqdn="host-001.example.test",
+                environment=enums.Environment.PRODUCTION,
+            ),
+        ),
+        domain_owners={_D.OS_PACKAGE: "by-domain"},
+    )
+    assert _source(rules, domain=_D.OS_PACKAGE) == _S.DOMAIN_OWNER
+    assert _owner(rules, domain=_D.OS_PACKAGE) == "by-domain"

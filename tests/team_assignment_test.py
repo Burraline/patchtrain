@@ -146,6 +146,7 @@ def test_an_accepted_domain_changes_nothing():
 def test_a_domain_the_team_does_not_accept_goes_to_unassigned():
     got = fleet_context.assign_team(_context("ops"), _D.APPLIANCE, _teams())
     assert got.context.owner == fleet.UNASSIGNED_OWNER
+    assert got.context.owner_source == enums.OwnerSource.TEAM_REGISTRY
     assert got.note == (
         "owner ops does not accept APPLIANCE, so the finding is unassigned"
     )

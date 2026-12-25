@@ -58,6 +58,24 @@ class PrimaryQueue(str, enum.Enum):
     DEFERRED = "DEFERRED"
 
 
+class OwnerSource(str, enum.Enum):
+    """Which layer of the fleet rules chose a finding's owner (OS-D18).
+
+    The layers are tried in this order (V2-D6): an `asset_overrides` entry,
+    the first matching `asset_ownership_rules` entry, the `domain_owners`
+    entry for the finding's domain, then the `ecosystem_owners` entry for
+    its package. `TEAM_REGISTRY` marks an owner the team registry changed
+    to `unassigned` (V2-D10); `NONE` means no layer named an owner.
+    """
+
+    ASSET_OVERRIDE = "asset_override"
+    OWNERSHIP_RULE = "ownership_rule"
+    DOMAIN_OWNER = "domain_owner"
+    ECOSYSTEM_OWNER = "ecosystem_owner"
+    TEAM_REGISTRY = "team_registry"
+    NONE = "none"
+
+
 class Exposure(str, enum.Enum):
     """Network exposure of an asset."""
 

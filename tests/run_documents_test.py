@@ -9,12 +9,14 @@ import pathlib
 import types
 
 import feed_fakes
+import duckdb
 import jsonschema
 import pytest
 import referencing
 from typer import testing
 
 from patchtrain import cli
+from patchtrain.domain import records
 from patchtrain.services import evaluate as evaluate_service
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import output
@@ -615,3 +617,84 @@ def test_context_coverage_meets_context_coverage_1(db):
     assert document["run"] is None
     assert document["rules_loaded"] is True
     assert document["total_assets"] == 1
+
+
+def _owner_steps(document):
+    return {
+        (f["owner"], step["source"])
+        for f in document["findings"]
+        for step in f["steps"]
+        if step["step"] == "owner"
+    }
+
+
+def test_report_1_gives_first_seen_the_control_flag_and_the_steps(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    document, _ = _json(db, "report")
+    assert {f["first_seen_at"] for f in document["findings"]} == {
+        "2099-01-02T03:04:05Z"
+    }
+    assert {
+        (f["queue"], f["compensating_control_required"])
+        for f in document["findings"]
+    } == {
+        # The matrix asks for a control while a major upgrade is planned.
+        ("MODERNIZATION", True),
+        ("PATCH", False),
+        ("TRIAGE_REVIEW", False),
+    }
+    assert {
+        tuple(step["step"] for step in f["steps"]) for f in document["findings"]
+    } == {("lifecycle", "domain", "owner", "priority", "queue")}
+    assert _owner_steps(document) == {
+        ("app-team", "ownership_rule"),
+        ("platform-team", "ownership_rule"),
+    }
+
+
+def test_a_dry_run_report_carries_the_owner_source_and_first_seen(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate")
+    document, _ = _json(db, "report", "--dry-run")
+    # A dry run reads no fleet rules, so no layer names an owner.
+    assert _owner_steps(document) == {("unknown", "none")}
+    assert {f["first_seen_at"] for f in document["findings"]} == {
+        "2099-01-02T03:04:05Z"
+    }
+
+
+def test_a_run_stored_before_the_owner_source_reads_null(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    con = duckdb.connect(str(db))
+    con.execute("UPDATE decisions SET owner_source = NULL")
+    con.close()
+    document, _ = _json(db, "report")
+    _check(document, "report-1.schema.json")
+    assert {source for _, source in _owner_steps(document)} == {None}
+    assert {
+        step["reason"]
+        for f in document["findings"]
+        for step in f["steps"]
+        if step["step"] == "owner"
+    } == {None}
+
+
+@pytest.mark.parametrize("still", ["yes", "no", "unassessed"])
+def test_report_1_takes_the_path_words_the_report_writes(still):
+    sample = json.loads(
+        (_SCHEMAS / "samples" / "report-1.json").read_text(encoding="utf-8")
+    )
+    step = records.PathStep("5", "5.3.1", still)
+    sample["findings"][0]["upgrade_path"] = [
+        {
+            "line": step.line,
+            "newest": step.newest,
+            "still_vulnerable": step.still_vulnerable,
+        }
+    ]
+    _check(sample, "report-1.schema.json")
+    sample["findings"][0]["upgrade_path"][0]["still_vulnerable"] = True
+    with pytest.raises(jsonschema.ValidationError):
+        _check(sample, "report-1.schema.json")

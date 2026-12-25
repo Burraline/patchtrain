@@ -197,20 +197,39 @@ def resolve(
             ((r.matcher, r.exposure) for r in rules.exposure_rules),
             rules.default_exposure,
         )
-    owner = override.owner if override else None
-    if owner is None:
-        owner = _ownership_owner(rules.asset_ownership_rules, asset, domain)
-    if owner is None and domain is not None:
-        owner = rules.domain_owners.get(domain)
-    if owner is None and ecosystem is not None:
-        owner = rules.ecosystem_owners.get(ecosystem)
+    owner, source = _owner(rules, asset, override, ecosystem, domain)
     return fleet.FleetContext(
         environment=environment,
         exposure=exposure,
         owner=owner or fleet.UNKNOWN_OWNER,
         cluster=asset.cluster,
         owner_pinned=bool(override and override.owner),
+        owner_source=source,
     )
+
+
+def _owner(
+    rules: fleet.FleetRules,
+    asset: fleet.AssetFacts,
+    override: fleet.AssetOverride | None,
+    ecosystem: enums.PackageEcosystem | None,
+    domain: enums.RemediationDomain | None,
+) -> tuple[str | None, enums.OwnerSource]:
+    """The owner the first layer names, and which layer it was (V2-D6)."""
+    if override and override.owner:
+        return override.owner, enums.OwnerSource.ASSET_OVERRIDE
+    owner = _ownership_owner(rules.asset_ownership_rules, asset, domain)
+    if owner:
+        return owner, enums.OwnerSource.OWNERSHIP_RULE
+    owner = rules.domain_owners.get(domain) if domain is not None else None
+    if owner:
+        return owner, enums.OwnerSource.DOMAIN_OWNER
+    owner = (
+        rules.ecosystem_owners.get(ecosystem) if ecosystem is not None else None
+    )
+    if owner:
+        return owner, enums.OwnerSource.ECOSYSTEM_OWNER
+    return None, enums.OwnerSource.NONE
 
 
 class TeamAssignment(NamedTuple):
@@ -262,5 +281,11 @@ def assign_team(
         " finding is unassigned"
     )
     return TeamAssignment(
-        dataclasses.replace(context, owner=fleet.UNASSIGNED_OWNER), note, False
+        dataclasses.replace(
+            context,
+            owner=fleet.UNASSIGNED_OWNER,
+            owner_source=enums.OwnerSource.TEAM_REGISTRY,
+        ),
+        note,
+        False,
     )
