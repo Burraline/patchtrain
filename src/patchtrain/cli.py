@@ -333,6 +333,7 @@ def _settings(ctx: typer.Context) -> _Settings:
 
 
 def _registry_exclusions(
+    ctx: typer.Context,
     db_path: pathlib.Path,
     given: pathlib.Path | None,
     send_names: bool,
@@ -340,6 +341,8 @@ def _registry_exclusions(
     """Finds the registry exclusion list, creating a template on first use.
 
     Args:
+        ctx: The command's context, to tell a list typed on the command line
+            from one set by `PATCHTRAIN_REGISTRY_EXCLUDE`.
         db_path: The database file; the default list sits next to it.
         given: A list named with `--registry-exclude`, or None.
         send_names: True if registry lookups are on and not offline.
@@ -349,9 +352,18 @@ def _registry_exclusions(
         is empty, so this run sends every name (owner, 2026-11-29).
 
     Raises:
-        UserError: The list cannot be read or is invalid.
+        UserError: The list cannot be read or is invalid. A list typed with
+            `--registry-exclude` is checked even when lookups are off or the
+            run is offline (owner, 2026-12-25), so a bad one is found before
+            any run sends names. One set only in the environment is not, so
+            it never fails an unrelated sync, and the default list is left
+            alone.
     """
     if not send_names:
+        source = ctx.get_parameter_source("registry_exclude")
+        if given is not None and source is not None:
+            if source.name == "COMMANDLINE":
+                feed_service.load_registry_exclusions(given)
         return None
     if given is not None:
         return feed_service.load_registry_exclusions(given)
@@ -1975,7 +1987,7 @@ def sync_feeds(
 
     try:
         send_names = registry and not offline
-        exclude = _registry_exclusions(path, registry_exclude, send_names)
+        exclude = _registry_exclusions(ctx, path, registry_exclude, send_names)
         send_names = send_names and exclude is not None
         plan = None
         with database.connection(path) as con:
