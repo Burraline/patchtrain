@@ -26,7 +26,7 @@ from patchtrain.ingest import sarif
 from patchtrain.ingest import scanners
 from patchtrain.ingest import trivy
 from patchtrain.ingest import trivy_graph
-from patchtrain.services import errors
+from patchtrain.services import errors, ingest_scope
 from patchtrain.store import filtered
 from patchtrain.store import lockfiles as lockfile_store
 from patchtrain.store import repository
@@ -119,11 +119,20 @@ def _scan_id(path: pathlib.Path, salt: bytes = b"") -> str:
             passes its mapping, because the same file read through another
             mapping is a different scan. Empty for the Nessus formats, so
             their IDs do not change.
+
+    Returns:
+        The scan ID.
+
+    Raises:
+        UserError: The file cannot be read.
     """
     digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        while chunk := stream.read(_CHUNK):
-            digest.update(chunk)
+    try:
+        with path.open("rb") as stream:
+            while chunk := stream.read(_CHUNK):
+                digest.update(chunk)
+    except OSError as error:
+        raise _unreadable(path, error) from error
     digest.update(salt)
     return f"scan-{digest.hexdigest()[:_SCAN_ID_HEX]}"
 
@@ -775,6 +784,48 @@ def _apply_lockfiles(
     return listed, len(rows)
 
 
+def _holds(choice: scanners.Choice, complete: bool) -> bool:
+    """Says whether a scan holds the findings a filter may have hidden.
+
+    Args:
+        choice: The adapter chosen for the file.
+        complete: `--complete` was given.
+
+    Returns:
+        True for a Trivy report not said to be complete.
+    """
+    return choice.adapter.name == scanners.TRIVY and not complete
+
+
+def _check_scope(
+    scope: ingest_scope.Scope | None,
+    file_path: pathlib.Path,
+    asset_ids: Sequence[str],
+) -> None:
+    """Refuses a file that names an asset outside `--scope` (OS-D28).
+
+    Args:
+        scope: The scope given, or None.
+        file_path: The file, for the message.
+        asset_ids: Every asset the file names.
+
+    Raises:
+        UserError: An asset is outside the scope. The message gives how
+            many, never which, since the file is untrusted.
+    """
+    if scope is None:
+        return
+    outside = scope.outside(asset_ids)
+    if outside:
+        verb = "is" if outside == 1 else "are"
+        raise errors.UserError(
+            f"{file_path.name}: {outside} of the file's"
+            f" {len(set(asset_ids))} assets {verb} outside --scope, so"
+            " nothing was stored",
+            code="OUT_OF_SCOPE",
+        )
+
+
 def _scan_record(
     scan_id: str,
     scan_format: enums.SourceFormat,
@@ -859,6 +910,7 @@ def ingest_file(
     lockfiles: Sequence[tuple[lockfile_reader.Lockfile, str]] = (),
     asset: str | None = None,
     artifact_path: str | None = None,
+    scope: ingest_scope.Scope | None = None,
 ) -> IngestResult:
     """Parses a scan file and stores it atomically.
 
@@ -879,10 +931,9 @@ def ingest_file(
         mapping_path: A column mapping, which chooses the generic adapter,
             or None for the packaged one.
         complete: The user says a Trivy report is unfiltered: absent
-            findings close even when a whole class of them is missing.
-           On a file already stored, the findings that scan
-            held for review close, while it is still the newest scan of
-            its artifact.
+            findings close even when a whole class of them is missing. On
+            a file already stored, the findings that scan held for review
+            close, while it is still the newest scan of its artifact.
         java: What the project's build files say (`read_build_files`,
             `--build-file`), stored on the scan's one asset (V4-D29).
         lockfiles: The project's lockfiles (`--lockfile`, V4-D32).
@@ -891,6 +942,7 @@ def ingest_file(
         artifact_path: The full path of a repository or filesystem whose
             Trivy report names it by a relative path (`--artifact-path`,
             V4-D16). Part of the scan's identity, and recorded on the scan.
+        scope: What the file may be about (`--scope`, OS-D28), or None.
 
     Returns:
         What was stored, or an `already_ingested` result. Either says which
@@ -900,33 +952,33 @@ def ingest_file(
         UserError: The file is missing, too large, or not a valid export,
             the scanner or mapping option is invalid, or `complete` was
             given for a file the Trivy adapter does not read or for a
-            stored scan that is no longer the newest, or build files were
-            given for a scan of more than one asset.
+            stored scan that is no longer the newest, build files were given
+            for a scan of more than one asset, or (stored before or not) the
+            file names an asset outside `scope`.
     """
     _check_options(scanner, mapping_path)
     file_path = pathlib.Path(path)
     seen, choice = _choose_adapter(file_path, max_bytes, scanner, mapping_path)
-    is_trivy = choice.adapter.name == scanners.TRIVY
     mapping, mapping_bytes = _mapping_and_salt(
         choice, complete, mapping_path, asset, artifact_path
     )
-    try:
-        scan_id = _scan_id(file_path, mapping_bytes)
-    except OSError as error:
-        raise _unreadable(file_path, error) from error
+    scan_id = _scan_id(file_path, mapping_bytes)
     if repository.scan_exists(con, scan_id):
-        done = _already_ingested(con, scan_id, file_path, choice, complete)
         assets = repository.scan_asset_ids(con, scan_id)
+        _check_scope(scope, file_path, assets)
+        done = _already_ingested(con, scan_id, file_path, choice, complete)
         return _with_project_files(con, assets, java, lockfiles, now, done)
     parse, scan_format = _parser_for(
         choice, seen, mapping, asset, artifact_path
     )
     parsed = _parse_file(file_path, parse, choice, now, max_bytes)
+    assets = [a.asset_id for a in parsed.assets]
+    _check_scope(scope, file_path, assets)
     if assume_credentialed:
         parsed = _assume_credentialed(parsed)
     if java is not None or lockfiles:
         option = "--build-file" if java is not None else "--lockfile"
-        _one_asset([asset.asset_id for asset in parsed.assets], option)
+        _one_asset(assets, option)
     scan = _scan_record(
         scan_id, scan_format, file_path.name, parsed, now, assume_credentialed
     )
@@ -934,7 +986,7 @@ def ingest_file(
     scan = dataclasses.replace(scan, artifact_path_given=given)
     try:
         history = repository.save_scan(
-            con, scan, parsed, hold_filtered=is_trivy and not complete
+            con, scan, parsed, hold_filtered=_holds(choice, complete)
         )
     except repository.OutOfOrderScanError as error:
         raise errors.UserError(
@@ -943,5 +995,4 @@ def ingest_file(
     stored = _stored_result(
         scan_id, file_path, parsed, history, scan_format, choice
     )
-    assets = [a.asset_id for a in parsed.assets]
     return _with_project_files(con, assets, java, lockfiles, now, stored)

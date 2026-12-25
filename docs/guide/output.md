@@ -94,6 +94,7 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `NO_FLEET_RULES` | Warning: the run used no fleet rules, so every asset's exposure, environment and owner is unknown. |
 | `NO_RUN` | No evaluation run has been stored; run evaluate first. |
 | `OPTION_NOT_APPLICABLE` | An option given does not apply to the file or scan read. |
+| `OUT_OF_SCOPE` | A file given to ingest --scope names an asset outside the scope, or is a VEX file; nothing was stored. |
 | `OWNER_NOT_ACCEPTED` | Warning: a chosen owner was kept although its team does not accept the domain. |
 | `PLAN_INPUTS_MISSING` | Warning: the plan could not use some inputs, so targets may be missing or too low. |
 | `PATH_REFUSED` | A path is a symbolic link, not a regular file or folder, or does not exist. |

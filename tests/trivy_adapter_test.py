@@ -905,8 +905,10 @@ def test_scanner_trivy_on_other_json_names_the_option(tmp_path, content):
     with pytest.raises(common.ScanParseError) as caught:
         scanners.choose(_sniff(path), scanners.TRIVY, False)
     assert str(caught.value) == (
-        "--scanner trivy was given, but this file is JSON that is not a"
-        " Trivy report (SchemaVersion 2 is read)"
+        "--scanner trivy was given, but this file does not look like a Trivy"
+        " report (expected a Trivy JSON report (with SchemaVersion,"
+        " ArtifactName and ArtifactType); found JSON that is not a Trivy"
+        " report)"
     )
 
 
@@ -915,7 +917,6 @@ def test_scanner_trivy_on_other_json_names_the_option(tmp_path, content):
     [
         (scanners.AUTO, False),
         (scanners.GENERIC, False),
-        (scanners.NESSUS, False),
         (scanners.TRIVY, True),
     ],
 )
@@ -937,14 +938,26 @@ def test_a_cyclonedx_fixture_is_not_trivy():
     assert not seen.trivy
 
 
-def test_scanner_trivy_on_a_csv_falls_back_with_a_note(tmp_path):
+def test_scanner_trivy_on_a_csv_is_refused(tmp_path):
+    """No fall back to the generic adapter for a named scanner (OS-D30)."""
     csv_file = tmp_path / "x.csv"
     csv_file.write_text("HostName,CveId\nh,CVE-2099-1\n", encoding="utf-8")
-    choice = scanners.choose(_sniff(csv_file), scanners.TRIVY, False)
-    assert choice.adapter.name == "generic"
-    assert choice.how == scanners.FELL_BACK
-    assert "--scanner trivy was given" in choice.note
-    assert "found a CSV" in choice.note
+    with pytest.raises(common.ScanParseError) as caught:
+        scanners.choose(_sniff(csv_file), scanners.TRIVY, False)
+    assert str(caught.value) == (
+        "--scanner trivy was given, but this file does not look like a Trivy"
+        " report (expected a Trivy JSON report (with SchemaVersion,"
+        " ArtifactName and ArtifactType); found a CSV)"
+    )
+
+
+def test_scanner_trivy_on_a_nessus_export_names_the_nessus_adapter():
+    seen = scanners.Sniff(True, nessus_root=True)
+    with pytest.raises(common.ScanParseError) as caught:
+        scanners.choose(seen, scanners.TRIVY, False)
+    assert str(caught.value).endswith(
+        "; this is a Nessus export, which --scanner nessus reads"
+    )
 
 
 def test_scanner_generic_on_a_trivy_report_is_refused():

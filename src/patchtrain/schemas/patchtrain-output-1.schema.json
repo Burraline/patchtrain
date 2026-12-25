@@ -289,6 +289,7 @@
         "NO_FLEET_RULES",
         "NO_RUN",
         "OPTION_NOT_APPLICABLE",
+        "OUT_OF_SCOPE",
         "OWNER_NOT_ACCEPTED",
         "PLAN_INPUTS_MISSING",
         "PATH_REFUSED",

@@ -395,6 +395,45 @@ ADAPTERS: Final = {
 """Every adapter, by `--scanner` value. The generic adapter is the fallback."""
 
 
+_NAMED: Final = (NESSUS, TRIVY, GRYPE, OSV_SCANNER, SARIF)
+"""The `--scanner` values that name one format and never fall back."""
+
+
+def _kind_text(scanner: str) -> str:
+    """Names an adapter's format with its article, such as `a Trivy report`.
+
+    Args:
+        scanner: A `--scanner` value in `_NAMED`.
+
+    Returns:
+        The words.
+    """
+    if scanner == NESSUS:
+        return "a Nessus export"
+    article = "an" if scanner == OSV_SCANNER else "a"
+    return f"{article} {ADAPTERS[scanner].label} report"
+
+
+def _reads_it(seen: Sniff, scanner: str) -> str:
+    """Says which other named adapter reads a file, for a refusal.
+
+    Args:
+        seen: What `sniff` showed.
+        scanner: The `--scanner` value given, which does not read the file.
+
+    Returns:
+        `; this is ..., which --scanner X reads`, or nothing when no other
+        named adapter knows the file.
+    """
+    for other in _NAMED:
+        if other != scanner and ADAPTERS[other].detect(seen).matched:
+            return (
+                f"; this is {_kind_text(other)}, which --scanner {other}"
+                " reads"
+            )
+    return ""
+
+
 def _pick(seen: Sniff, scanner: str, mapping_given: bool) -> Choice:
     """Picks the adapter and says how (V2-D16), before the CSV check.
 
@@ -408,8 +447,8 @@ def _pick(seen: Sniff, scanner: str, mapping_given: bool) -> Choice:
         The adapter and how it was chosen.
 
     Raises:
-        ScanParseError: A Grype or OSV-Scanner report was asked for and the
-            file does not look like one.
+        ScanParseError: A named scanner (not `auto` or `generic`) was asked
+            for and the file does not look like its format (OS-D30).
     """
     nessus = ADAPTERS[NESSUS]
     trivy = ADAPTERS[TRIVY]
@@ -424,30 +463,18 @@ def _pick(seen: Sniff, scanner: str, mapping_given: bool) -> Choice:
         )
     elif scanner == GENERIC:
         choice = Choice(generic, SPECIFIED)
-    elif scanner in (GRYPE, OSV_SCANNER, SARIF):
+    elif scanner in _NAMED:
+        # A named scanner never falls back to the generic adapter (OS-D30):
+        # a caller allowed one format must not get another stored.
         named = ADAPTERS[scanner]
-        article = "an" if scanner == OSV_SCANNER else "a"
         detection = named.detect(seen)
         if not detection.matched:
             raise common.ScanParseError(
                 f"--scanner {scanner} was given, but this file does not look"
-                f" like {article} {named.label} report (expected"
-                f" {detection.expected}; found {detection.found})"
+                f" like {_kind_text(scanner)} (expected {detection.expected};"
+                f" found {detection.found}){_reads_it(seen, scanner)}"
             )
         choice = Choice(named, SPECIFIED)
-    elif scanner == TRIVY:
-        detection = trivy.detect(seen)
-        if detection.matched:
-            choice = Choice(trivy, SPECIFIED)
-        else:
-            choice = Choice(
-                generic,
-                FELL_BACK,
-                "--scanner trivy was given, but this file does not look like "
-                f"a Trivy report (expected {detection.expected}; found "
-                f"{detection.found}). It was read with the generic adapter "
-                "instead",
-            )
     else:
         detection = nessus.detect(seen)
         if detection.matched:
@@ -463,28 +490,19 @@ def _pick(seen: Sniff, scanner: str, mapping_given: bool) -> Choice:
             choice = Choice(ADAPTERS[SARIF], DETECTED)
         else:
             looks = f"expected {detection.expected}; found {detection.found}"
-            if scanner == NESSUS:
-                note = (
-                    "--scanner nessus was given, but this file does not "
-                    f"look like a Nessus export ({looks}). It was read "
-                    "with the generic adapter instead"
-                )
-            else:
-                note = (
-                    "this file does not look like a Nessus export "
-                    f"({looks}), so it was read with the generic adapter"
-                )
+            note = (
+                "this file does not look like a Nessus export "
+                f"({looks}), so it was read with the generic adapter"
+            )
             choice = Choice(generic, FELL_BACK, note)
     return choice
 
 
-def _refuse_generic(seen: Sniff, scanner: str, mapping_given: bool) -> NoReturn:
+def _refuse_generic(seen: Sniff) -> NoReturn:
     """Says why the generic adapter cannot read a file that is not CSV.
 
     Args:
         seen: What `sniff` showed.
-        scanner: The scanner the user asked for.
-        mapping_given: True when a column mapping file was passed.
 
     Raises:
         ScanParseError: Always, with the adapter that does read the file.
@@ -515,11 +533,6 @@ def _refuse_generic(seen: Sniff, scanner: str, mapping_given: bool) -> NoReturn:
                 f" reads (use --scanner {kind}, or leave out --scanner"
                 " and --mapping)"
             )
-    if seen.is_json and scanner == TRIVY and not mapping_given:
-        raise common.ScanParseError(
-            "--scanner trivy was given, but this file is JSON that is "
-            "not a Trivy report (SchemaVersion 2 is read)"
-        )
     if seen.is_json:
         raise common.ScanParseError(
             "the generic adapter reads CSV files, and this file is JSON "
@@ -557,5 +570,5 @@ def choose(seen: Sniff, scanner: str, mapping_given: bool) -> Choice:
     choice = _pick(seen, scanner, mapping_given)
     generic = ADAPTERS[GENERIC]
     if choice.adapter is generic and not generic.detect(seen).matched:
-        _refuse_generic(seen, scanner, mapping_given)
+        _refuse_generic(seen)
     return choice

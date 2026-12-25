@@ -24,13 +24,11 @@ patchtrain ingest FILE [--scanner auto|nessus|trivy|grype|osv-scanner|generic] [
 | Option | Behaviour |
 | :--- | :--- |
 | `auto` (default) | Looks at the content, never the file name. A `.nessus` file with the Nessus v2 root, or a CSV whose header has columns for `plugin_id` and `host`, is read as Nessus. A JSON file with the `SchemaVersion`, `ArtifactName` and `ArtifactType` keys of a Trivy report is read as Trivy, a JSON object whose first key is `matches` as Grype, and one whose first key is a `results` list as OSV-Scanner. Anything else is read as generic. |
-| `nessus` | Reads it as Nessus. If the file does not look like a Nessus export, it falls back to generic and says why. |
-| `trivy` | Reads it as a Trivy report. If the file does not look like one, it falls back to generic and says why. |
-| `grype`, `osv-scanner` | Reads it as that tool's report. A file that does not look like one is refused. |
+| `nessus`, `trivy`, `grype`, `osv-scanner`, `sarif` | Reads it as that tool's file. A file that does not look like one is refused with `FILE_NOT_RECOGNISED` and nothing is stored; the message names the adapter that does read it, when one does. There is no fall back to generic (OS-D30). |
 | `generic` | Reads it through the column mapping. A Nessus export given here is refused, with a message that names the Nessus adapter. |
 | `--mapping FILE` | Chooses the generic adapter. It cannot be combined with `--scanner nessus`, `trivy`, `grype` or `osv-scanner`. |
 
-`ingest` always prints which adapter read the file and how: `detected`, `specified` or `fell back`. A fall back also prints a notice on stderr saying what was expected and what was found (never a header or cell from the file).
+`ingest` always prints which adapter read the file and how: `detected`, `specified` or `fell back` (with `auto` only). A fall back also prints a notice on stderr saying what was expected and what was found (never a header or cell from the file).
 
 ```
 $ patchtrain ingest report.csv --scanner generic
@@ -51,6 +49,29 @@ Other notes:
 - For an image, the scan also stores the image's digest (from the reference, or the `RepoDigests` entry for the image's own name) and Trivy's `ImageID`, only when each is exactly `sha256:` and 64 lower-case hex digits. They are kept beside the scan and are not part of the asset's identity. An image given by digest only is stored with the tag `@` plus the first 12 digits of the digest, and `ingest` says so.
 - The same file ingested twice is a no-op. The scan ID is a hash of the file, plus the mapping for a generic CSV, so the same file read through a different mapping is a new scan.
 - `--format generic_csv`, used before 2026-11-27, was replaced by `--scanner generic`.
+
+## Limiting a file: `--scope`
+
+`--scope VALUE` names what a file may be about, for a caller that may only send scans of some assets. Repeat it for several entries:
+
+| Value | Matches |
+| :--- | :--- |
+| `host:NAME` | The host whose asset ID is `fqdn:NAME` or `host:NAME`, without case. |
+| `host:*.DOMAIN` | Any `fqdn:` host whose name ends in `.DOMAIN`, but not `DOMAIN` itself. `DOMAIN` has at least two labels. |
+| `cidr:NETWORK` | The hosts whose asset ID is an `ip:` address in the network, such as `cidr:10.20.0.0/16`. The network has no host bits set. |
+| `image:REPOSITORY` | Every tag and digest of the image, such as `image:registry.example.test/team/app`. A tag or digest in the value is refused. |
+| `repo:ID` | The repository asset `repo:ID`, a URL or full path, without case. |
+
+With a scope, every asset the file names must match an entry, or `ingest` refuses the whole file with `OUT_OF_SCOPE`, exits 1 and stores nothing. The message gives how many assets are outside, never which. A file stored before is checked the same way, so `--complete` on it cannot close findings outside the scope.
+
+An asset matches by its asset ID only, the ID its findings are stored and closed under. A name or address the file gives beside it does not count. An asset whose ID comes from a cloud instance or agent ID (`cloud:`, `agent:`), or a filesystem path (`fs:`), matches no entry. A VEX file is refused with `OUT_OF_SCOPE`, since its statements apply to every asset (OS-D28, OS-D29).
+
+```
+$ patchtrain ingest hosts.nessus --scope host:*.web.example.test --scope cidr:10.20.0.0/16
+error: hosts.nessus: 1 of the file's 3 assets is outside --scope, so nothing was stored
+```
+
+A malformed value is a usage error (exit 2), and its message names the kind of value, not the value.
 
 ## The generic CSV
 
