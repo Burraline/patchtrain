@@ -1270,3 +1270,28 @@ def asset_os(
     return {
         row[0]: records.AssetOs(row[1], bool(row[2]), row[3]) for row in rows
     }
+
+
+def last_scans(
+    con: duckdb.DuckDBPyConnection,
+) -> dict[str, tuple[str, datetime.datetime]]:
+    """The newest scan that named each asset (OS-D19).
+
+    A scan's time is the one its file gives, else when it was ingested.
+
+    Args:
+        con: An open connection.
+
+    Returns:
+        By asset ID, the scan ID and its time in UTC.
+    """
+    rows = con.execute(
+        "SELECT c.asset_id, s.scan_id, coalesce(s.scan_time, s.ingested_at)"
+        " FROM scan_asset_coverage c JOIN scans s ON s.scan_id = c.scan_id"
+        " QUALIFY row_number() OVER (PARTITION BY c.asset_id"
+        "  ORDER BY coalesce(s.scan_time, s.ingested_at) DESC,"
+        "  s.scan_id DESC) = 1"
+    ).fetchall()
+    return {
+        str(row[0]): (str(row[1]), timeutil.from_db(row[2])) for row in rows
+    }

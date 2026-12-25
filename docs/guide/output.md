@@ -1,6 +1,6 @@
 # JSON output
 
-The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D18 and design section 5.8, as of 2026-12-25.
+The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D22 and design section 5.8, as of 2026-12-25.
 
 The standard is `patchtrain-output/1`. Its shared schema, `src/patchtrain/schemas/patchtrain-output-1.schema.json`, ships inside the package. A schema's `$id` is its name, not a web page to open; the files themselves are in the package. Errors, exit codes and every command's JSON document follow it. Each document has its own section below, with its schema.
 
@@ -98,6 +98,7 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `PLAN_INPUTS_MISSING` | Warning: the plan could not use some inputs, so targets may be missing or too low. |
 | `PATH_REFUSED` | A path is a symbolic link, not a regular file or folder, or does not exist. |
 | `ROWS_REFUSED` | Warning: rows or results of a scan file were refused. |
+| `RULES_DIFFER_FROM_RUN` | Warning: the fleet rules given differ from the latest run's, so the context shown is not the one its open findings were decided with. |
 | `SCAN_LOOKS_FILTERED` | Warning: findings are held for review because the report looks filtered. |
 | `SCAN_NOT_NEWEST` | A filtered scan is older than one already stored for the same artifact. |
 | `SCAN_OUT_OF_ORDER` | A scan is older than one already stored for the same assets. |
@@ -166,6 +167,21 @@ These three describe the database, not one run, so `run` is `null`.
 - **`coverage-review/1`:** `coverage-review --format json` (schema `coverage-review-1.schema.json`). `generated_at` is the time staleness is measured against. The body has `stale_days`, `needs_review` (each with `last_observed_at` and `days_unobserved`) and `assumed_closures`. Each entry's `asset` is the asset object, with the context of the latest run that holds the asset, or `unknown` when no run does.
 - **`context-coverage/1`:** `context-coverage --format json` (schema `context-coverage-1.schema.json`). The body has `total_assets`, `total_findings`, `rules_loaded`, `coverage`, `suggestions` and `skipped_provider_ids`, a count.
 
+## `assets/1`
+
+`context-coverage --assets --format json` prints `assets/1` (schema `assets-1.schema.json`), one entry in `assets` for every stored asset, also one with no open findings. A merged asset is listed once, as the asset it was merged into, with the findings and scans of both. **It names hosts, images and repositories, so treat it as sensitive**, unlike the counts `context-coverage` prints without `--assets`.
+
+Each entry has:
+
+- `asset`: the asset object. Its `exposure`, `environment` and `owner` come from the fleet rules given with `--fleet-rules`, as the rest of `context-coverage` does, and `owner` is the asset's own owner: its `asset_overrides` owner, else the first `asset_ownership_rules` entry with no `domains`. A finding's owner in `report/1` can differ.
+- `context`: what set each of `exposure`, `environment` and `owner`. `source` is `asset_override`, `rule`, `default` (a value under `defaults`) or `none`. For `rule`, `rule` names the list (`exposure_rules`, `environment_rules` or `asset_ownership_rules`) and `position` is the rule's place in it, counted from 1; `name` is the ownership rule's name. They are `null` otherwise.
+- `open_findings`: the latest run's open findings on the asset, by tier, every tier listed.
+- `last_scan`: the newest stored scan that named the asset, with `scan_id` and `scanned_at` (the time the scan file gives, else when it was ingested), or `null`.
+
+`run` is the latest run, whose findings are counted, or `null` when there is none (then every count is 0). Warnings: `NO_FLEET_RULES` when no rules file is given, and `RULES_DIFFER_FROM_RUN` when the file given is not the one the latest run used.
+
+Without `--format json`, `context-coverage --assets` prints the same as a table. A value set by a rule shows the rule's place, as `internet (rule 2)`; `(override)` and `(default)` mark the others.
+
 ## `upgrade-plan/3`
 
 `plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
@@ -174,7 +190,7 @@ Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's
 
 `upgrade-plan/1` and `upgrade-plan/2` stay in the package for readers of older files, and their times may end in `+00:00`.
 
-Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
+Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `assets/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
 
 ## Streams
 

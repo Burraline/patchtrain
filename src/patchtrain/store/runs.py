@@ -673,3 +673,28 @@ def _stricter(first: records.PriorTier, second: records.PriorTier) -> bool:
         ranking.tier_sort_key(second.tier),
         second.rule,
     )
+
+
+def tiers_by_asset(
+    con: duckdb.DuckDBPyConnection, run_id: str
+) -> dict[str, dict[enums.PriorityTier, int]]:
+    """Counts one run's decisions by asset and tier (OS-D19).
+
+    Args:
+        con: An open connection.
+        run_id: The run.
+
+    Returns:
+        For each asset ID the run decided findings on, the count per tier;
+        a tier with none is left out.
+    """
+    rows = con.execute(
+        "SELECT f.asset_id, d.priority_tier, count(*)"
+        " FROM decisions d JOIN findings f ON f.finding_id = d.finding_id"
+        " WHERE d.run_id = ? GROUP BY f.asset_id, d.priority_tier",
+        [run_id],
+    ).fetchall()
+    found: dict[str, dict[enums.PriorityTier, int]] = {}
+    for asset_id, tier, count in rows:
+        found.setdefault(str(asset_id), {})[enums.PriorityTier(tier)] = count
+    return found

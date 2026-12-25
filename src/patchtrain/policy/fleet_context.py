@@ -6,6 +6,7 @@ override beats the pattern rules, which beat the file defaults.
 """
 
 import dataclasses
+import enum
 import ipaddress
 from collections.abc import Iterable, Sequence
 from typing import NamedTuple, TypeVar
@@ -288,4 +289,111 @@ def assign_team(
         ),
         note,
         False,
+    )
+
+
+class Source(NamedTuple):
+    """One context field of an asset and what set it (OS-D20).
+
+    Attributes:
+        value: The value, as written in output.
+        source: `asset_override`, `rule`, `default` or `none`.
+        rule: For `rule`, the list the rule is in (`exposure_rules`,
+            `environment_rules` or `asset_ownership_rules`); else None.
+        position: For `rule`, the rule's place in that list, counted from
+            1; else None.
+        name: For an ownership rule, its name; else None.
+    """
+
+    value: str
+    source: str
+    rule: str | None = None
+    position: int | None = None
+    name: str | None = None
+
+
+class ContextSources(NamedTuple):
+    """An asset's own context and what set each part (OS-D20).
+
+    Attributes:
+        exposure: The exposure.
+        environment: The environment.
+        owner: The asset's own owner (OS-D4).
+    """
+
+    exposure: Source
+    environment: Source
+    owner: Source
+
+
+def _first_rule(
+    asset: fleet.AssetFacts,
+    name: str,
+    rules: Sequence[tuple[fleet.Matcher, enum.Enum]],
+    default: enum.Enum,
+) -> Source:
+    """The first matching rule of a list, else the default, else none."""
+    for position, (matcher, value) in enumerate(rules, start=1):
+        if _matches(matcher, asset):
+            return Source(value.value, "rule", name, position)
+    if default.value != "unknown":
+        return Source(default.value, "default")
+    return Source(default.value, "none")
+
+
+def _own_owner(
+    rules: fleet.FleetRules,
+    asset: fleet.AssetFacts,
+    override: fleet.AssetOverride | None,
+) -> Source:
+    """The asset's own owner (OS-D4) and what set it."""
+    if override and override.owner:
+        return Source(override.owner, "asset_override")
+    for position, rule in enumerate(rules.asset_ownership_rules, start=1):
+        if rule.domains is None and _ownership_owner([rule], asset):
+            return Source(
+                rule.owner,
+                "rule",
+                "asset_ownership_rules",
+                position,
+                rule.name,
+            )
+    return Source(fleet.UNKNOWN_OWNER, "none")
+
+
+def explain(rules: fleet.FleetRules, asset: fleet.AssetFacts) -> ContextSources:
+    """Says what sets an asset's own exposure, environment and owner.
+
+    The values are those `resolve` gives with no domain or ecosystem, so the
+    owner is the asset's own (OS-D4): its `asset_overrides` owner, else the
+    first `asset_ownership_rules` entry with no `domains`.
+
+    Args:
+        rules: The loaded fleet rules.
+        asset: What is known about the asset.
+
+    Returns:
+        Each field's value and source (OS-D20).
+    """
+    override = _override_for(rules, asset)
+    if override and override.exposure:
+        exposure = Source(override.exposure.value, "asset_override")
+    else:
+        exposure = _first_rule(
+            asset,
+            "exposure_rules",
+            [(r.matcher, r.exposure) for r in rules.exposure_rules],
+            rules.default_exposure,
+        )
+    if override and override.environment:
+        environment = Source(override.environment.value, "asset_override")
+    else:
+        environment = _first_rule(
+            asset,
+            "environment_rules",
+            [(r.matcher, r.environment) for r in rules.environment_rules],
+            rules.default_environment,
+        )
+    return ContextSources(
+        exposure, environment, _own_owner(rules, asset, override)
     )

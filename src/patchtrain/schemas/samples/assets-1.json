@@ -1,0 +1,57 @@
+{
+  "schema": "assets/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2026-12-25T03:19:25Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": {
+    "run_id": "run-1",
+    "rule_version": "0.1b",
+    "started_at": "2099-01-02T03:04:05Z"
+  },
+  "assets": [
+    {
+      "asset": {
+        "asset_id": "image:registry.example.test/team/app:1.4.2",
+        "name": "image:registry.example.test/team/app:1.4.2",
+        "type": "container",
+        "exposure": "internal",
+        "environment": "production",
+        "owner": "platform-team"
+      },
+      "open_findings": {
+        "ACT_NOW": 0,
+        "ACT_SOON": 5,
+        "UNSCORED": 0,
+        "TRACK": 0,
+        "DEFER": 0
+      },
+      "last_scan": {
+        "scan_id": "scan-d4a740cc1035",
+        "scanned_at": "2099-01-02T03:04:05Z"
+      },
+      "context": {
+        "exposure": {
+          "source": "default",
+          "rule": null,
+          "position": null,
+          "name": null
+        },
+        "environment": {
+          "source": "default",
+          "rule": null,
+          "position": null,
+          "name": null
+        },
+        "owner": {
+          "source": "rule",
+          "rule": "asset_ownership_rules",
+          "position": 2,
+          "name": "App image"
+        }
+      }
+    }
+  ]
+}
