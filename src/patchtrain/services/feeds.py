@@ -2016,7 +2016,7 @@ def _sync_single(
             raise MissingSnapshotError(
                 f"no {spec.name.value} snapshot; run sync-feeds online"
             )
-        content, changed = snapshots.read_snapshot(directory, snapshot), False
+        content, changed = _read(directory, snapshot), False
     else:
         try:
             content = _download_valid(spec, fetch)

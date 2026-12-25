@@ -1116,3 +1116,21 @@ def test_an_offline_sync_tries_nothing(db, monkeypatch):
     document, _ = _json(db, "sync-feeds", "--offline")
     assert document["last_sync_at"] == "2099-01-02T03:04:05Z"
     assert _feeds(document)["cisa_kev"]["latest_snapshot"]["age_hours"] == 2.0
+
+
+def test_a_missing_snapshot_file_offline_is_an_error_not_a_traceback(db):
+    folder = db.parent / (db.name + ".snapshots") / "cisa_kev"
+    (kev,) = list(folder.glob("cisa_kev-*.json"))
+    kev.rename(kev.with_suffix(".moved"))
+    result = _go(db, "sync-feeds", "--offline")
+    assert result.exit_code == 1
+    assert "Traceback" not in result.output
+    assert result.stderr.splitlines()[-1] == (
+        f"error: snapshot file for {kev.stem} is missing"
+    )
+    document, _ = _json(db, "sync-feeds", "--offline", exit_code=1)
+    _check(document, "feeds-1.schema.json")
+    assert (document["status"], document["error"]["code"]) == (
+        "error",
+        "FEED_INVALID",
+    )
