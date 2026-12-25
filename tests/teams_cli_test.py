@@ -91,6 +91,34 @@ def test_an_unregistered_owner_stops_the_run_with_its_location(paths):
     assert _run(path, "actions").exit_code == 1
 
 
+@pytest.mark.parametrize("dry_run", [[], ["--dry-run"]])
+def test_an_unregistered_owner_is_found_before_findings_or_feeds(
+    tmp_path, dry_run
+):
+    """An empty database, with no findings and no feeds, still reports it."""
+    small = tmp_path / "small.yaml"
+    small.write_text(
+        "teams:\n  - name: linux-platform\n    accepts: [os_package]\n"
+    )
+    assert _run(tmp_path / "empty.duckdb", "init-db").exit_code == 0
+    result = _run(
+        tmp_path / "empty.duckdb",
+        "evaluate",
+        *dry_run,
+        "--fleet-rules",
+        _RULES,
+        "--teams",
+        str(small),
+        "--format",
+        "json",
+    )
+    assert result.exit_code == 1
+    assert "asset_overrides.0.owner: owner 'override-team' is not a" in (
+        result.stderr
+    )
+    assert '"code": "SETTINGS_INVALID"' in result.stdout
+
+
 # --- teams -----------------------------------------------------------------
 
 _NOTE = (
