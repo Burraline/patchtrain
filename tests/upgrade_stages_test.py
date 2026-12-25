@@ -523,7 +523,7 @@ def test_accepting_restages_the_plan_and_records_the_decision():
 def test_the_brief_prints_the_stages_in_order_with_the_gate():
     plan = _document({"org.apache.tiles": upgrade_stages.Answer("the prompt")})
 
-    text = upgrade_plan.brief(plan).text
+    text = plan_doc.brief_body(plan)
 
     first = text.index("Stage 1")
     second = text.index("Stage 2")

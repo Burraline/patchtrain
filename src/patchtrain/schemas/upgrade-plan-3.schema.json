@@ -538,6 +538,13 @@
           "items": {
             "$ref": "#/$defs/asset_plan"
           }
+        },
+        "credits": {
+          "description": "The feed credits of the run, the same list report/1 gives (OS-D23); they must be shown with any output made from the plan. Added within upgrade-plan/3, so older files may lack it.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

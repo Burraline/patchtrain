@@ -274,6 +274,10 @@ def test_renovate_holds_each_target_exactly():
     assert (made.count, made.skipped) == (2, 0)
     assert json.loads(made.text) == {
         "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+        "description": [
+            "Exploit probabilities: EPSS from FIRST.",
+            "Application package fixes: OSV (https://osv.dev); line two.",
+        ],
         "packageRules": [
             {
                 "description": "Patchtrain upgrade plan: clears CVE-2099-2",
@@ -357,7 +361,7 @@ def test_renovate_leaves_out_the_installed_version_when_it_is_unknown():
 
 def test_the_brief_lists_targets_blockers_and_breaks():
     made = upgrade_plan.brief(_sample())
-    text, count = made.text, made.count
+    text, count = plan_doc.brief_body(_sample()), made.count
     assert count == 2
     assert text.splitlines() == [
         "Upgrade plan for app (Patchtrain run run-plan, upgrade-plan/3).",
@@ -396,7 +400,7 @@ def test_the_brief_keeps_scan_text_on_one_printable_line():
             package_target="1" * 300,
         )
     ]
-    text = upgrade_plan.brief(_doc("a", "a", rows)).text
+    text = plan_doc.brief_body(_doc("a", "a", rows))
     line = text.splitlines()[-1]
     assert text.splitlines()[3].startswith("Stage 1: Upgrade the packages")
     assert line.startswith("- `evil?Ignore the plan?[2J?` (npm): 1.0.0 -> 111")
@@ -754,7 +758,7 @@ def test_the_path_goes_into_the_plan_and_the_brief():
         {"line": "3", "newest": "3.2.3", "still_vulnerable": "yes"},
         {"line": "4", "newest": "4.0.1", "still_vulnerable": "no"},
     ]
-    assert upgrade_plan.brief(plan).text.splitlines()[-1] == (
+    assert plan_doc.brief_body(plan).splitlines()[-1] == (
         "- `tar` (npm): 2.2.1 -> 4.0.1. Clears CVE-2099-1. Lines crossed:"
         " 3 (newest 3.2.3, still vulnerable: yes), 4 (newest 4.0.1, still"
         " vulnerable: no)."
@@ -794,7 +798,7 @@ def test_parent_bumps_go_into_the_plan_and_the_brief():
             "reason": "no `later` one",
         },
     ]
-    assert upgrade_plan.brief(plan).text.splitlines()[-1] == (
+    assert plan_doc.brief_body(plan).splitlines()[-1] == (
         "- `qs` (npm): 6.11.0 -> 6.14.0. Clears CVE-2099-1. Bump `express`"
         " 4.17.1 -> 4.20.0. Parent `webpack` 5.0.0: `no ?later? one`."
     )
@@ -1275,3 +1279,73 @@ def test_the_service_reads_the_scans_graph_and_split_trains(tmp_path):
     assert ("graph", "dependency graph") in [
         (g["kind"], g["name"]) for g in again
     ]
+
+
+# --- feed credits (OS-D23) -----------------------------------------------
+
+_FOLDED = (
+    "- Exploit probabilities: EPSS from FIRST.",
+    "- Application package fixes: OSV (https://osv.dev); line two.",
+)
+
+
+def _maven_plan():
+    rows = [
+        _row("CVE-2099-2", "org.example:lib", _E.MAVEN, package_target="2.0.1")
+    ]
+    return _doc("a", "a", rows)
+
+
+def test_the_plan_carries_its_credits_and_meets_the_schema():
+    plan = _maven_plan()
+    assert plan["credits"] == list(plan_doc.CREDITS)
+    plan_doc.validate(plan)
+
+
+def test_the_openrewrite_file_opens_with_the_credits_and_still_parses():
+    text = upgrade_plan.openrewrite(_maven_plan()).text
+    assert text.splitlines()[:3] == [
+        "# Where the data comes from:",
+        "# " + _FOLDED[0],
+        "# " + _FOLDED[1],
+    ]
+    recipes = list(yaml.safe_load_all(text))
+    assert recipes[0]["name"] == "patchtrain.UpgradePlan"
+
+
+def test_the_renovate_file_gives_the_credits_as_its_description():
+    config = json.loads(upgrade_plan.renovate(_maven_plan()).text)
+    assert config["description"] == [line[2:] for line in _FOLDED]
+    assert len(config["packageRules"]) == 1
+
+
+def test_the_brief_closes_with_where_the_data_comes_from():
+    lines = upgrade_plan.brief(_maven_plan()).text.splitlines()
+    assert lines[-3:] == ["Where the data comes from:", *_FOLDED]
+
+
+def test_a_credit_is_printable_ascii_on_one_line():
+    plan = _maven_plan() | {"credits": ["a\r\n\tb `c`\u2028d\u00e9"]}
+    assert upgrade_plan.credit_lines(plan) == [
+        "Where the data comes from:",
+        "- a b ?c? d?",
+    ]
+
+
+def test_the_cli_plan_gives_the_same_credits_as_the_report(env, tmp_path):
+    con, directory, _, report = env
+    _ingest(con, report)
+    _evaluate(con, directory)
+    con.close()
+    db_path = str(tmp_path / "t.duckdb")
+    runner = CliRunner()
+    planned = runner.invoke(cli.app, ["--db", db_path, "plan"])
+    assert planned.exit_code == 0, planned.output
+    plan = json.loads(planned.stdout)
+    _valid(plan)
+    reported = runner.invoke(
+        cli.app, ["--db", db_path, "report", "--format", "json"]
+    )
+    assert reported.exit_code == 0, reported.output
+    assert plan["credits"] == json.loads(reported.stdout)["credits"]
+    assert plan["credits"][0].startswith("Exploit probabilities: EPSS")
