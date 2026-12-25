@@ -63,6 +63,9 @@ CODES: Final[dict[str, str]] = {
     "PATH_REFUSED": "A path is a symbolic link, not a regular file or folder, "
     "or does not exist.",
     "ROWS_REFUSED": "Warning: rows or results of a scan file were refused.",
+    "RULES_DIFFER_FROM_RUN": "Warning: the fleet rules given differ from the "
+    "latest run's, so the context shown is not the one its open findings were "
+    "decided with.",
     "SCAN_LOOKS_FILTERED": "Warning: findings are held for review because the "
     "report looks filtered.",
     "SCAN_NOT_NEWEST": "A filtered scan is older than one already stored for "

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/assets-1.schema.json",
+  "title": "Patchtrain asset list, assets/1",
+  "description": "Printed by context-coverage --assets --format json (spec rows OS-D19 to OS-D22). Every stored asset with its context from the fleet rules given, what set each part, its open findings by tier in the latest run, and its last scan. run is the latest run, or null when there is none. Names hosts, images and repositories: sensitive. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body"
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "assets/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "assets"
+      ],
+      "properties": {
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "asset",
+        "open_findings",
+        "last_scan",
+        "context"
+      ],
+      "properties": {
+        "asset": {
+          "description": "The asset object (OS-D4), with exposure, environment and owner from the fleet rules given.",
+          "$ref": "patchtrain-output-1.schema.json#/$defs/asset"
+        },
+        "open_findings": {
+          "description": "Open findings in the latest run, by tier; every tier is listed, 0 when none.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "patchtrain-output-1.schema.json#/$defs/tier"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "last_scan": {
+          "description": "The newest stored scan that named the asset, or null.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "scan_id",
+                "scanned_at"
+              ],
+              "properties": {
+                "scan_id": {
+                  "type": "string"
+                },
+                "scanned_at": {
+                  "description": "The scan time from the file, else when it was ingested.",
+                  "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+                }
+              }
+            }
+          ]
+        },
+        "context": {
+          "description": "What set each part of the asset's context (OS-D20).",
+          "type": "object",
+          "required": [
+            "exposure",
+            "environment",
+            "owner"
+          ],
+          "properties": {
+            "exposure": {
+              "$ref": "#/$defs/source"
+            },
+            "environment": {
+              "$ref": "#/$defs/source"
+            },
+            "owner": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source",
+        "rule",
+        "position",
+        "name"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "asset_override",
+            "rule",
+            "default",
+            "none"
+          ]
+        },
+        "rule": {
+          "description": "For source rule, the list the rule is in; else null.",
+          "enum": [
+            "exposure_rules",
+            "environment_rules",
+            "asset_ownership_rules",
+            null
+          ]
+        },
+        "position": {
+          "description": "For source rule, the rule's place in that list, counted from 1; else null.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "name": {
+          "description": "For an ownership rule, its name; else null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -73,6 +73,7 @@ _REGISTRY = referencing.Registry().with_resources(
             "exceptions-1.schema.json",
             "coverage-review-1.schema.json",
             "context-coverage-1.schema.json",
+            "assets-1.schema.json",
             "upgrade-plan-3.schema.json",
         ),
     )
@@ -90,6 +91,7 @@ _SAMPLES = [
     "exceptions-1",
     "coverage-review-1",
     "context-coverage-1",
+    "assets-1",
     "upgrade-plan-3",
 ]
 
@@ -698,3 +700,126 @@ def test_report_1_takes_the_path_words_the_report_writes(still):
     sample["findings"][0]["upgrade_path"][0]["still_vulnerable"] = True
     with pytest.raises(jsonschema.ValidationError):
         _check(sample, "report-1.schema.json")
+
+
+# --- assets/1 (OS-D19 to OS-D22) ----------------------------------------------
+
+_DEFAULT = {"source": "default", "rule": None, "position": None, "name": None}
+
+
+def test_the_asset_list_gives_each_asset_its_context_and_counts(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    report_doc, _ = _json(db, "report")
+    document, _ = _json(db, "context-coverage", "--assets", *_rules(db))
+    _check(document, "assets-1.schema.json")
+    assert document["schema"] == "assets/1"
+    assert document["run"]["run_id"] == "run-1"
+    assert document["warnings"] == []
+    [entry] = document["assets"]
+    assert entry["asset"] == _asset("internal", "production", "platform-team")
+    assert entry["context"] == {
+        "exposure": _DEFAULT,
+        "environment": _DEFAULT,
+        # The first rule is limited to some domains, so the asset's own
+        # owner is the second (OS-D4).
+        "owner": {
+            "source": "rule",
+            "rule": "asset_ownership_rules",
+            "position": 2,
+            "name": "App image",
+        },
+    }
+    tiers = {}
+    for finding in report_doc["findings"]:
+        tiers[finding["tier"]] = tiers.get(finding["tier"], 0) + 1
+    assert entry["open_findings"] == {
+        tier: tiers.get(tier, 0)
+        for tier in ("ACT_NOW", "ACT_SOON", "UNSCORED", "TRACK", "DEFER")
+    }
+    assert entry["last_scan"]["scan_id"] == report_doc["run"]["scan_ids"][0]
+
+
+def test_rules_unlike_the_runs_give_a_warning(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    other = db.parent / "other.yaml"
+    other.write_text(
+        "exposure_rules:\n"
+        "  - hostname_regex: '^nothing$'\n"
+        "    exposure: internal\n"
+        "  - application: registry.example.test/team/app\n"
+        "    exposure: internet\n",
+        encoding="utf-8",
+    )
+    document, _ = _json(
+        db, "context-coverage", "--assets", "--fleet-rules", str(other)
+    )
+    _check(document, "assets-1.schema.json")
+    assert [w["code"] for w in document["warnings"]] == [
+        "RULES_DIFFER_FROM_RUN"
+    ]
+    [entry] = document["assets"]
+    assert entry["asset"] == _asset("internet", "unknown", "unknown")
+    assert entry["context"]["exposure"] == {
+        "source": "rule",
+        "rule": "exposure_rules",
+        "position": 2,
+        "name": None,
+    }
+    assert entry["context"]["environment"]["source"] == "none"
+    assert entry["context"]["owner"]["source"] == "none"
+
+
+def test_with_no_run_and_no_rules_every_count_is_zero(db):
+    _go(db, "ingest", _RHEL)
+    document, _ = _json(db, "context-coverage", "--assets")
+    _check(document, "assets-1.schema.json")
+    assert document["run"] is None
+    assert [w["code"] for w in document["warnings"]] == ["NO_FLEET_RULES"]
+    [entry] = document["assets"]
+    assert set(entry["open_findings"].values()) == {0}
+    assert entry["asset"] == _asset()
+
+
+def test_the_asset_table_shows_where_each_value_came_from(db):
+    _go(db, "ingest", _RHEL)
+    _go(db, "evaluate", *_rules(db))
+    result = _go(db, "context-coverage", "--assets", *_rules(db))
+    assert result.exit_code == 0
+    lines = result.stdout.splitlines()
+    assert lines[0] == "Assets: 1."
+    assert lines[2].split() == [
+        "ASSET",
+        "TYPE",
+        "EXPOSURE",
+        "ENVIRONMENT",
+        "OWNER",
+        "ACT_NOW",
+        "ACT_SOON",
+        "UNSCORED",
+        "TRACK",
+        "DEFER",
+        "LAST",
+        "SCAN",
+    ]
+    assert "internal (default)" in lines[3]
+    assert "production (default)" in lines[3]
+    assert "platform-team (rule 2)" in lines[3]
+
+
+def test_a_bad_rules_file_gives_the_assets_error_document(db):
+    bad = db.parent / "bad.yaml"
+    bad.write_text("exposure_rules: 7\n", encoding="utf-8")
+    document, _ = _json(
+        db,
+        "context-coverage",
+        "--assets",
+        "--fleet-rules",
+        str(bad),
+        exit_code=1,
+    )
+    _check(document, "assets-1.schema.json")
+    assert document["schema"] == "assets/1"
+    assert document["status"] == "error"
+    assert document["error"]["code"] == "SETTINGS_INVALID"

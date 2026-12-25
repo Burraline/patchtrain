@@ -293,6 +293,7 @@
         "PLAN_INPUTS_MISSING",
         "PATH_REFUSED",
         "ROWS_REFUSED",
+        "RULES_DIFFER_FROM_RUN",
         "SCAN_LOOKS_FILTERED",
         "SCAN_NOT_NEWEST",
         "SCAN_OUT_OF_ORDER",

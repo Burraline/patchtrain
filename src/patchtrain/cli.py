@@ -29,6 +29,7 @@ from patchtrain.domain import enums
 from patchtrain.domain import records
 from patchtrain.domain import text as domain_text
 from patchtrain.services import admin
+from patchtrain.services import asset_list
 from patchtrain.services import context_coverage
 from patchtrain.services import coverage_review as review_service
 from patchtrain.services import database
@@ -147,6 +148,7 @@ _DOCUMENTS = {
     "exception list": "exceptions/1",
     "coverage-review": "coverage-review/1",
     "context-coverage": "context-coverage/1",
+    "context-coverage --assets": asset_list.SCHEMA,
     "plan": "upgrade-plan/3",
     "ingest": run_documents.INGEST,
     "evaluate": run_documents.EVALUATION,
@@ -382,6 +384,8 @@ def _fail(error: errors.UserError) -> typer.Exit:
         or (ctx.command.name == "plan" and ctx.params.get("output") is None)
     ):
         name = ctx.command_path.partition(" ")[2]
+        if name == "context-coverage" and ctx.params.get("assets"):
+            name = "context-coverage --assets"
         schema = (
             _USAGE_DOCUMENT if usage else _DOCUMENTS.get(name, _USAGE_DOCUMENT)
         )
@@ -2082,17 +2086,35 @@ def context_coverage_command(
         help="domains.yaml adding remediation domains and the rules that "
         "place findings in them (after the shipped ones).",
     ),
+    assets: bool = typer.Option(
+        False,
+        "--assets",
+        help="List every asset with its context, what set it, its open"
+        " findings by tier and its last scan. Names hosts: sensitive.",
+    ),
 ) -> None:
     """Shows how much of the fleet the fleet rules give a context to."""
     try:
         table = _table(_load_domains(domains))
+        loaded = (
+            fleet_rules_service.load(fleet_rules, table)
+            if fleet_rules
+            else None
+        )
+        rules = loaded.rules if loaded else None
         with database.connection(_settings(ctx).db, readonly=True) as con:
-            data = context_coverage.build(
-                con, context_coverage.load_rules(fleet_rules, table), table
-            )
+            if assets:
+                listed = asset_list.build(
+                    con, rules, loaded.file_hash if loaded else None
+                )
+            else:
+                data = context_coverage.build(con, rules, table)
     except errors.UserError as error:
         raise _fail(error) from error
-    typer.echo(context_coverage.render(data, report_format))
+    if assets:
+        typer.echo(asset_list.render(listed, report_format))
+    else:
+        typer.echo(context_coverage.render(data, report_format))
 
 
 @app.command("plan")
