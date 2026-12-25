@@ -823,3 +823,27 @@ def test_a_bad_rules_file_gives_the_assets_error_document(db):
     assert document["schema"] == "assets/1"
     assert document["status"] == "error"
     assert document["error"]["code"] == "SETTINGS_INVALID"
+
+
+def test_a_long_environment_keeps_the_asset_table_aligned(db):
+    rules = db.parent / "long.yaml"
+    rules.write_text(
+        "defaults:\n"
+        "  exposure: internal\n"
+        "environment_rules:\n"
+        "  - hostname_regex: '^nothing$'\n"
+        "    environment: production\n"
+        "  - application: registry.example.test/team/app\n"
+        "    environment: non-production\n",
+        encoding="utf-8",
+    )
+    _go(db, "ingest", _RHEL)
+    result = _go(
+        db, "context-coverage", "--assets", "--fleet-rules", str(rules)
+    )
+    header, row = result.stdout.splitlines()[2:4]
+    assert "non-production (rule 2)" in row
+    # Each column starts where its heading does.
+    assert row.index("non-production (rule 2)") == header.index("ENVIRONMENT")
+    assert row.index("unknown") == header.index("OWNER")
+    assert row.index("2099-01-02T03:04:05Z") == header.index("LAST SCAN")
