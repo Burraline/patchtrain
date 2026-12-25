@@ -4,9 +4,11 @@ Every host name and address is synthetic (`example.test`, RFC 5737).
 """
 
 import datetime
+import json
 
 import feed_fakes
 import pytest
+import run_documents_test as documents
 from typer import testing
 
 from patchtrain import cli
@@ -704,3 +706,45 @@ def test_unmerge_command_refuses_what_is_not_merged(env):
         assert _pointer(con, _LEGACY) == _CANON  # Nothing was undone.
     finally:
         con.close()
+
+
+def test_unmerge_json_prints_change_1(env):
+    con, _, tmp_path = env
+    _legacy_then_pair(con, tmp_path)
+    con.close()
+    result = _unmerge(
+        tmp_path,
+        _LEGACY,
+        "--reason",
+        "dhcp churn",
+        "--actor",
+        "kim",
+        "--format",
+        "json",
+    )
+    assert result.exit_code == 0, result.output
+    document = json.loads(result.stdout)
+    documents.check_change(document)
+    assert document["changed"] == [{"kind": "asset", "id": _LEGACY}]
+    assert (document["action"], document["actor"], document["reason"]) == (
+        "unmerge",
+        "kim",
+        "dhcp churn",
+    )
+    assert document["unmerge"] == {
+        "asset_id": _LEGACY,
+        "merged_into": _CANON,
+        "findings_unmerged": 1,
+    }
+
+
+def test_a_failed_unmerge_prints_the_change_1_error_document(env):
+    con, _, tmp_path = env
+    con.close()
+    result = _unmerge(
+        tmp_path, _LEGACY, "--reason", "r", "--actor", "kim", "--format", "json"
+    )
+    assert result.exit_code == 1
+    document = json.loads(result.stdout)
+    documents.check_change(document)
+    assert document["error"]["code"] == "ASSET_NOT_MERGED"

@@ -111,7 +111,15 @@ class _Defaults(_Model):
 class _Policy(_Model):
     """The `policy:` section."""
 
-    epss_hysteresis: float = fleet.DEFAULT_EPSS_HYSTERESIS
+    # The limits are checked below, with the loader's own message; they are
+    # also given here so the settings schema carries them (OS-D31).
+    epss_hysteresis: float = pydantic.Field(
+        default=fleet.DEFAULT_EPSS_HYSTERESIS,
+        json_schema_extra={
+            "minimum": 0,
+            "maximum": fleet.MAX_EPSS_HYSTERESIS,
+        },
+    )
 
     @pydantic.field_validator("epss_hysteresis", mode="before")
     @classmethod

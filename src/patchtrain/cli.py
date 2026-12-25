@@ -30,6 +30,7 @@ from patchtrain.domain import records
 from patchtrain.domain import text as domain_text
 from patchtrain.services import admin
 from patchtrain.services import asset_list
+from patchtrain.services import changes
 from patchtrain.services import context_coverage
 from patchtrain.services import coverage_review as review_service
 from patchtrain.services import database
@@ -153,6 +154,11 @@ _DOCUMENTS = {
     "ingest": run_documents.INGEST,
     "evaluate": run_documents.EVALUATION,
     "run": run_documents.EVALUATION,
+    "close": changes.SCHEMA,
+    "unmerge": changes.SCHEMA,
+    "exception add": changes.SCHEMA,
+    "exception revoke": changes.SCHEMA,
+    "snapshots prune": changes.SCHEMA,
 }
 """The document each command with `--format json` gives (OS-D13)."""
 
@@ -1182,19 +1188,36 @@ def close(
     actor: str = typer.Option(
         "", "--actor", help="Who is closing it. Default: the current user."
     ),
+    output_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (change/1).",
+    ),
 ) -> None:
     """Closes a finding by hand and records who and why."""
+    now = _now()
     try:
         with database.connection(_settings(ctx).db) as con:
-            review_service.close_finding(
+            closed = review_service.close_finding(
                 con,
                 finding_id,
                 actor=actor or _current_user(),
                 reason=reason,
-                now=_now(),
+                now=now,
             )
     except errors.UserError as error:
         raise _fail(error) from error
+    if output_format == report_service.ReportFormat.JSON:
+        typer.echo(
+            changes.document(
+                changes.Action.CLOSE,
+                [changes.Changed(changes.Kind.FINDING, str(closed.finding_id))],
+                actor=closed.actor,
+                reason=closed.reason,
+                now=now,
+            )
+        )
+        return
     typer.echo(f"Closed {finding_id}.")
 
 
@@ -1208,16 +1231,25 @@ def unmerge(
     actor: str = typer.Option(
         "", "--actor", help="Who undoes it. Default: the current user."
     ),
+    output_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (change/1).",
+    ),
 ) -> None:
     """Undoes one asset merge. The asset and its findings stand alone again."""
+    now = _now()
     try:
         who = actor or _current_user()
         with database.connection(_settings(ctx).db) as con:
             undone = merge_service.undo_merge(
-                con, legacy_id, actor=who, reason=reason, now=_now()
+                con, legacy_id, actor=who, reason=reason, now=now
             )
     except errors.UserError as error:
         raise _fail(error) from error
+    if output_format == report_service.ReportFormat.JSON:
+        typer.echo(_unmerge_document(undone, now))
+        return
     legacy = report_service.clean_text(undone.legacy_id, _MERGE_ID_WIDTH)
     canonical = report_service.clean_text(undone.canonical_id, _MERGE_ID_WIDTH)
     findings = domain_text.plural(undone.findings_unmerged, "finding")
@@ -1227,6 +1259,34 @@ def unmerge(
         f"Reason: {report_service.clean_text(reason, _UNMERGE_TEXT_WIDTH)}."
     )
     typer.echo("Run evaluate again: the report shows the change after it.")
+
+
+def _unmerge_document(
+    undone: merge_service.UndoneMerge, now: datetime.datetime
+) -> str:
+    """The `change/1` document of an unmerge (OS-D24).
+
+    Args:
+        undone: What the unmerge reversed.
+        now: The time of the unmerge.
+
+    Returns:
+        The JSON text.
+    """
+    return changes.document(
+        changes.Action.UNMERGE,
+        [changes.Changed(changes.Kind.ASSET, undone.legacy_id)],
+        actor=undone.actor,
+        reason=undone.reason,
+        now=now,
+        extra={
+            "unmerge": {
+                "asset_id": undone.legacy_id,
+                "merged_into": undone.canonical_id,
+                "findings_unmerged": undone.findings_unmerged,
+            }
+        },
+    )
 
 
 exception_app = typer.Typer(
@@ -1274,8 +1334,14 @@ def exception_add(
         help="Narrow an advisory_owner or advisory_cluster exception to a "
         "package.",
     ),
+    output_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (change/1).",
+    ),
 ) -> None:
     """Adds an exception. It applies at the next evaluate."""
+    now = _now()
     try:
         with database.connection(_settings(ctx).db) as con:
             exc = exception_service.add_exception(
@@ -1288,10 +1354,21 @@ def exception_add(
                 expires=expires,
                 advisory=advisory,
                 package=package,
-                now=_now(),
+                now=now,
             )
     except errors.UserError as error:
         raise _fail(error) from error
+    if output_format == report_service.ReportFormat.JSON:
+        typer.echo(
+            _exception_document(
+                changes.Action.EXCEPTION_ADD,
+                exc,
+                exc.approved_by,
+                exc.reason,
+                now,
+            )
+        )
+        return
     expiry = exc.expires_at.isoformat() if exc.expires_at else "never"
     typer.echo(f"Added {exc.exception_id} (expires {expiry}).")
 
@@ -1306,20 +1383,70 @@ def exception_revoke(
         "--revoked-by",
         help="Who revokes it (audit text). Default: the current user.",
     ),
+    output_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (change/1).",
+    ),
 ) -> None:
     """Revokes an exception. It stops applying at the next evaluate."""
+    now = _now()
     try:
         with database.connection(_settings(ctx).db) as con:
-            exception_service.revoke_exception(
+            revoked = exception_service.revoke_exception(
                 con,
                 exception_id,
                 revoked_by=revoked_by or _current_user(),
                 reason=reason,
-                now=_now(),
+                now=now,
             )
     except errors.UserError as error:
         raise _fail(error) from error
+    if output_format == report_service.ReportFormat.JSON:
+        typer.echo(
+            _exception_document(
+                changes.Action.EXCEPTION_REVOKE,
+                revoked.exception,
+                revoked.revoked_by,
+                revoked.reason,
+                now,
+            )
+        )
+        return
     typer.echo("Revoked.")
+
+
+def _exception_document(
+    action: changes.Action,
+    exc: records.ExceptionRecord,
+    actor: str,
+    reason: str,
+    now: datetime.datetime,
+) -> str:
+    """The `change/1` document of an exception add or revoke (OS-D24).
+
+    Args:
+        action: Add or revoke.
+        exc: The exception, as it is after the change.
+        actor: Who approved or revoked it, as stored.
+        reason: Why, as stored (for a revoke, the revoke's reason).
+        now: The time of the change, at which its status is judged.
+
+    Returns:
+        The JSON text, with the exception as `exceptions/1` writes it.
+    """
+    return changes.document(
+        action,
+        [changes.Changed(changes.Kind.EXCEPTION, exc.exception_id)],
+        actor=actor,
+        reason=reason,
+        now=now,
+        extra={
+            "exception": exception_service.entry(
+                exc, exception_service.status_at(exc, now)
+            )
+        },
+    )
 
 
 @exception_app.command("list")
@@ -1801,6 +1928,11 @@ def snapshots_prune(
     dry_run: bool = typer.Option(
         False, "--dry-run", help="Show what would be removed; remove nothing."
     ),
+    output_format: report_service.ReportFormat = typer.Option(
+        report_service.ReportFormat.TABLE,
+        "--format",
+        help="table (text) or json (change/1).",
+    ),
 ) -> None:
     """Removes old feed snapshots, keeping the newest and any a run names."""
     path = _settings(ctx).db
@@ -1814,6 +1946,9 @@ def snapshots_prune(
             )
     except errors.UserError as error:
         raise _fail(error) from error
+    if output_format == report_service.ReportFormat.JSON:
+        typer.echo(changes.prune_document(result, _now()))
+        return
     typer.echo(snapshot_prune.render(result))
 
 

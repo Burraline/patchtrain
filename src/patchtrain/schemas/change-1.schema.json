@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/change-1.schema.json",
+  "title": "Patchtrain change, change/1",
+  "description": "Printed with --format json by close, unmerge, exception add, exception revoke and snapshots prune (spec rows OS-D24 and OS-D25): what the command changed, or with dry_run what it would change, who and why. run is always null. Names finding, asset, exception and snapshot IDs, and an unmerged asset ID can be a host name or address. When status is error, the body is absent.",
+  "allOf": [
+    {
+      "$ref": "patchtrain-output-1.schema.json#/$defs/start"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/body"
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "change/1"
+    }
+  },
+  "$defs": {
+    "body": {
+      "type": "object",
+      "required": [
+        "action",
+        "dry_run",
+        "changed",
+        "actor",
+        "reason",
+        "changed_at"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "close",
+            "unmerge",
+            "exception_add",
+            "exception_revoke",
+            "snapshots_prune"
+          ]
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "True when nothing was changed: only snapshots prune --dry-run."
+        },
+        "changed": {
+          "description": "Each record changed, or that a dry run would change.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "finding",
+                  "asset",
+                  "exception",
+                  "feed_snapshot"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "actor": {
+          "description": "Who made the change, as stored (audit text, not authentication). null for snapshots prune, which records none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "description": "Why, as stored; for a revoke, the revoke's reason. null for snapshots prune.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "changed_at": {
+          "$ref": "patchtrain-output-1.schema.json#/$defs/time"
+        },
+        "exception": {
+          "description": "exception_add and exception_revoke only: the exception as exceptions/1 writes it, with its status at changed_at.",
+          "$ref": "exceptions-1.schema.json#/$defs/body/properties/exceptions/items"
+        },
+        "unmerge": {
+          "description": "unmerge only.",
+          "type": "object",
+          "required": [
+            "asset_id",
+            "merged_into",
+            "findings_unmerged"
+          ],
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "merged_into": {
+              "type": "string"
+            },
+            "findings_unmerged": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "prune": {
+          "description": "snapshots_prune only.",
+          "type": "object",
+          "required": [
+            "keep",
+            "feeds",
+            "missing_files",
+            "redhat_files"
+          ],
+          "properties": {
+            "keep": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "feeds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "feed",
+                  "kept",
+                  "kept_for_runs",
+                  "removed",
+                  "freed_bytes"
+                ],
+                "properties": {
+                  "feed": {
+                    "type": "string"
+                  },
+                  "kept": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kept_for_runs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "removed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "freed_bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "missing_files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "redhat_files": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "exception_add",
+                  "exception_revoke"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exception"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "unmerge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unmerge"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "snapshots_prune"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "prune"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "not": {
+                  "const": "snapshots_prune"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "dry_run": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

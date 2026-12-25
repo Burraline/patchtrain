@@ -1,0 +1,21 @@
+{
+  "schema": "change/1",
+  "standard": "patchtrain-output/1",
+  "core_version": "1.0.0.dev0",
+  "generated_at": "2099-01-02T03:04:05Z",
+  "status": "ok",
+  "warnings": [],
+  "error": null,
+  "run": null,
+  "action": "close",
+  "dry_run": false,
+  "changed": [
+    {
+      "kind": "finding",
+      "id": "00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "actor": "analyst",
+  "reason": "The host was decommissioned.",
+  "changed_at": "2099-01-02T03:04:05Z"
+}

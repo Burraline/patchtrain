@@ -99,3 +99,12 @@ def test_the_writer_puts_each_file_in_the_folder(tmp_path):
     assert written[1].read_text(encoding="utf-8") == settings_schemas.text(
         "settings-teams-1"
     )
+
+
+def test_the_epss_hysteresis_limits_are_in_the_schema():
+    validator = jsonschema.Draft202012Validator(
+        _shipped("settings-fleet-rules-1")
+    )
+    assert validator.is_valid({"policy": {"epss_hysteresis": 0.05}})
+    assert not validator.is_valid({"policy": {"epss_hysteresis": 0.5}})
+    assert not validator.is_valid({"policy": {"epss_hysteresis": -0.01}})

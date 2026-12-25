@@ -6,9 +6,11 @@ Everything the CLI passes in is untrusted text. It is checked here, before
 anything is stored, and error messages never repeat it.
 """
 
+import dataclasses
 import datetime
 import re
 import uuid
+from typing import Any, NamedTuple
 
 import duckdb
 
@@ -228,6 +230,20 @@ def add_exception(
     return exc
 
 
+class Revoked(NamedTuple):
+    """A revoked exception and the audit text stored with the revoke.
+
+    Attributes:
+        exception: The exception, with its `revoked_at` set.
+        revoked_by: Who revoked it, as stored.
+        reason: Why, as stored.
+    """
+
+    exception: records.ExceptionRecord
+    revoked_by: str
+    reason: str
+
+
 def revoke_exception(
     con: duckdb.DuckDBPyConnection,
     exception_id: str,
@@ -235,7 +251,7 @@ def revoke_exception(
     revoked_by: str,
     reason: str,
     now: datetime.datetime,
-) -> None:
+) -> Revoked:
     """Revokes an exception; it stops applying at the next evaluate.
 
     Args:
@@ -244,6 +260,9 @@ def revoke_exception(
         revoked_by: Who revokes it. Audit text, not authentication.
         reason: Why. Required.
         now: The time of the change.
+
+    Returns:
+        The exception as revoked, and the name and reason stored.
 
     Raises:
         UserError: No such exception, it is already revoked, or the reason
@@ -268,6 +287,7 @@ def revoke_exception(
         revoked_by=who,
         reason=reason_text,
     )
+    return Revoked(dataclasses.replace(exc, revoked_at=now), who, reason_text)
 
 
 def list_exceptions(
@@ -283,6 +303,50 @@ def list_exceptions(
         Each exception with its status, oldest first.
     """
     return [(e, policy.status(e, now)) for e in store.all_exceptions(con)]
+
+
+def status_at(
+    e: records.ExceptionRecord, now: datetime.datetime
+) -> enums.ExceptionStatus:
+    """An exception's status at a time.
+
+    Args:
+        e: The exception.
+        now: The time.
+
+    Returns:
+        Active, future, expired or revoked.
+    """
+    return policy.status(e, now)
+
+
+def entry(
+    e: records.ExceptionRecord, state: enums.ExceptionStatus
+) -> dict[str, Any]:
+    """One exception as `exceptions/1` and `change/1` write it.
+
+    Args:
+        e: The exception.
+        state: Its status at the time of the document.
+
+    Returns:
+        The JSON object.
+    """
+    return {
+        "exception_id": e.exception_id,
+        "status": state.value,
+        "type": e.exception_type.value,
+        "scope": e.scope_type.value,
+        "finding_id": str(e.finding_id) if e.finding_id else None,
+        "advisory": e.advisory_id,
+        "package": e.package_name,
+        "target": e.scope_target,
+        "approved_by": e.approved_by,
+        "reason": e.reason,
+        "created_at": output.utc(e.created_at),
+        "expires_at": output.utc(e.expires_at) if e.expires_at else None,
+        "revoked_at": output.utc(e.revoked_at) if e.revoked_at else None,
+    }
 
 
 def render_list(
@@ -304,32 +368,7 @@ def render_list(
         return report.run_document(
             "exceptions/1",
             None,
-            {
-                "exceptions": [
-                    {
-                        "exception_id": e.exception_id,
-                        "status": state.value,
-                        "type": e.exception_type.value,
-                        "scope": e.scope_type.value,
-                        "finding_id": str(e.finding_id)
-                        if e.finding_id
-                        else None,
-                        "advisory": e.advisory_id,
-                        "package": e.package_name,
-                        "target": e.scope_target,
-                        "approved_by": e.approved_by,
-                        "reason": e.reason,
-                        "created_at": output.utc(e.created_at),
-                        "expires_at": output.utc(e.expires_at)
-                        if e.expires_at
-                        else None,
-                        "revoked_at": output.utc(e.revoked_at)
-                        if e.revoked_at
-                        else None,
-                    }
-                    for e, state in rows
-                ]
-            },
+            {"exceptions": [entry(e, state) for e, state in rows]},
             now=now,
         )
     header = (
