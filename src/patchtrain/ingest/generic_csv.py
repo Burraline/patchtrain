@@ -1148,3 +1148,7 @@ def parse(
         deployed=tuple(sorted(reading.deployed)),
         ignored_sources=reading.ignored,
     )
+
+
+SettingsModel = _Document
+"""The model that checks a CSV column mapping; its schema ships (OS-D31)."""

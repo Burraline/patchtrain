@@ -522,3 +522,7 @@ def render(
     if not data.current:
         out += ["", _STALE]
     return "\n".join(out)
+
+
+SettingsModel = _Document
+"""The model that checks `teams.yaml`; its JSON Schema ships (OS-D31)."""

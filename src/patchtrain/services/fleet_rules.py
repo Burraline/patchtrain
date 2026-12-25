@@ -677,3 +677,7 @@ def load(
             f"cannot read fleet rules file {os.fspath(path)}"
         ) from error
     return parse(data, table)
+
+
+SettingsModel = _Document
+"""The model that checks `fleet_rules.yaml`; its JSON Schema ships (OS-D31)."""

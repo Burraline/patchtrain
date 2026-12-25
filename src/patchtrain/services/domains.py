@@ -333,3 +333,7 @@ def load(path: pathlib.Path) -> LoadedDomains:
             f"cannot read domains file {os.fspath(path)}"
         ) from error
     return parse(data)
+
+
+SettingsModel = _Document
+"""The model that checks `domains.yaml`; its JSON Schema ships (OS-D31)."""

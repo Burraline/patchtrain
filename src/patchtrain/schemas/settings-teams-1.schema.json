@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Burraline/patchtrain/schemas/settings-teams-1.schema.json",
+  "$defs": {
+    "Team": {
+      "additionalProperties": false,
+      "description": "One `teams` entry.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "accepts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Accepts",
+          "type": "array"
+        },
+        "destination": {
+          "default": "csv_export",
+          "title": "Destination",
+          "type": "string"
+        },
+        "output_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Dir"
+        }
+      },
+      "required": [
+        "name",
+        "accepts"
+      ],
+      "title": "Team",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The shape of teams.yaml, read by evaluate, run and teams (--teams). Some checks cannot be written in a schema, such as a regular expression's syntax, a CIDR block, a domain name a domains file adds, or that a rule has exactly one matcher: Patchtrain's own reading of the file is the final check.",
+  "properties": {
+    "teams": {
+      "items": {
+        "$ref": "#/$defs/Team"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Teams",
+      "type": "array"
+    }
+  },
+  "required": [
+    "teams"
+  ],
+  "title": "Patchtrain settings: teams.yaml",
+  "type": "object"
+}
