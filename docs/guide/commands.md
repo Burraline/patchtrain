@@ -4,7 +4,7 @@ Every command, grouped by what it is for. `patchtrain COMMAND --help` is the aut
 
 Global option: `--db PATH` (or `PATCHTRAIN_DB`) chooses the database file. It goes before the command: `patchtrain --db PATH report`. Default: `patchtrain.duckdb` in the working folder.
 
-Commands that read the database and print a result accept `--format table|json` (default `table`). `actions`, `teams`, `priority-vs-source` and `context-coverage` print counts only, never a scanner host name or address (the JSON of `actions` also lists the finding IDs of each change, as `export` gives them). `report`, `coverage-review` and `export` list individual findings, and `context-coverage --assets` lists every asset by name, so treat their output as sensitive.
+Commands that read the database and print a result accept `--format table|json` (default `table`), and so do the commands that change data: `close`, `unmerge`, `exception add`, `exception revoke` and `snapshots prune` print `change/1` with `--format json`. `actions`, `teams`, `priority-vs-source` and `context-coverage` print counts only, never a scanner host name or address (the JSON of `actions` also lists the finding IDs of each change, as `export` gives them). `report`, `coverage-review` and `export` list individual findings, and `context-coverage --assets` lists every asset by name, so treat their output as sensitive.
 
 ## Bring data in
 
@@ -22,7 +22,7 @@ See [Scan files](scan-files.md) for the adapters and [Getting started](getting-s
 | :--- | :--- | :--- |
 | `evaluate` | Prioritizes the stored findings with the feed snapshots and stores the run. | `--fleet-rules FILE`, `--teams FILE`, `--domains FILE`, `--dry-run` (write nothing), `--operating-system FAMILY` (as for `sync-feeds`; an OS-package finding of another family is `UNKNOWN`, "OS family not enabled", and is still ranked), `--format table\|json` (`json` prints `evaluation/1`: counts and what changed since the run before) |
 | `priority` | Shows the tier and rule for one hypothetical finding. Writes nothing. | `--kev/--no-kev`, `--epss 0..1`, `--cvss N`, `--exposure internet\|internal\|unknown`, `--environment production\|non-production\|unknown` |
-| `exception add\|revoke\|list` | Adds, revokes or lists human exceptions. They apply at the next `evaluate`. | `add SCOPE TARGET TYPE --reason TEXT --expires DATE [--advisory CVE] [--package NAME] [--approved-by NAME]`; `revoke ID --reason TEXT [--revoked-by NAME]`; `list [--format]` |
+| `exception add\|revoke\|list` | Adds, revokes or lists human exceptions. They apply at the next `evaluate`. | `add SCOPE TARGET TYPE --reason TEXT --expires DATE [--advisory CVE] [--package NAME] [--approved-by NAME] [--format]`; `revoke ID --reason TEXT [--revoked-by NAME] [--format]`; `list [--format]` |
 
 `evaluate` with no `--fleet-rules` treats every asset as unknown. On a database where nothing was ever ingested it says to ingest a scan first and exits 1. When every stored finding is fixed (a clean fleet) it exits 0 and writes an empty run, and the reports read it as no findings.
 
@@ -54,9 +54,9 @@ The `COMPENSATING_CONTROL` queue view also holds findings that require a control
 | Command | Does | Options |
 | :--- | :--- | :--- |
 | `coverage-review` | Lists findings that need review or have not been seen for a while. | `--stale-days N` (default 30), `--format` |
-| `close FINDING_ID` | Closes a finding by hand and records who and why. | `--reason TEXT` (required), `--actor NAME` |
-| `unmerge LEGACY_ID` | Undoes one asset merge, for example `ip:192.0.2.30`, and records who, why and when. Later scans do not merge the same pair again. Run `evaluate` after it. | `--reason TEXT` (required), `--actor NAME` |
-| `snapshots prune` | Removes old feed snapshots. Keeps the newest N of each feed and every snapshot a stored `evaluate` run names, and prints the removed snapshot IDs and the space freed. A removed Ubuntu snapshot's extract goes with it. Nothing is removed unless this is run. | `--keep N` (default 3), `--dry-run` |
+| `close FINDING_ID` | Closes a finding by hand and records who and why. | `--reason TEXT` (required), `--actor NAME`, `--format` |
+| `unmerge LEGACY_ID` | Undoes one asset merge, for example `ip:192.0.2.30`, and records who, why and when. Later scans do not merge the same pair again. Run `evaluate` after it. | `--reason TEXT` (required), `--actor NAME`, `--format` |
+| `snapshots prune` | Removes old feed snapshots. Keeps the newest N of each feed and every snapshot a stored `evaluate` run names, and prints the removed snapshot IDs and the space freed. A removed Ubuntu snapshot's extract goes with it. Nothing is removed unless this is run. | `--keep N` (default 3), `--dry-run`, `--format` |
 | `init-db` | Creates the database or applies pending upgrades. | |
 | `version` | Prints the version. | |
 

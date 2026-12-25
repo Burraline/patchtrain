@@ -75,6 +75,7 @@ _REGISTRY = referencing.Registry().with_resources(
             "context-coverage-1.schema.json",
             "assets-1.schema.json",
             "upgrade-plan-3.schema.json",
+            "change-1.schema.json",
         ),
     )
 )
@@ -93,6 +94,7 @@ _SAMPLES = [
     "context-coverage-1",
     "assets-1",
     "upgrade-plan-3",
+    "change-1",
 ]
 
 
@@ -847,3 +849,175 @@ def test_a_long_environment_keeps_the_asset_table_aligned(db):
     assert row.index("non-production (rule 2)") == header.index("ENVIRONMENT")
     assert row.index("unknown") == header.index("OWNER")
     assert row.index("2099-01-02T03:04:05Z") == header.index("LAST SCAN")
+
+
+# --- change/1 (OS-D24) ---------------------------------------------------
+
+
+def check_change(document):
+    """Checks a `change/1` document against its schema."""
+    _check(document, "change-1.schema.json")
+
+
+def _finding_id(path):
+    con = duckdb.connect(str(path), read_only=True)
+    try:
+        return str(
+            con.execute(
+                "SELECT finding_id FROM findings ORDER BY finding_id LIMIT 1"
+            ).fetchone()[0]
+        )
+    finally:
+        con.close()
+
+
+def _start(schema):
+    return {
+        "schema": schema,
+        "standard": "patchtrain-output/1",
+        "generated_at": "2099-01-02T03:04:05Z",
+        "status": "ok",
+        "warnings": [],
+        "error": None,
+        "run": None,
+    }
+
+
+def test_close_json_prints_change_1(db):
+    _go(db, "ingest", _RHEL)
+    finding = _finding_id(db)
+    document, _ = _json(
+        db, "close", finding, "--reason", "  decommissioned  ", "--actor", "kim"
+    )
+    check_change(document)
+    document.pop("core_version")
+    assert document == _start("change/1") | {
+        "action": "close",
+        "dry_run": False,
+        "changed": [{"kind": "finding", "id": finding}],
+        "actor": "kim",
+        "reason": "decommissioned",
+        "changed_at": "2099-01-02T03:04:05Z",
+    }
+
+
+def test_a_failed_close_prints_the_change_1_error_document(db):
+    document, _ = _json(
+        db,
+        "close",
+        "00000000-0000-0000-0000-000000000000",
+        "--reason",
+        "x",
+        "--actor",
+        "kim",
+        exit_code=1,
+    )
+    check_change(document)
+    assert (document["schema"], document["status"]) == ("change/1", "error")
+    assert document["error"]["code"] == "FINDING_NOT_FOUND"
+
+
+def test_close_without_format_still_prints_text(db):
+    _go(db, "ingest", _RHEL)
+    finding = _finding_id(db)
+    result = _go(db, "close", finding, "--reason", "x", "--actor", "kim")
+    assert result.stdout == f"Closed {finding}.\n"
+
+
+def test_exception_add_and_revoke_print_change_1_with_the_exception(db):
+    _go(db, "ingest", _RHEL)
+    finding = _finding_id(db)
+    added, _ = _json(
+        db,
+        "exception",
+        "add",
+        "finding",
+        finding,
+        "false_positive",
+        "--reason",
+        "not shipped",
+        "--approved-by",
+        "lee",
+    )
+    check_change(added)
+    exception_id = added["exception"]["exception_id"]
+    assert added["changed"] == [{"kind": "exception", "id": exception_id}]
+    assert (added["action"], added["actor"], added["reason"]) == (
+        "exception_add",
+        "lee",
+        "not shipped",
+    )
+    assert added["exception"] | {"exception_id": "x"} == {
+        "exception_id": "x",
+        "status": "active",
+        "type": "false_positive",
+        "scope": "finding",
+        "finding_id": finding,
+        "advisory": None,
+        "package": None,
+        "target": None,
+        "approved_by": "lee",
+        "reason": "not shipped",
+        "created_at": "2099-01-02T03:04:05Z",
+        "expires_at": None,
+        "revoked_at": None,
+    }
+    revoked, _ = _json(
+        db,
+        "exception",
+        "revoke",
+        exception_id,
+        "--reason",
+        "shipped after all",
+        "--revoked-by",
+        "kim",
+    )
+    check_change(revoked)
+    assert (revoked["action"], revoked["actor"], revoked["reason"]) == (
+        "exception_revoke",
+        "kim",
+        "shipped after all",
+    )
+    # The exception keeps its own approver and reason; the revoke's are
+    # the document's actor and reason.
+    assert revoked["exception"] == added["exception"] | {
+        "status": "revoked",
+        "revoked_at": "2099-01-02T03:04:05Z",
+    }
+    listed, _ = _json(db, "exception", "list")
+    assert listed["exceptions"] == [revoked["exception"]]
+
+
+def test_a_second_revoke_prints_the_change_1_error_document(db):
+    _go(db, "ingest", _RHEL)
+    added, _ = _json(
+        db,
+        "exception",
+        "add",
+        "finding",
+        _finding_id(db),
+        "false_positive",
+        "--reason",
+        "x",
+    )
+    exception_id = added["exception"]["exception_id"]
+    _go(db, "exception", "revoke", exception_id, "--reason", "y")
+    document, _ = _json(
+        db, "exception", "revoke", exception_id, "--reason", "y", exit_code=1
+    )
+    check_change(document)
+    assert document["error"]["code"] == "EXCEPTION_ALREADY_REVOKED"
+
+
+def test_change_1_needs_the_action_s_own_fields():
+    sample = json.loads(
+        (_SCHEMAS / "samples" / "change-1.json").read_text(encoding="utf-8")
+    )
+    check_change(sample)
+    for action in ("exception_add", "unmerge", "snapshots_prune"):
+        with pytest.raises(jsonschema.ValidationError):
+            check_change(sample | {"action": action})
+    with pytest.raises(jsonschema.ValidationError):
+        check_change(sample | {"actor": None})
+    with pytest.raises(jsonschema.ValidationError):
+        check_change(sample | {"dry_run": True})

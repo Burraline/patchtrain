@@ -22,11 +22,15 @@ class UndoneMerge:
         legacy_id: The asset that stands alone again.
         canonical_id: The asset it had been merged into.
         findings_unmerged: How many of its findings were merged into others.
+        actor: Who undid it, as stored.
+        reason: Why, as stored.
     """
 
     legacy_id: str
     canonical_id: str
     findings_unmerged: int
+    actor: str
+    reason: str
 
 
 def undo_merge(
@@ -50,7 +54,8 @@ def undo_merge(
         now: The time to record (aware or naive UTC).
 
     Returns:
-        The asset IDs and the number of finding merges removed.
+        The asset IDs, the number of finding merges removed, and the actor
+        and reason stored.
 
     Raises:
         UserError: The actor or reason is blank, too long or not plain
@@ -85,4 +90,4 @@ def undo_merge(
         raise errors.UserError(
             f"{shown} is not a merged asset", code="ASSET_NOT_MERGED"
         )
-    return UndoneMerge(legacy_id, str(row[0]), findings)
+    return UndoneMerge(legacy_id, str(row[0]), findings, who, why)

@@ -333,6 +333,8 @@
       "properties": {
         "epss_hysteresis": {
           "default": 0.02,
+          "maximum": 0.05,
+          "minimum": 0,
           "title": "Epss Hysteresis",
           "type": "number"
         }

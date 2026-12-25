@@ -4,7 +4,7 @@ import dataclasses
 import datetime
 import uuid
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, NamedTuple
 
 import duckdb
 
@@ -83,6 +83,20 @@ def coverage_review(
     )
 
 
+class Closed(NamedTuple):
+    """A finding closed by hand.
+
+    Attributes:
+        finding_id: The finding.
+        actor: Who closed it, as stored.
+        reason: Why, as stored.
+    """
+
+    finding_id: uuid.UUID
+    actor: str
+    reason: str
+
+
 def close_finding(
     con: duckdb.DuckDBPyConnection,
     finding_id: str,
@@ -90,7 +104,7 @@ def close_finding(
     actor: str,
     reason: str,
     now: datetime.datetime,
-) -> None:
+) -> Closed:
     """Closes a finding by hand and records who did it and why.
 
     Args:
@@ -99,6 +113,9 @@ def close_finding(
         actor: Who is closing it.
         reason: Why it is closed.
         now: The time of the close.
+
+    Returns:
+        The finding ID and the actor and reason stored.
 
     Raises:
         UserError: The ID is not a finding ID, the finding is unknown or
@@ -119,9 +136,10 @@ def close_finding(
         raise errors.UsageError(
             f"{finding_id!r} is not a finding ID"
         ) from error
+    closed = Closed(parsed, actor.strip(), reason.strip())
     try:
         review.close_finding(
-            con, parsed, actor=actor.strip(), reason=reason.strip(), now=now
+            con, parsed, actor=closed.actor, reason=closed.reason, now=now
         )
     except review.FindingNotFoundError as error:
         raise errors.UserError(
@@ -131,6 +149,7 @@ def close_finding(
         raise errors.UserError(
             f"finding {parsed} is already fixed", code="FINDING_ALREADY_FIXED"
         ) from error
+    return closed
 
 
 def _table(data: CoverageReview) -> str:

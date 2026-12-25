@@ -1,6 +1,6 @@
 # JSON output
 
-The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D23 and design section 5.8, as of 2026-12-25.
+The rules every JSON document of Patchtrain follows, for scripts and for the `patchtrain-server` project (not public yet) that read it. Source: decision 0030, spec rows OS-D1 to OS-D25 and design section 5.8, as of 2026-12-25.
 
 The standard is `patchtrain-output/1`. Its shared schema, `src/patchtrain/schemas/patchtrain-output-1.schema.json`, ships inside the package. A schema's `$id` is its name, not a web page to open; the files themselves are in the package. Errors, exit codes and every command's JSON document follow it. Each document has its own section below, with its schema.
 
@@ -182,6 +182,21 @@ Each entry has:
 
 Without `--format json`, `context-coverage --assets` prints the same as a table. A value set by a rule shows the rule's place, as `internet (rule 2)`; `(override)` and `(default)` mark the others.
 
+## `change/1`
+
+`close`, `unmerge`, `exception add`, `exception revoke` and `snapshots prune` print `change/1` with `--format json` (schema `change-1.schema.json`), so a script can show what changed without reading the database again. `run` is always `null`. The body has:
+
+- `action`: `close`, `unmerge`, `exception_add`, `exception_revoke` or `snapshots_prune`.
+- `dry_run`: `true` only for `snapshots prune --dry-run`, which changes nothing and lists what it would remove.
+- `changed`: each record changed, with its `kind` (`finding`, `asset`, `exception` or `feed_snapshot`) and `id`.
+- `actor` and `reason`: the audit text as stored. For a revoke they are the revoke's, not the exception's. `snapshots prune` records neither, so both are `null`.
+- `changed_at`: the time of the change.
+- `exception` (an add or a revoke): the exception as `exceptions/1` writes it, with its status at `changed_at`.
+- `unmerge` (an unmerge): `asset_id`, `merged_into` and `findings_unmerged`.
+- `prune` (a prune): `keep`, and for each feed `kept`, `kept_for_runs`, `removed` and `freed_bytes`, then `missing_files` and `redhat_files`.
+
+The IDs can name a host: an unmerged asset ID such as `ip:192.0.2.30` does. A failure prints the `change/1` error document.
+
 ## `upgrade-plan/3`
 
 `plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `credits` is the run's feed credits, the same list `report/1` gives; they must be shown with anything made from the plan. A plan written before `credits` existed has no such field. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
@@ -190,7 +205,7 @@ Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's
 
 `upgrade-plan/1` and `upgrade-plan/2` stay in the package for readers of older files, and their times may end in `+00:00`.
 
-Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `assets/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
+Samples of `ingest/1`, `evaluation/1`, `report/1`, `actions/1`, `teams/1`, `priority-vs-source/1`, `exceptions/1`, `coverage-review/1`, `context-coverage/1`, `assets/1`, `change/1`, `upgrade-plan/3` and `error/1` ship in `src/patchtrain/schemas/samples/`.
 
 ## Streams
 

@@ -6,9 +6,11 @@ All data is synthetic.
 """
 
 import datetime
+import json
 import shutil
 
 import pytest
+import run_documents_test as documents
 from typer import testing
 
 from patchtrain import cli
@@ -364,5 +366,42 @@ def duckdb_rows(path):
         return check.execute(
             "SELECT snapshot_id FROM feed_snapshots ORDER BY snapshot_id"
         ).fetchall()
+    finally:
+        check.close()
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_the_command_prints_change_1_with_no_actor(env, dry_run):
+    con, directory, path = env
+    kev = _store(con, directory, _KEV, 4)
+    con.close()
+    args = ("--format", "json", *(("--dry-run",) if dry_run else ()))
+    result = _cli(path, *args)
+    assert result.exit_code == 0, result.output
+    document = json.loads(result.stdout)
+    documents.check_change(document)
+    assert document["changed"] == [{"kind": "feed_snapshot", "id": kev[0]}]
+    assert (document["action"], document["dry_run"]) == (
+        "snapshots_prune",
+        dry_run,
+    )
+    assert (document["actor"], document["reason"]) == (None, None)
+    assert document["prune"] == {
+        "keep": 3,
+        "feeds": [
+            {
+                "feed": "cisa_kev",
+                "kept": 3,
+                "kept_for_runs": 0,
+                "removed": 1,
+                "freed_bytes": 0 if dry_run else 18,
+            }
+        ],
+        "missing_files": 0,
+        "redhat_files": 0,
+    }
+    check = db.connect(path)
+    try:
+        assert _ids(check, _KEV) == (kev if dry_run else kev[1:])
     finally:
         check.close()
