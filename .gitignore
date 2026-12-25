@@ -12,6 +12,7 @@ __pycache__/
 *.duckdb.bak.*
 *.duckdb.wal
 *.duckdb.snapshots/
+*.duckdb.registry-exclude.txt
 
 # Real scanner exports are sensitive (docs/engineering_standards.md section 9).
 # Only reviewed, anonymized files under tests/fixtures/ may be committed.

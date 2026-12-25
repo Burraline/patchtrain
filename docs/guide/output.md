@@ -203,10 +203,10 @@ The IDs can name a host: an unmerged asset ID such as `ip:192.0.2.30` does. A fa
 
 - `feed`: its name. New feeds may be added within `feeds/1`.
 - `in_last_sync`: whether the latest sync that tried any feed tried this one.
-- `latest_snapshot`: the newest stored copy, with `snapshot_id`, `fetched_at` and `age_hours` (to one decimal, at the generation time), or `null`.
+- `latest_snapshot`: the newest stored copy, with `snapshot_id`, `fetched_at` and `age_hours`, or `null`. `age_hours` is the age of the copy's content (from `fetched_at` to the generation time, to one decimal), not of the last check: a download that found nothing new, or failed, leaves it growing. `last_attempt.attempted_at` gives when the feed was last tried.
 - `last_attempt`: `outcome` is `ok`, `failed` (with its `error_code`, such as `FEED_SYNC_FAILED`) or `not_tried`, and `attempted_at` is when.
 
-A sync that stops at a failed feed remembers the failure, and the feeds after it keep their earlier attempt, as `in_last_sync` false shows. An `--offline` sync tries nothing, so it changes no attempt. A failed sync prints the `feeds/1` error document; `--list` then shows what was stored.
+A sync that stops at a failed feed remembers the failure, and the feeds after it keep their earlier attempt, as `in_last_sync` false shows. An `--offline` sync tries nothing, so it changes no attempt. A failed sync prints the `feeds/1` error document, which has `error` and no `feeds` list, like every error document; run `sync-feeds --list --format json` afterwards to read each feed's state, the failure included.
 
 ## `upgrade-plan/3`
 
