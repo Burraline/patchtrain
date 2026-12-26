@@ -864,17 +864,29 @@ def read_extract(
     return content
 
 
-def snapshot_ids_named_by_runs(con: duckdb.DuckDBPyConnection) -> set[str]:
+def snapshot_ids_named_by_runs(
+    con: duckdb.DuckDBPyConnection, newest: int | None = None
+) -> set[str]:
     """Returns every snapshot ID that a stored evaluation run names.
 
     Args:
         con: An open connection.
+        newest: Only the newest this many runs (by start time, then run
+            ID), or None for every run.
 
     Returns:
-        The snapshot IDs, from every run's `feed_snapshot_ids`.
+        The snapshot IDs, from those runs' `feed_snapshot_ids`.
     """
+    if newest is None:
+        rows = con.execute(
+            "SELECT DISTINCT unnest(feed_snapshot_ids) FROM evaluation_runs"
+        ).fetchall()
+        return {str(row[0]) for row in rows}
     rows = con.execute(
-        "SELECT DISTINCT unnest(feed_snapshot_ids) FROM evaluation_runs"
+        "SELECT DISTINCT unnest(feed_snapshot_ids) FROM ("
+        " SELECT feed_snapshot_ids FROM evaluation_runs"
+        " ORDER BY started_at DESC, run_id DESC LIMIT ?)",
+        [newest],
     ).fetchall()
     return {str(row[0]) for row in rows}
 

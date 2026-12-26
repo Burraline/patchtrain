@@ -553,7 +553,7 @@ CREATE TABLE decisions (
 | **Maven** | OSV.dev + Maven Central | Maven `ComparableVersion` | Handles loose non-SemVer strings. |
 | **`product`** (vendor, product, version) | None | Strict dotted numbers (one to eight) | Only a scanner fix can decide it (V2B-D29); anything else is unreadable and counted. |
 
-* **Snapshots:** every source is a bulk snapshot stored in `feed_snapshots` and reused by `--offline`, and none of its requests names a package or CVE of the user's (the registry look-ups of section 5.6 are the one exception, decision 0023). `patchtrain snapshots prune` keeps each feed's newest 3 snapshots (`--keep`), plus every snapshot a stored run names (V2B-D25).
+* **Snapshots:** every source is a bulk snapshot stored in `feed_snapshots` and reused by `--offline`, and none of its requests names a package or CVE of the user's (the registry look-ups of section 5.6 are the one exception, decision 0023). `patchtrain snapshots prune` keeps each feed's newest 3 snapshots (`--keep`), plus every snapshot a stored run names (V2B-D25). With `--keep-runs N` only the newest N runs (by start time) protect theirs (OS-D35). An older run's results stay in `decisions`, `findings`, `finding_history` and `evaluation_runs`, and every command reads the newest snapshot of each feed, so only re-running an older evaluation against its exact feed data is lost.
 * **OSV Multi-Branch Fix Selection (V2B-D7, V2B-D19):**
   1. First verify `installed_version` falls **inside an affected range** (skipping unaffected versions).
   2. Select the **lowest `fixed` version on the same major branch** (below 1.0, the same minor) where `fixed > installed_version`.

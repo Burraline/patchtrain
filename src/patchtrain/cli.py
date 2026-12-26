@@ -2075,6 +2075,16 @@ def snapshots_prune(
             " always kept."
         ),
     ),
+    keep_runs: int | None = typer.Option(
+        None,
+        "--keep-runs",
+        help=(
+            "Keep only the snapshots the newest N stored runs name, 1 to"
+            f" {snapshot_prune.MAX_KEEP}. An older run keeps its results;"
+            " only re-running it with its exact feed data is lost. Default:"
+            " every stored run keeps its snapshots."
+        ),
+    ),
     dry_run: bool = typer.Option(
         False, "--dry-run", help="Show what would be removed; remove nothing."
     ),
@@ -2093,6 +2103,7 @@ def snapshots_prune(
                 feed_service.snapshot_directory(path),
                 keep,
                 dry_run=dry_run,
+                keep_runs=keep_runs,
             )
     except errors.UserError as error:
         raise _fail(error) from error

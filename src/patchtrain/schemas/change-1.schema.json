@@ -131,6 +131,14 @@
               "type": "integer",
               "minimum": 1
             },
+            "keep_runs": {
+              "description": "The --keep-runs value, or null when every stored run keeps its snapshots (OS-D35).",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
             "feeds": {
               "type": "array",
               "items": {

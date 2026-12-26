@@ -117,6 +117,7 @@ def prune_document(
         extra={
             "prune": {
                 "keep": result.keep,
+                "keep_runs": result.keep_runs,
                 "feeds": [
                     {
                         "feed": feed.feed.value,
