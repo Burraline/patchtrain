@@ -1814,3 +1814,56 @@ def test_without_a_warn_function_the_warning_is_logged(env, caplog):
         "registry_npm: the stored answers fail their check and are not"
         " used; a sync with the registry lookups on asks again"
     ]
+
+
+@pytest.mark.parametrize("flags", [("--offline",), ("--no-registry",)])
+def test_a_named_list_is_checked_with_lookups_off(tmp_path, monkeypatch, flags):
+    """A bad list is refused even when no name would be sent."""
+    _command(tmp_path, monkeypatch, _Registries(_SMALL), "--registry")
+    network = _Registries(_SMALL)
+    run = _command(
+        tmp_path, monkeypatch, network, *flags, exclude="@acme/ # private\n"
+    )
+    assert run.exit_code == 1
+    # With --no-registry the download notice comes first; nothing is
+    # downloaded, because the list is read before the sync starts.
+    assert run.stderr.endswith(
+        "error: registry exclusion list: line 1 has a space or a # inside a"
+        " rule; put a comment on its own line, starting with #\n"
+    )
+    assert "acme" not in run.stderr
+    assert not network.calls
+
+
+@pytest.mark.parametrize("flags", [("--offline",), ("--no-registry",)])
+def test_a_good_named_list_with_lookups_off_changes_nothing(
+    tmp_path, monkeypatch, flags
+):
+    _command(tmp_path, monkeypatch, _Registries(_SMALL), "--registry")
+    network = _Registries(_SMALL)
+    run = _command(tmp_path, monkeypatch, network, *flags, exclude="@acme/\n")
+    assert run.exit_code == 0, run.output
+    assert not network.calls
+    assert "Sending" not in run.output
+
+
+def test_a_missing_named_list_is_refused_offline(tmp_path, monkeypatch):
+    _command(tmp_path, monkeypatch, _Registries(_SMALL), "--registry")
+    run = _command(
+        tmp_path,
+        monkeypatch,
+        _Registries(_SMALL),
+        "--offline",
+        "--registry-exclude",
+        str(tmp_path / "missing.txt"),
+        exclude=None,
+    )
+    assert run.exit_code == 1
+    assert "The registry exclusion list could not be read." in run.stderr
+
+
+def test_offline_never_creates_the_default_list(tmp_path, monkeypatch):
+    _command(
+        tmp_path, monkeypatch, _Registries(_SMALL), "--offline", exclude=None
+    )
+    assert not (tmp_path / "t.duckdb.registry-exclude.txt").exists()
