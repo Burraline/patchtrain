@@ -26,9 +26,10 @@ from patchtrain.ingest import sarif
 from patchtrain.ingest import scanners
 from patchtrain.ingest import trivy
 from patchtrain.ingest import trivy_graph
-from patchtrain.services import errors
+from patchtrain.services import errors, ingest_scope
 from patchtrain.store import filtered
 from patchtrain.store import lockfiles as lockfile_store
+from patchtrain.store import merges
 from patchtrain.store import repository
 
 _CHUNK = 1024 * 1024
@@ -119,11 +120,20 @@ def _scan_id(path: pathlib.Path, salt: bytes = b"") -> str:
             passes its mapping, because the same file read through another
             mapping is a different scan. Empty for the Nessus formats, so
             their IDs do not change.
+
+    Returns:
+        The scan ID.
+
+    Raises:
+        UserError: The file cannot be read.
     """
     digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        while chunk := stream.read(_CHUNK):
-            digest.update(chunk)
+    try:
+        with path.open("rb") as stream:
+            while chunk := stream.read(_CHUNK):
+                digest.update(chunk)
+    except OSError as error:
+        raise _unreadable(path, error) from error
     digest.update(salt)
     return f"scan-{digest.hexdigest()[:_SCAN_ID_HEX]}"
 
@@ -775,6 +785,133 @@ def _apply_lockfiles(
     return listed, len(rows)
 
 
+def _check_stored_scope(
+    con: duckdb.DuckDBPyConnection,
+    scope: ingest_scope.Scope | None,
+    file_path: pathlib.Path,
+    asset_ids: Sequence[str],
+) -> None:
+    """Checks a file stored before against `--scope`, merges included.
+
+    `--complete` on a stored scan closes findings, so the scan's assets,
+    and every asset merged with them since, must be in scope.
+
+    Args:
+        con: An open connection.
+        scope: The scope given, or None.
+        file_path: The file, for the message.
+        asset_ids: The stored scan's assets.
+
+    Raises:
+        UserError: An asset is outside the scope (OS-D28).
+    """
+    _check_scope(scope, file_path, asset_ids)
+    if scope is None:
+        return
+    try:
+        merges.check_scope(con, asset_ids, scope.allows)
+    except merges.OutOfScopeError as error:
+        raise errors.UserError(
+            f"{file_path.name}: {error}, so nothing was stored",
+            code="OUT_OF_SCOPE",
+        ) from error
+
+
+def _linked(parsed: records.ParsedScan) -> set[str]:
+    """Every asset a scan's links name (a host's image or repository).
+
+    Args:
+        parsed: What the adapter read.
+
+    Returns:
+        The asset IDs at either end of a link.
+    """
+    pairs = (*parsed.links, *parsed.sources, *parsed.deployed)
+    return {asset_id for pair in pairs for asset_id in pair}
+
+
+def _save(
+    con: duckdb.DuckDBPyConnection,
+    scan: records.ScanRecord,
+    parsed: records.ParsedScan,
+    hold_filtered: bool,
+    scope: ingest_scope.Scope | None,
+) -> records.HistorySummary:
+    """Stores the scan, with its scope checked again after its merges.
+
+    Args:
+        con: An open, writable connection.
+        scan: The scan row.
+        parsed: What the adapter read.
+        hold_filtered: Hold absent findings of a vanished class.
+        scope: The scope given, or None.
+
+    Returns:
+        How many history rows of each status the scan wrote.
+
+    Raises:
+        UserError: The scan is older than a stored scan of its hosts, or a
+            merge would join an asset outside `scope` to one of the file's
+            (OS-D28). Nothing is stored.
+    """
+    allow = scope.allows if scope is not None else None
+    try:
+        return repository.save_scan(
+            con, scan, parsed, hold_filtered=hold_filtered, allow=allow
+        )
+    except repository.OutOfOrderScanError as error:
+        raise errors.UserError(
+            f"{scan.source_filename}: {error}", code="SCAN_OUT_OF_ORDER"
+        ) from error
+    except merges.OutOfScopeError as error:
+        raise errors.UserError(
+            f"{scan.source_filename}: {error}, so nothing was stored",
+            code="OUT_OF_SCOPE",
+        ) from error
+
+
+def _holds(choice: scanners.Choice, complete: bool) -> bool:
+    """Says whether a scan holds the findings a filter may have hidden.
+
+    Args:
+        choice: The adapter chosen for the file.
+        complete: `--complete` was given.
+
+    Returns:
+        True for a Trivy report not said to be complete.
+    """
+    return choice.adapter.name == scanners.TRIVY and not complete
+
+
+def _check_scope(
+    scope: ingest_scope.Scope | None,
+    file_path: pathlib.Path,
+    asset_ids: Sequence[str],
+) -> None:
+    """Refuses a file that names an asset outside `--scope` (OS-D28).
+
+    Args:
+        scope: The scope given, or None.
+        file_path: The file, for the message.
+        asset_ids: Every asset the file names.
+
+    Raises:
+        UserError: An asset is outside the scope. The message gives how
+            many, never which, since the file is untrusted.
+    """
+    if scope is None:
+        return
+    outside = scope.outside(asset_ids)
+    if outside:
+        verb = "is" if outside == 1 else "are"
+        raise errors.UserError(
+            f"{file_path.name}: {outside} of the file's"
+            f" {len(set(asset_ids))} assets {verb} outside --scope, so"
+            " nothing was stored",
+            code="OUT_OF_SCOPE",
+        )
+
+
 def _scan_record(
     scan_id: str,
     scan_format: enums.SourceFormat,
@@ -859,6 +996,7 @@ def ingest_file(
     lockfiles: Sequence[tuple[lockfile_reader.Lockfile, str]] = (),
     asset: str | None = None,
     artifact_path: str | None = None,
+    scope: ingest_scope.Scope | None = None,
 ) -> IngestResult:
     """Parses a scan file and stores it atomically.
 
@@ -879,10 +1017,9 @@ def ingest_file(
         mapping_path: A column mapping, which chooses the generic adapter,
             or None for the packaged one.
         complete: The user says a Trivy report is unfiltered: absent
-            findings close even when a whole class of them is missing.
-           On a file already stored, the findings that scan
-            held for review close, while it is still the newest scan of
-            its artifact.
+            findings close even when a whole class of them is missing. On
+            a file already stored, the findings that scan held for review
+            close, while it is still the newest scan of its artifact.
         java: What the project's build files say (`read_build_files`,
             `--build-file`), stored on the scan's one asset (V4-D29).
         lockfiles: The project's lockfiles (`--lockfile`, V4-D32).
@@ -891,6 +1028,7 @@ def ingest_file(
         artifact_path: The full path of a repository or filesystem whose
             Trivy report names it by a relative path (`--artifact-path`,
             V4-D16). Part of the scan's identity, and recorded on the scan.
+        scope: What the file may be about (`--scope`, OS-D28), or None.
 
     Returns:
         What was stored, or an `already_ingested` result. Either says which
@@ -900,48 +1038,40 @@ def ingest_file(
         UserError: The file is missing, too large, or not a valid export,
             the scanner or mapping option is invalid, or `complete` was
             given for a file the Trivy adapter does not read or for a
-            stored scan that is no longer the newest, or build files were
-            given for a scan of more than one asset.
+            stored scan that is no longer the newest, build files were given
+            for a scan of more than one asset, or (stored before or not) the
+            file names an asset outside `scope`.
     """
     _check_options(scanner, mapping_path)
     file_path = pathlib.Path(path)
     seen, choice = _choose_adapter(file_path, max_bytes, scanner, mapping_path)
-    is_trivy = choice.adapter.name == scanners.TRIVY
     mapping, mapping_bytes = _mapping_and_salt(
         choice, complete, mapping_path, asset, artifact_path
     )
-    try:
-        scan_id = _scan_id(file_path, mapping_bytes)
-    except OSError as error:
-        raise _unreadable(file_path, error) from error
+    scan_id = _scan_id(file_path, mapping_bytes)
     if repository.scan_exists(con, scan_id):
-        done = _already_ingested(con, scan_id, file_path, choice, complete)
         assets = repository.scan_asset_ids(con, scan_id)
+        _check_stored_scope(con, scope, file_path, assets)
+        done = _already_ingested(con, scan_id, file_path, choice, complete)
         return _with_project_files(con, assets, java, lockfiles, now, done)
     parse, scan_format = _parser_for(
         choice, seen, mapping, asset, artifact_path
     )
     parsed = _parse_file(file_path, parse, choice, now, max_bytes)
+    assets = [a.asset_id for a in parsed.assets]
+    _check_scope(scope, file_path, [*assets, *_linked(parsed)])
     if assume_credentialed:
         parsed = _assume_credentialed(parsed)
     if java is not None or lockfiles:
         option = "--build-file" if java is not None else "--lockfile"
-        _one_asset([asset.asset_id for asset in parsed.assets], option)
+        _one_asset(assets, option)
     scan = _scan_record(
         scan_id, scan_format, file_path.name, parsed, now, assume_credentialed
     )
     given = artifact_path is not None
     scan = dataclasses.replace(scan, artifact_path_given=given)
-    try:
-        history = repository.save_scan(
-            con, scan, parsed, hold_filtered=is_trivy and not complete
-        )
-    except repository.OutOfOrderScanError as error:
-        raise errors.UserError(
-            f"{file_path.name}: {error}", code="SCAN_OUT_OF_ORDER"
-        ) from error
+    history = _save(con, scan, parsed, _holds(choice, complete), scope)
     stored = _stored_result(
         scan_id, file_path, parsed, history, scan_format, choice
     )
-    assets = [a.asset_id for a in parsed.assets]
     return _with_project_files(con, assets, java, lockfiles, now, stored)

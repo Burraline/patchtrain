@@ -56,6 +56,8 @@ CODES: Final[dict[str, str]] = {
     "NO_RUN": "No evaluation run has been stored; run evaluate first.",
     "OPTION_NOT_APPLICABLE": "An option given does not apply to the file or "
     "scan read.",
+    "OUT_OF_SCOPE": "A file given to ingest --scope names an asset outside "
+    "the scope, or is a VEX file; nothing was stored.",
     "OWNER_NOT_ACCEPTED": "Warning: a chosen owner was kept although its team "
     "does not accept the domain.",
     "PLAN_INPUTS_MISSING": "Warning: the plan could not use some inputs, "

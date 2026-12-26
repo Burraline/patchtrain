@@ -63,6 +63,14 @@ def _run(tmp_path, *args):
     )
 
 
+def _scan_count(tmp_path):
+    connection = db.connect(tmp_path / "vr.duckdb")
+    try:
+        return connection.execute("SELECT count(*) FROM scans").fetchone()[0]
+    finally:
+        connection.close()
+
+
 @pytest.fixture(name="con")
 def _con(tmp_path):
     connection = db.connect(tmp_path / "vr.duckdb")
@@ -160,7 +168,6 @@ _SAME = (
         (_HOST_C, "auto", False, "generic", "fell back"),
         (_NESSUS_X, "nessus", False, "nessus", "specified"),
         (_NESSUS_C, "nessus", False, "nessus", "specified"),
-        (_PLAIN_C, "nessus", False, "generic", "fell back"),
         (_PLAIN_C, "generic", False, "generic", "specified"),
         (_NESSUS_C, "generic", False, "generic", "specified"),
         # A mapping belongs to the generic adapter, even for a Nessus file.
@@ -185,13 +192,14 @@ def test_the_notes_say_what_was_expected_and_found():
     assert "found a CSV with a column for host but not for plugin_id" in (
         partial.note
     )
-    named = scanners.choose(_PLAIN_C, "nessus", False)
-    assert named.note == (
+    # A named scanner refuses the file instead of falling back (OS-D30).
+    with pytest.raises(common.ScanParseError) as refused:
+        scanners.choose(_PLAIN_C, "nessus", False)
+    assert str(refused.value) == (
         "--scanner nessus was given, but this file does not look like a "
         "Nessus export (expected "
         + _EXPECTED
-        + "; found a CSV with no column for plugin_id or host). It was read "
-        "with the generic adapter instead"
+        + "; found a CSV with no column for plugin_id or host)"
     )
     assert scanners.choose(_NESSUS_C, "auto", False).note is None
     assert scanners.choose(_NESSUS_C, "generic", False).note is None
@@ -349,20 +357,18 @@ def test_cli_the_generic_adapter_named_gives_no_notice(tmp_path):
     assert result.stderr == ""
 
 
-def test_cli_nessus_named_for_a_generic_file_falls_back_and_explains(tmp_path):
+def test_cli_nessus_named_for_a_generic_file_is_refused(tmp_path):
+    """A named scanner never falls back to the generic adapter (OS-D30)."""
     path = _write(tmp_path, "g.csv", _GENERIC)
     result = _run(tmp_path, str(path), "--scanner", "nessus")
-    assert result.exit_code == 0, result.output
-    assert _lines(result.stdout)[1:] == [
-        "Read with the generic adapter (fell back)."
-    ]
+    assert (result.exit_code, result.stdout) == (1, "")
     assert result.stderr == (
-        "Notice: --scanner nessus was given, but this file does not look "
-        "like a Nessus export (expected "
+        "error: g.csv: --scanner nessus was given, but this file does not"
+        " look like a Nessus export (expected "
         + _EXPECTED
-        + "; found a CSV with no column for plugin_id or host). It was read "
-        "with the generic adapter instead.\n"
+        + "; found a CSV with no column for plugin_id or host)\n"
     )
+    assert _scan_count(tmp_path) == 0
 
 
 def test_cli_a_mapping_chooses_the_generic_adapter(tmp_path):
@@ -398,13 +404,21 @@ def test_cli_a_mapping_with_the_nessus_adapter_is_refused(tmp_path):
 
 def test_cli_xml_that_is_not_nessus_is_refused_with_a_reason(tmp_path):
     path = _write(tmp_path, "r.xml", '<?xml version="1.0"?>\n<report/>\n')
-    for args in ([], ["--scanner", "generic"], ["--scanner", "nessus"]):
+    for args in ([], ["--scanner", "generic"]):
         result = _run(tmp_path, str(path), *args)
         assert result.exit_code == 1, args
         assert result.stderr == (
             "error: r.xml: the generic adapter reads CSV files, and this "
             "file is XML that is not a Nessus v2 export\n"
         )
+    result = _run(tmp_path, str(path), "--scanner", "nessus")
+    assert result.exit_code == 1
+    assert result.stderr == (
+        "error: r.xml: --scanner nessus was given, but this file does not"
+        " look like a Nessus export (expected "
+        + _EXPECTED
+        + "; found XML with another root element)\n"
+    )
 
 
 def test_cli_a_nessus_export_with_renamed_headers_says_why_it_failed(tmp_path):

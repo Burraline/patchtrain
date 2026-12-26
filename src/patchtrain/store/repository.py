@@ -6,7 +6,7 @@ completely on any error, so a failed ingest leaves no partial scan.
 
 import dataclasses
 import datetime
-from collections.abc import Collection, Sequence
+from collections.abc import Callable, Collection, Sequence
 
 import duckdb
 
@@ -785,6 +785,7 @@ def save_scan(
     parsed: records.ParsedScan,
     *,
     hold_filtered: bool = False,
+    allow: Callable[[str], bool] | None = None,
 ) -> records.HistorySummary:
     """Stores a scan with its assets and findings atomically.
 
@@ -807,17 +808,18 @@ def save_scan(
         parsed: The assets and findings from the file.
         hold_filtered: Hold absent findings of a vanished class (a Trivy
             report not given `--complete`).
+        allow: The caller's scope (`merges.apply_scan`), or None.
 
     Returns:
         How many history rows of each status this scan wrote.
 
     Raises:
+        merges.OutOfScopeError: A merge reaches an asset outside `allow`.
         DuplicateScanError: The scan ID is already stored.
         duckdb.Error: Any database failure; the transaction is rolled back.
     """
     observed_at = timeutil.to_db(scan.ingested_at)
-    # The time this scan stands for: its own, or the ingest time when the file
-    # has none.
+    # The time this scan stands for: its own, else the ingest time.
     seen_at = timeutil.to_db(scan.scan_time or scan.ingested_at)
     con.execute("BEGIN")
     try:
@@ -842,7 +844,7 @@ def save_scan(
         )
         _write_findings(con, scan, keyed, stored, observed_at)
         merged, merges_skipped, ambiguous = merges.apply_scan(
-            con, parsed.assets, observed_at
+            con, parsed.assets, observed_at, allow
         )
         links.record(con, parsed.links, observed_at)
         built = links.record_sources(

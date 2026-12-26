@@ -44,6 +44,7 @@ from patchtrain.services import feed_progress
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import fleet_rules as fleet_rules_service
 from patchtrain.services import ingest as ingest_service
+from patchtrain.services import ingest_scope
 from patchtrain.services import merges as merge_service
 from patchtrain.services import output as output_standard
 from patchtrain.services import plan as plan_service
@@ -484,6 +485,14 @@ class _Scanner(str, enum.Enum):
     GENERIC = "generic"
 
 
+_SCOPE_HELP = (
+    "What the file may be about: host:NAME (or host:*.DOMAIN for any name"
+    " under it), cidr:NETWORK, image:REPOSITORY (any tag) or repo:ID."
+    " Repeat for several. A file naming any other asset is refused whole"
+    " and nothing is stored. A VEX file is refused."
+)
+
+
 @app.command()
 def ingest(
     ctx: typer.Context,
@@ -557,11 +566,15 @@ def ingest(
     report_format: report_service.ReportFormat = typer.Option(
         report_service.ReportFormat.TABLE, "--format", help=_FORMAT_HELP
     ),
+    scope_values: list[str] | None = typer.Option(
+        None, "--scope", help=_SCOPE_HELP
+    ),
 ) -> None:
     """Reads a scanner report, SARIF log or VEX file, and stores it."""
     path = _settings(ctx).db
     as_json = report_format == report_service.ReportFormat.JSON
     with _text_to_stderr(as_json):
+        scope = _scope(scope_values)
         if vex_service.looks_like_vex(file):
             done = _ingest_vex(
                 path,
@@ -569,20 +582,51 @@ def ingest(
                 bool(build_file or lockfile or mapping or complete)
                 or artifact_path is not None
                 or scanner != _Scanner.AUTO,
+                scope is not None,
             )
             body, warnings = _vex_document(done)
         else:
             scan = (scanner, mapping, complete, build_file, lockfile)
             options = (max_size_mb, assume_credentialed, *scan)
             body, warnings = _ingest_scan(
-                path, file, options, asset, artifact_path, as_json
+                path, file, options, asset, artifact_path, as_json, scope
             )
     if as_json:
-        _print_document(
-            run_documents.document(
-                run_documents.INGEST, None, body, warnings, _now()
-            )
+        _print_ingest(body, warnings)
+
+
+def _print_ingest(
+    body: dict[str, Any], warnings: list[output_standard.Notice]
+) -> None:
+    """Prints the `ingest/1` document on standard output.
+
+    Args:
+        body: The document's body.
+        warnings: Its warnings.
+    """
+    _print_document(
+        run_documents.document(
+            run_documents.INGEST, None, body, warnings, _now()
         )
+    )
+
+
+def _scope(values: list[str] | None) -> ingest_scope.Scope | None:
+    """Reads `ingest --scope` (OS-D28).
+
+    Args:
+        values: The values given, or None.
+
+    Returns:
+        The scope, or None when none was given.
+
+    Raises:
+        typer.BadParameter: A value is malformed (exit code 2).
+    """
+    try:
+        return ingest_scope.parse(values or [])
+    except ValueError as error:
+        raise typer.BadParameter(str(error), param_hint="'--scope'") from error
 
 
 def _vex_document(
@@ -599,6 +643,7 @@ def _ingest_scan(
     asset: str | None,
     artifact_path: str | None,
     as_json: bool,
+    scope: ingest_scope.Scope | None = None,
 ) -> tuple[dict[str, Any], list[output_standard.Notice]]:
     """Ingests a scan file for `ingest` and reads its `ingest/1` body.
 
@@ -610,6 +655,7 @@ def _ingest_scan(
         asset: `--asset`, or None.
         artifact_path: `--artifact-path`, or None.
         as_json: Whether to read the body.
+        scope: What the file may be about (`--scope`), or None.
 
     Returns:
         The body (empty without `as_json`) and the warnings.
@@ -630,6 +676,7 @@ def _ingest_scan(
         tuple(locks or ()),
         asset,
         artifact_path,
+        scope,
     )
     body = _ingest_body(path, result) if as_json else {}
     return body, run_documents.ingest_warnings(result)
@@ -658,7 +705,10 @@ def _ingest_body(
 
 
 def _ingest_vex(
-    path: pathlib.Path, file: pathlib.Path, scan_options: bool
+    path: pathlib.Path,
+    file: pathlib.Path,
+    scan_options: bool,
+    scoped: bool = False,
 ) -> vex_service.VexIngest:
     """Stores a VEX file given to `ingest` (V4-D42).
 
@@ -666,14 +716,24 @@ def _ingest_vex(
         path: The database file.
         file: The VEX file.
         scan_options: Whether an option that only a scan takes was given.
+        scoped: Whether `--scope` was given, which a VEX file never takes
+            (OS-D29).
 
     Returns:
         What was done with the file.
 
     Raises:
-        typer.Exit: An option only a scan takes was given, or the file
-            cannot be stored.
+        typer.Exit: An option only a scan takes, or `--scope`, was given,
+            or the file cannot be stored.
     """
+    if scoped:
+        raise _fail(
+            errors.UserError(
+                f"{file.name} is a VEX document, which applies to every"
+                " asset, so it cannot be given with --scope",
+                code="OUT_OF_SCOPE",
+            )
+        )
     if scan_options:
         raise _fail(
             errors.UserError(
@@ -732,6 +792,7 @@ def _ingest(
     lockfiles: tuple[str, ...] = (),
     asset: str | None = None,
     artifact_path: str | None = None,
+    scope: ingest_scope.Scope | None = None,
 ) -> ingest_service.IngestResult:
     """Ingests one file into the database.
 
@@ -748,6 +809,7 @@ def _ingest(
         asset: The repository of a SARIF log (`--asset`), or None.
         artifact_path: The full path for a Trivy report
             (`--artifact-path`), or None.
+        scope: What the file may be about (`--scope`), or None.
 
     Returns:
         What was stored, or an already-ingested result.
@@ -776,6 +838,7 @@ def _ingest(
                 lockfiles=locks,
                 asset=asset,
                 artifact_path=artifact_path,
+                scope=scope,
             )
     except errors.UserError as error:
         raise _fail(error) from error
@@ -1071,6 +1134,7 @@ def _ingest_and_report(
     lockfiles: tuple[str, ...] = (),
     asset: str | None = None,
     artifact_path: str | None = None,
+    scope: ingest_scope.Scope | None = None,
 ) -> ingest_service.IngestResult:
     """Ingests one file and prints what was stored (`ingest` and `run`).
 
@@ -1087,6 +1151,7 @@ def _ingest_and_report(
         asset: The repository of a SARIF log (`--asset`), or None.
         artifact_path: The full path for a Trivy report
             (`--artifact-path`), or None.
+        scope: What the file may be about (`--scope`), or None.
 
     Returns:
         The ingest result.
@@ -1106,6 +1171,7 @@ def _ingest_and_report(
         lockfiles,
         asset,
         artifact_path,
+        scope,
     )
     if result.already_ingested:
         _echo_already_ingested(result, complete)
