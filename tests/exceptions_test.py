@@ -450,6 +450,28 @@ def test_only_pypi_names_are_normalised(ecosystem):
     assert stage4.apply(exact, [exc], _NOW) is not None
 
 
+@pytest.mark.parametrize(
+    "ecosystem, name, other",
+    [
+        (
+            enums.PackageEcosystem.MAVEN,
+            "org.apache.logging.log4j:log4j-core",
+            "org.apache.logging.log4j:log4j-api",
+        ),
+        (enums.PackageEcosystem.NPM, "@acme/widget", "@other/widget"),
+        (enums.PackageEcosystem.GO, "golang.org/x/net", "golang.org/x/text"),
+    ],
+)
+def test_a_name_with_a_colon_slash_or_at_matches_exactly(
+    ecosystem, name, other
+):
+    exc = _exc(package=name)
+    assert stage4.apply(_pypi_target(name, ecosystem), [exc], _NOW)
+    assert stage4.apply(_pypi_target(other, ecosystem), [exc], _NOW) is None
+    upper = _pypi_target(name.upper(), ecosystem)
+    assert stage4.apply(upper, [exc], _NOW) is None
+
+
 def test_an_exception_with_no_package_still_matches_any_package():
     assert stage4.apply(_pypi_target("werkzeug"), [_exc()], _NOW) is not None
     assert stage4.apply(_pypi_target(None), [_exc()], _NOW) is not None

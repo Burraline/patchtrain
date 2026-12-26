@@ -165,6 +165,32 @@ def test_bad_input_is_refused_and_stores_nothing(env, kwargs, message):
     assert _count(con) == 0
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "org.apache.logging.log4j:log4j-core",
+        "@acme/widget",
+        "golang.org/x/net",
+        "a" * 214,
+    ],
+)
+def test_maven_npm_and_go_names_are_accepted_as_typed(env, name):
+    con, _, _ = env
+    assert _add(con, package=f"  {name} ").package_name == name
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["a" * 215, "@acme/ widget", "golang.org/x\tnet", "a\x1bb", "café", ""],
+)
+def test_other_package_names_are_still_refused(env, name):
+    con, _, _ = env
+    with pytest.raises(errors.UsageError) as caught:
+        _add(con, package=name)
+    assert str(caught.value) == "the package name is not valid"
+    assert _count(con) == 0
+
+
 def test_a_false_positive_may_have_no_expiry_but_others_may_not(env):
     con, _, _ = env
     exc = _add(con, exception_type=_T.FALSE_POSITIVE, expires=None)
