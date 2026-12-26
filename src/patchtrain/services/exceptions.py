@@ -182,7 +182,8 @@ def add_exception(
         The stored exception.
 
     Raises:
-        UserError: Any input is missing or invalid.
+        UserError: Any input is missing or invalid, or an identical
+            exception is already in force (`EXCEPTION_ALREADY_ACTIVE`).
     """
     if scope == enums.ScopeType.FINDING and (advisory or package):
         raise errors.UsageError(
@@ -228,8 +229,55 @@ def add_exception(
         created_at=now,
         expires_at=end,
     )
+    _refuse_duplicate(con, exc, now)
     store.insert(con, exc)
     return exc
+
+
+def _same_decision(
+    a: records.ExceptionRecord, b: records.ExceptionRecord
+) -> bool:
+    """Whether two exceptions match on every field the policy matches on.
+
+    Those are scope, target, advisory, package and type. Package names
+    compare exactly, since an exception carries no ecosystem (OS-D34).
+    """
+    return (
+        a.scope_type,
+        a.finding_id,
+        a.scope_target,
+        a.advisory_id,
+        a.package_name,
+        a.exception_type,
+    ) == (
+        b.scope_type,
+        b.finding_id,
+        b.scope_target,
+        b.advisory_id,
+        b.package_name,
+        b.exception_type,
+    )
+
+
+def _refuse_duplicate(
+    con: duckdb.DuckDBPyConnection,
+    new: records.ExceptionRecord,
+    now: datetime.datetime,
+) -> None:
+    """Refuses an exception identical to one not yet revoked or expired.
+
+    A different reason, approver or expiry does not make a new decision; to
+    change one, revoke the old exception and add the new (owner, 2026-12-26).
+    """
+    gone = (enums.ExceptionStatus.EXPIRED, enums.ExceptionStatus.REVOKED)
+    for old in store.all_exceptions(con):
+        if _same_decision(old, new) and policy.status(old, now) not in gone:
+            raise errors.UserError(
+                f"{old.exception_id} is already in force with the same scope,"
+                " target, advisory, package and type; revoke it first to"
+                " change its reason, approver or expiry",
+                code="EXCEPTION_ALREADY_ACTIVE",
+            )
 
 
 class Revoked(NamedTuple):

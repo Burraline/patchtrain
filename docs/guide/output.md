@@ -74,6 +74,7 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `DATABASE_ROW_INVALID` | A stored row breaks a rule and must be corrected by hand. |
 | `DATABASE_TOO_OLD` | The database was made before the schema was started afresh and cannot be opened. |
 | `DATABASE_UNAVAILABLE` | The database file is missing or in use by another process. |
+| `EXCEPTION_ALREADY_ACTIVE` | An identical exception is already in force; the message names it. |
 | `EXCEPTION_ALREADY_REVOKED` | The exception given is already revoked. |
 | `EXCEPTION_NOT_FOUND` | No exception has the ID given. |
 | `FEED_EXTRACT_MISSING` | A stored feed snapshot has no extract; run sync-feeds --offline. |

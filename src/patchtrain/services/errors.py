@@ -28,6 +28,9 @@ CODES: Final[dict[str, str]] = {
     "afresh and cannot be opened.",
     "DATABASE_UNAVAILABLE": "The database file is missing or in use by "
     "another process.",
+    "EXCEPTION_ALREADY_ACTIVE": (
+        "An identical exception is already in force; the message names it."
+    ),
     "EXCEPTION_ALREADY_REVOKED": "The exception given is already revoked.",
     "EXCEPTION_NOT_FOUND": "No exception has the ID given.",
     "FEED_EXTRACT_MISSING": "A stored feed snapshot has no extract; run "
