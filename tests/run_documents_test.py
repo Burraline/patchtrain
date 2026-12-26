@@ -1151,3 +1151,50 @@ def test_a_second_identical_exception_prints_the_change_1_error(db):
     text = _go(db, *args, "--reason", "other")
     assert text.exit_code == 1
     assert text.stderr.startswith(f"error: {first} is already in force")
+
+
+def _run_outputs(path, tag):
+    """What `report`, `actions`, `plan` and `export` print or write."""
+    outputs = {}
+    for command in (("report",), ("actions",)):
+        result = _go(path, *command, "--format", "json")
+        assert result.exit_code == 0, (command, result.stderr)
+        outputs[command] = result.stdout
+    for command in (("plan",), ("export", "--queue", "PATCH")):
+        target = path.parent / f"{command[0]}-{tag}.out"
+        result = _go(path, *command, "--output", str(target))
+        assert result.exit_code == 0, (command, result.stderr)
+        outputs[command] = target.read_bytes()
+    return outputs
+
+
+def test_keep_runs_prune_leaves_every_run_command_working(
+    tmp_path, monkeypatch
+):
+    """Six syncs, each with new KEV data and an evaluate, then a prune."""
+    clock = [_NOW]
+    monkeypatch.setattr(cli, "_now", lambda: clock[0])
+    fetcher = feed_fakes.Fetcher()
+    monkeypatch.setattr(feed_service, "default_fetcher", lambda: fetcher)
+    path = tmp_path / "sg.duckdb"
+    # pylint: disable-next=protected-access
+    kev = json.loads(feed_fakes._read("kev_sample.json"))
+    assert _go(path, "ingest", _RHEL).exit_code == 0
+    for day in range(6):
+        clock[0] = _NOW + datetime.timedelta(days=day)
+        kev["catalogVersion"] = f"2099.01.0{day + 1}"
+        fetcher.overrides["known_exploited"] = json.dumps(kev).encode()
+        assert _go(path, "sync-feeds").exit_code == 0
+        assert _go(path, "evaluate").exit_code == 0
+    before = _run_outputs(path, "before")
+    pruned, _ = _json(
+        path, "snapshots", "prune", "--keep", "1", "--keep-runs", "2"
+    )
+    kev_feed = next(
+        f for f in pruned["prune"]["feeds"] if f["feed"] == "cisa_kev"
+    )
+    assert (kev_feed["kept"], kev_feed["kept_for_runs"]) == (2, 1)
+    assert kev_feed["removed"] == 4
+    assert _run_outputs(path, "after") == before
+    assert _go(path, "evaluate").exit_code == 0
+    assert _go(path, "sync-feeds", "--offline").exit_code == 0

@@ -388,6 +388,7 @@ def test_the_command_prints_change_1_with_no_actor(env, dry_run):
     assert (document["actor"], document["reason"]) == (None, None)
     assert document["prune"] == {
         "keep": 3,
+        "keep_runs": None,
         "feeds": [
             {
                 "feed": "cisa_kev",
@@ -405,3 +406,111 @@ def test_the_command_prints_change_1_with_no_actor(env, dry_run):
         assert _ids(check, _KEV) == (kev if dry_run else kev[1:])
     finally:
         check.close()
+
+
+# --- --keep-runs (OS-D35) ----------------------------------------------------
+
+
+def _runs(con, ids):
+    """Stores one run a day, each naming that day's snapshot, oldest first."""
+    for day, snapshot_id in enumerate(ids):
+        con.execute(
+            "INSERT INTO evaluation_runs (run_id, started_at, rule_version,"
+            " fleet_rules_hash, included_scan_ids, feed_snapshot_ids,"
+            " teams_hash, domains_hash) VALUES (?, ?, 'r', 'h', [], ?, 't',"
+            " 'd')",
+            [
+                f"run-{day}",
+                (_T0 + datetime.timedelta(days=day, hours=1)).replace(
+                    tzinfo=None
+                ),
+                [snapshot_id],
+            ],
+        )
+
+
+def test_without_keep_runs_every_run_keeps_its_snapshots(env):
+    con, directory, _ = env
+    kev = _store(con, directory, _KEV, 6)
+    _runs(con, kev)
+    result = snapshot_prune.prune(con, directory, 1)
+    assert result.removed == 0
+    assert _ids(con, _KEV) == kev
+    assert result.keep_runs is None
+
+
+def test_keep_runs_keeps_only_what_the_newest_runs_name(env):
+    con, directory, _ = env
+    kev = _store(con, directory, _KEV, 6)
+    _runs(con, kev)
+    result = snapshot_prune.prune(con, directory, 1, keep_runs=2)
+    # The newest is kept by --keep, the one before by the newest two runs.
+    assert _ids(con, _KEV) == kev[4:]
+    (feed,) = result.feeds
+    assert (feed.kept, feed.kept_for_runs, feed.removed) == (
+        2,
+        1,
+        tuple(kev[:4]),
+    )
+    assert all(not (directory / f"cisa_kev/{i}.json").exists() for i in kev[:4])
+    assert snapshot_prune.render(result).splitlines()[-1] == (
+        "4 snapshots removed, 72 bytes freed (kept the newest 1 of each feed"
+        " and what the newest 2 runs name)."
+    )
+
+
+def test_keep_runs_of_one_reads_in_the_singular(env):
+    con, directory, _ = env
+    kev = _store(con, directory, _KEV, 3)
+    _runs(con, kev)
+    result = snapshot_prune.prune(con, directory, 1, keep_runs=1, dry_run=True)
+    assert _ids(con, _KEV) == kev
+    assert snapshot_prune.render(result).splitlines() == [
+        f"cisa_kev: kept 1, would remove 2: {kev[0]}, {kev[1]}",
+        "2 snapshots would be removed (kept the newest 1 of each feed and"
+        " what the newest run names).",
+    ]
+
+
+def test_an_old_run_naming_a_kept_snapshot_changes_nothing(env):
+    con, directory, _ = env
+    kev = _store(con, directory, _KEV, 4)
+    # The oldest run names the newest snapshot; it is kept by --keep anyway.
+    _runs(con, [kev[3], kev[0], kev[1], kev[2]])
+    snapshot_prune.prune(con, directory, 1, keep_runs=1)
+    assert _ids(con, _KEV) == [kev[2], kev[3]]
+
+
+@pytest.mark.parametrize("keep_runs", [0, -1, snapshot_prune.MAX_KEEP + 1])
+def test_a_keep_runs_outside_the_range_is_refused(env, keep_runs):
+    con, directory, _ = env
+    kev = _store(con, directory, _KEV, 3)
+    _runs(con, kev)
+    with pytest.raises(errors.UserError) as caught:
+        snapshot_prune.prune(con, directory, 1, keep_runs=keep_runs)
+    assert str(caught.value) == "--keep-runs must be between 1 and 1000"
+    assert _ids(con, _KEV) == kev
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_the_command_takes_keep_runs_and_reports_it(env, dry_run):
+    con, directory, path = env
+    kev = _store(con, directory, _KEV, 6)
+    _runs(con, kev)
+    con.close()
+    args = ["--keep", "1", "--keep-runs", "2", "--format", "json"]
+    result = _cli(path, *args, *(["--dry-run"] if dry_run else []))
+    assert result.exit_code == 0, result.output
+    document = json.loads(result.stdout)
+    documents.check_change(document)
+    assert document["changed"] == [
+        {"kind": "feed_snapshot", "id": i} for i in kev[:4]
+    ]
+    assert (document["prune"]["keep"], document["prune"]["keep_runs"]) == (
+        1,
+        2,
+    )
+    assert document["prune"]["feeds"][0]["kept_for_runs"] == 1
+    bad = _cli(path, "--keep-runs", "0")
+    assert bad.exit_code == 2
+    assert "error: --keep-runs must be between 1 and 1000" in bad.stderr

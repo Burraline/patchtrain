@@ -3,8 +3,11 @@
 Snapshots are kept so a run can be reproduced, and OSV adds a full copy on
 every sync that sees new data. `snapshots prune --keep N` keeps the newest
 N snapshots of each feed, and every snapshot a stored evaluation run names,
-and removes the rest. Nothing is removed unless the command is run, and the
-command prints what it removed: counts and snapshot IDs, never file content.
+and removes the rest. With `--keep-runs M` only the newest M runs keep
+theirs (OS-D35): an older run keeps its results, and only re-running it
+with its exact feed data is lost. Nothing is removed unless the command
+is run, and the command prints what it removed: counts and snapshot IDs,
+never file content.
 """
 
 import dataclasses
@@ -56,6 +59,8 @@ class PruneResult:
             left alone (not a regular file, or in a linked folder).
         redhat_files: Red Hat mirror files deleted because no remaining
             manifest lists them.
+        keep_runs: The `--keep-runs` value used, or None when every
+            stored run keeps its snapshots.
     """
 
     keep: int
@@ -63,6 +68,7 @@ class PruneResult:
     feeds: tuple[FeedPrune, ...]
     missing_files: int
     redhat_files: int
+    keep_runs: int | None = None
 
     @property
     def removed(self) -> int:
@@ -95,6 +101,7 @@ def prune(
     keep: int,
     *,
     dry_run: bool = False,
+    keep_runs: int | None = None,
 ) -> PruneResult:
     """Removes every snapshot that is neither recent nor named by a run.
 
@@ -108,16 +115,20 @@ def prune(
         keep: How many of the newest snapshots of each feed to keep, 1 to
             `MAX_KEEP`. The newest is always kept, so `--offline` still works.
         dry_run: Report what would be removed, and remove nothing.
+        keep_runs: Keep only what the newest this many runs name, 1 to
+            `MAX_KEEP`; None keeps what every stored run names.
 
     Returns:
         What was kept and removed, feed by feed.
 
     Raises:
-        UserError: `keep` is outside 1 to `MAX_KEEP`.
+        UserError: `keep` or `keep_runs` is outside 1 to `MAX_KEEP`.
     """
     if not 1 <= keep <= MAX_KEEP:
         raise errors.UsageError(f"--keep must be between 1 and {MAX_KEEP}")
-    named = snapshots.snapshot_ids_named_by_runs(con)
+    if keep_runs is not None and not 1 <= keep_runs <= MAX_KEEP:
+        raise errors.UsageError(f"--keep-runs must be between 1 and {MAX_KEEP}")
+    named = snapshots.snapshot_ids_named_by_runs(con, keep_runs)
     planned = []
     for feed_name in enums.FeedName:
         feed = snapshots.all_snapshots(con, feed_name)
@@ -166,6 +177,7 @@ def prune(
         feeds=tuple(feeds),
         missing_files=missing,
         redhat_files=redhat_files,
+        keep_runs=keep_runs,
     )
 
 
@@ -201,7 +213,12 @@ def render(result: PruneResult) -> str:
     total = text.plural(result.removed, "snapshot") + f" {done}"
     if not result.dry_run:
         total += f", {_size(freed)} freed"
-    lines.append(total + f" (kept the newest {result.keep} of each feed).")
+    kept = f"kept the newest {result.keep} of each feed"
+    if result.keep_runs == 1:
+        kept += " and what the newest run names"
+    elif result.keep_runs is not None:
+        kept += f" and what the newest {result.keep_runs} runs name"
+    lines.append(f"{total} ({kept}).")
     if result.redhat_files:
         files = text.plural(result.redhat_files, "Red Hat mirror file")
         lines.append(f"{files} that no remaining manifest lists also removed.")
