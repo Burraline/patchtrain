@@ -367,8 +367,10 @@ def test_an_owner_exception_follows_the_frozen_owner(env, tmp_path):
 def test_list_shows_active_and_past_states(env):
     con, _, _ = env
     active = _add(con)
-    expiring = _add(con, expires=(_T0 + _HOUR).isoformat())
-    revoked = _add(con)
+    expiring = _add(
+        con, advisory="CVE-2099-0002", expires=(_T0 + _HOUR).isoformat()
+    )
+    revoked = _add(con, advisory="CVE-2099-0003")
     service.revoke_exception(
         con, revoked.exception_id, revoked_by="b", reason="r", now=_T0
     )
@@ -595,3 +597,80 @@ def test_invisible_characters_outside_cf_are_cleaned(character, env):
 def test_ordinary_text_is_not_cleaned():
     text = "caf\u00e9 \U0001f600 \u4e2d\u6587 plain"
     assert report_service.clean_text(text, 40) == text
+
+
+# --- duplicates (OS-D34) ------------------------------------------------------
+
+
+def test_an_identical_exception_in_force_is_refused_and_named(env):
+    con, _, _ = env
+    first = _add(con, package="werkzeug")
+    with pytest.raises(errors.UserError) as caught:
+        _add(
+            con,
+            hours=1,
+            package="werkzeug",
+            reason="another reason",
+            approved_by="bob",
+            expires=(_T0 + 96 * _HOUR).isoformat(),
+        )
+    assert caught.value.code == "EXCEPTION_ALREADY_ACTIVE"
+    assert str(caught.value) == (
+        f"{first.exception_id} is already in force with the same scope,"
+        " target, advisory, package and type; revoke it first to change its"
+        " reason, approver or expiry"
+    )
+    assert _count(con) == 1
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"package": "flask"},
+        {"package": "Werkzeug"},
+        {"package": None},
+        {"advisory": "CVE-2099-0002"},
+        {"target": "other-owner"},
+        {"scope": _S.ADVISORY_CLUSTER},
+        {"exception_type": _T.COMPENSATING_CONTROL},
+    ],
+)
+def test_an_exception_differing_in_a_matched_field_is_stored(env, change):
+    con, _, _ = env
+    _add(con, package="werkzeug")
+    _add(con, hours=1, **{"package": "werkzeug", **change})
+    assert _count(con) == 2
+
+
+def test_an_identical_finding_exception_is_refused(env):
+    con, _, _ = env
+    ids = _scan(con, _finding(_A), _finding(_B))
+    kwargs = {"scope": _S.FINDING, "advisory": None}
+    _add(con, target=ids[_A], **kwargs)
+    with pytest.raises(errors.UserError, match="already in force"):
+        _add(con, hours=1, target=ids[_A], **kwargs)
+    _add(con, hours=1, target=ids[_B], **kwargs)
+    assert _count(con) == 2
+
+
+def test_a_revoked_exception_never_blocks_a_new_one(env):
+    con, _, _ = env
+    first = _add(con)
+    service.revoke_exception(
+        con,
+        first.exception_id,
+        revoked_by="alice",
+        reason="done",
+        now=_T0 + _HOUR,
+    )
+    _add(con, hours=2)
+    assert _count(con) == 2
+
+
+def test_an_expired_exception_never_blocks_a_new_one(env):
+    con, _, _ = env
+    _add(con, expires=(_T0 + 2 * _HOUR).isoformat())
+    with pytest.raises(errors.UserError, match="already in force"):
+        _add(con, hours=1)
+    _add(con, hours=2)  # exactly at the expiry it is expired
+    assert _count(con) == 2

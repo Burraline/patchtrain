@@ -1134,3 +1134,20 @@ def test_a_missing_snapshot_file_offline_is_an_error_not_a_traceback(db):
         "error",
         "FEED_INVALID",
     )
+
+
+def test_a_second_identical_exception_prints_the_change_1_error(db):
+    _go(db, "ingest", _RHEL)
+    args = ("exception", "add", "finding", _finding_id(db), "false_positive")
+    added, _ = _json(db, *args, "--reason", "not shipped")
+    document, _ = _json(db, *args, "--reason", "other", exit_code=1)
+    check_change(document)
+    assert (document["status"], document["error"]["code"]) == (
+        "error",
+        "EXCEPTION_ALREADY_ACTIVE",
+    )
+    first = added["exception"]["exception_id"]
+    assert first in document["error"]["message"]
+    text = _go(db, *args, "--reason", "other")
+    assert text.exit_code == 1
+    assert text.stderr.startswith(f"error: {first} is already in force")
