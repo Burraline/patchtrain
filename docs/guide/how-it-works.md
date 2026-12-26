@@ -186,7 +186,7 @@ patchtrain exception list
 patchtrain exception revoke EXCEPTION_ID --reason "..."      # --revoked-by is audit text
 ```
 
-- Scopes: one finding; an advisory for one owner; an advisory on every asset whose application name equals the target exactly (`advisory_cluster`). Order of precedence: finding, then application, then owner. Add `--package` to narrow an advisory scope.
+- Scopes: one finding; an advisory for one owner; an advisory on every asset whose application name equals the target exactly (`advisory_cluster`). Order of precedence: finding, then application, then owner. Add `--package` to narrow an advisory scope. The name is the one the finding is stored under, matched exactly (a PyPI name by its normal form): a Maven `org.apache.logging.log4j:log4j-core`, a scoped npm `@acme/widget`, a Go module `golang.org/x/net`. Letters, digits and `. _ + - : / @`, up to 214 characters.
 - An active exception moves a finding to `SUPPRESSED` (risk accepted, false positive) or to `COMPENSATING_CONTROL`, with the expiry as the review date. An expired or revoked exception stops at the next `evaluate`.
 - `--approved-by` is audit text, not a login.
 - A finding-scoped exception also covers anything later merged into that finding.

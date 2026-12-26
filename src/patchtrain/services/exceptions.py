@@ -31,7 +31,9 @@ TEXT_MAX = 500
 NAME_MAX = 100
 _CLUSTER_MAX = 128  # The same limit ingest puts on an application name.
 _NESSUS_ID = re.compile(r"^NESSUS-\d{1,10}$")
-_PACKAGE = re.compile(r"^[A-Za-z0-9._+-]{1,128}$")
+# `:`, `/` and `@` for a Maven `group:artifact`, a scoped npm name and a Go
+# module path; 214 is npm's longest name (OS-D33, owner 2026-12-26).
+_PACKAGE = re.compile(r"^[A-Za-z0-9._+\-:/@]{1,214}$")
 _REASON_WIDTH = 40
 _NAME_WIDTH = 24
 
