@@ -27,6 +27,7 @@ class FeedSpec:
     count: Callable[[bytes], int]
     extension: str
     enabled_key: str | None = None
+    use_gzip: bool = False
 
 
 @dataclasses.dataclass(frozen=True, slots=True)

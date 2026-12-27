@@ -669,25 +669,19 @@ def sync_feeds(
             download=amazon_enabled and not offline,
             fetch=fetch,
         )
-        _sync_optional(
-            con,
-            directory,
-            results,
-            _DEBIAN,
-            now=now,
-            download=debian_enabled and not offline,
-            fetch=gzip_fetcher
-            or (fetcher if fetcher is not None else default_gzip_fetcher()),
-            sleep=sleep,
-        )
         _sync_provider_feeds(
             con,
             directory,
             results,
             now=now,
-            feed_enabled={"alpine_enabled": alpine_enabled},
+            feed_enabled={
+                "alpine_enabled": alpine_enabled,
+                "debian_enabled": debian_enabled,
+            },
             offline=offline,
             fetch=fetch,
+            gzip_fetch=gzip_fetcher
+            or (fetcher if fetcher is not None else default_gzip_fetcher()),
             sleep=sleep,
         )
         for release in _UBUNTU:
@@ -2383,22 +2377,7 @@ class _OptionalFeed:
     count: Callable[[bytes], int]
     extension: str
     enabled_key: str | None = None
-
-
-def _download_debian(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
-    """Downloads the Debian tracker file and packs it the stored way.
-
-    It is checked by `_DEBIAN.count` before anything is stored.
-    """
-    return debian.normalise(fetch(debian.URL, debian.MAX_DOWNLOAD_BYTES))
-
-
-_DEBIAN = _OptionalFeed(
-    enums.FeedName.DEBIAN_TRACKER,
-    _download_debian,
-    lambda data: debian.validate(data).cves,
-    "json.gz",
-)
+    use_gzip: bool = False
 
 
 def _download_debian_list(
@@ -2426,6 +2405,7 @@ _PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
         spec.count,
         spec.extension,
         spec.enabled_key,
+        spec.use_gzip
     )
     for provider in _OS_PROVIDERS
     for spec in provider.feed_specs
@@ -2468,6 +2448,7 @@ def _sync_provider_feeds(
     feed_enabled: dict[str, bool],
     offline: bool,
     fetch: http.Fetcher,
+    gzip_fetch: http.Fetcher,
     sleep: Callable[[float], None],
 ) -> None:
     """Syncs every optional feed registered by the OS provider registry."""
@@ -2484,7 +2465,7 @@ def _sync_provider_feeds(
             feed,
             now=now,
             download=enabled,
-            fetch=fetch,
+            fetch=gzip_fetch if feed.use_gzip else fetch,
             sleep=sleep,
         )
 

@@ -1350,7 +1350,7 @@ _DEBIAN_HANDLERS: Mapping[
 }
 
 
-def _classify_debian(facts: Facts, debian: Debian) -> Result:
+def classify_debian(facts: Facts, debian: Debian) -> Result:
     """Decides the lifecycle state of a `deb` finding (V2B-D17).
 
     Args:
@@ -2474,7 +2474,7 @@ def _classify(
             facts, ubuntu or Ubuntu(missing=_R.UBUNTU_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.DEB:
-        return _classify_debian(
+        return classify_debian(
             facts, debian or Debian(missing=_R.DEBIAN_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.APK:
