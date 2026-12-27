@@ -1060,7 +1060,7 @@ def _amazon_unknown(reason: enums.LifecycleReason) -> Result:
     return Result(enums.LifecycleState.UNKNOWN, reason)
 
 
-def _classify_amazon(facts: Facts, amazon: Amazon) -> Result:
+def classify_amazon(facts: Facts, amazon: Amazon) -> Result:
     """Decides the lifecycle state of an Amazon Linux RPM finding (V2B-D14).
 
     Amazon's advisories list the builds that fix a CVE, and nothing else. So
@@ -2485,7 +2485,7 @@ def _classify(
     if not_downloaded is not None:
         return _classify_osv(facts, osv_data or Osv(missing=not_downloaded))
     if is_amazon(facts.os.branch):
-        return _classify_amazon(
+        return classify_amazon(
             facts,
             amazon
             or Amazon(missing=enums.LifecycleReason.AMAZON_NOT_DOWNLOADED),

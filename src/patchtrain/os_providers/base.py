@@ -57,7 +57,7 @@ class OSProvider:
     """
 
     os_id: str
-    endoflife_slug: str
+    endoflife_slug: str | None
     compare_versions: Callable[[str, str], int]
     match_branch: Callable[[str], Any | None]  # str -> OsBranch | None
     feed_specs: tuple[FeedSpec, ...]

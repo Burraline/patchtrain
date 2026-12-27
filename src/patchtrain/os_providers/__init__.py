@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from patchtrain.os_providers import alpine as _alpine_mod
+from patchtrain.os_providers import amazon as _amazon_mod
 from patchtrain.os_providers.base import FeedSpec, OSProvider
 
-PROVIDERS: tuple[OSProvider, ...] = (_alpine_mod.PROVIDER,)
+PROVIDERS: tuple[OSProvider, ...] = (
+    _alpine_mod.PROVIDER,
+    _amazon_mod.PROVIDER,
+)
 
 PROVIDERS_BY_ID: dict[str, OSProvider] = {p.os_id: p for p in PROVIDERS}
 
