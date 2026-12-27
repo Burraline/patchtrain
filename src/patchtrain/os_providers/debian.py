@@ -25,9 +25,7 @@ def _match_branch(release: str) -> OsBranch | None:
     return OsBranch(enums.OsFamily.DEBIAN, major, f"debian-{major}", False)
 
 
-def _download_debian(
-    fetch: http.Fetcher, _: Callable[[float], None]
-) -> bytes:
+def _download_debian(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
     """Downloads the Debian tracker file and packs it the stored way."""
     return debian_feed.normalise(
         fetch(debian_feed.URL, debian_feed.MAX_DOWNLOAD_BYTES)

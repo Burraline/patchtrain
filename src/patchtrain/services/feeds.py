@@ -2395,7 +2395,7 @@ _PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
         spec.count,
         spec.extension,
         spec.enabled_key,
-        spec.use_gzip
+        spec.use_gzip,
     )
     for provider in _OS_PROVIDERS
     for spec in provider.feed_specs

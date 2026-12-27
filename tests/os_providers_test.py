@@ -31,9 +31,7 @@ def test_get_provider_raises_for_unknown_os() -> None:
 
 def test_provider_feed_sync_order_is_preserved() -> None:
     feeds = [
-        spec.feed_name
-        for provider in PROVIDERS
-        for spec in provider.feed_specs
+        spec.feed_name for provider in PROVIDERS for spec in provider.feed_specs
     ]
     assert feeds[0] == enums.FeedName.DEBIAN_TRACKER
     assert feeds[1] == enums.FeedName.ALPINE_SECDB
