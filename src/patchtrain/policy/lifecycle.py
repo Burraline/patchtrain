@@ -1060,7 +1060,7 @@ def _amazon_unknown(reason: enums.LifecycleReason) -> Result:
     return Result(enums.LifecycleState.UNKNOWN, reason)
 
 
-def _classify_amazon(facts: Facts, amazon: Amazon) -> Result:
+def classify_amazon(facts: Facts, amazon: Amazon) -> Result:
     """Decides the lifecycle state of an Amazon Linux RPM finding (V2B-D14).
 
     Amazon's advisories list the builds that fix a CVE, and nothing else. So
@@ -1350,7 +1350,7 @@ _DEBIAN_HANDLERS: Mapping[
 }
 
 
-def _classify_debian(facts: Facts, debian: Debian) -> Result:
+def classify_debian(facts: Facts, debian: Debian) -> Result:
     """Decides the lifecycle state of a `deb` finding (V2B-D17).
 
     Args:
@@ -1520,7 +1520,7 @@ def _ubuntu_newest(
         return None
 
 
-def _classify_ubuntu(facts: Facts, ubuntu: Ubuntu) -> Result:
+def classify_ubuntu(facts: Facts, ubuntu: Ubuntu) -> Result:
     """Decides the lifecycle state of a `deb` finding on Ubuntu.
 
     `_ubuntu_result` reads the release's own data; on a release past its
@@ -1686,7 +1686,7 @@ _UBUNTU_FIX_KINDS: Sequence[tuple[bool, enums.LifecycleReason]] = (
 _UBUNTU_UNDER_INVESTIGATION = "under_investigation"
 
 
-def _classify_alpine(facts: Facts, alpine: Alpine) -> Result:
+def classify_alpine(facts: Facts, alpine: Alpine) -> Result:
     """Decides the lifecycle state of an `apk` finding (V2B-D17).
 
     SecDB lists fixes only. With several fixes for one CVE the newest is
@@ -2470,22 +2470,22 @@ def _classify(
     if facts.ecosystem == enums.PackageEcosystem.DEB and is_ubuntu(
         facts.os.branch
     ):
-        return _classify_ubuntu(
+        return classify_ubuntu(
             facts, ubuntu or Ubuntu(missing=_R.UBUNTU_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.DEB:
-        return _classify_debian(
+        return classify_debian(
             facts, debian or Debian(missing=_R.DEBIAN_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.APK:
-        return _classify_alpine(
+        return classify_alpine(
             facts, alpine or Alpine(missing=_R.ALPINE_NOT_DOWNLOADED)
         )
     not_downloaded = OSV_NOT_DOWNLOADED.get(facts.ecosystem or _E_RPM)
     if not_downloaded is not None:
         return _classify_osv(facts, osv_data or Osv(missing=not_downloaded))
     if is_amazon(facts.os.branch):
-        return _classify_amazon(
+        return classify_amazon(
             facts,
             amazon
             or Amazon(missing=enums.LifecycleReason.AMAZON_NOT_DOWNLOADED),

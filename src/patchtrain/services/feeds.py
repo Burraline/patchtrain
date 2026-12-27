@@ -36,6 +36,7 @@ from patchtrain.feeds import ubuntu_vex
 from patchtrain.policy import osv as osv_policy
 from patchtrain.policy import pep440_version
 from patchtrain.policy import upgrade_warnings
+from patchtrain.os_providers import PROVIDERS as _OS_PROVIDERS
 from patchtrain.services import errors
 from patchtrain.services import feed_progress
 from patchtrain.services import redhat_mirror
@@ -668,38 +669,22 @@ def sync_feeds(
             download=amazon_enabled and not offline,
             fetch=fetch,
         )
-        _sync_optional(
+        _sync_provider_feeds(
             con,
             directory,
             results,
-            _DEBIAN,
             now=now,
-            download=debian_enabled and not offline,
-            fetch=gzip_fetcher
+            feed_enabled={
+                "alpine_enabled": alpine_enabled,
+                "debian_enabled": debian_enabled,
+                "ubuntu_enabled": ubuntu_enabled,
+            },
+            offline=offline,
+            fetch=fetch,
+            gzip_fetch=gzip_fetcher
             or (fetcher if fetcher is not None else default_gzip_fetcher()),
             sleep=sleep,
         )
-        _sync_optional(
-            con,
-            directory,
-            results,
-            _ALPINE,
-            now=now,
-            download=alpine_enabled and not offline,
-            fetch=fetch,
-            sleep=sleep,
-        )
-        for release in _UBUNTU:
-            _sync_optional(
-                con,
-                directory,
-                results,
-                release,
-                now=now,
-                download=ubuntu_enabled and not offline,
-                fetch=fetch,
-                sleep=sleep,
-            )
         ensure_ubuntu_extracts(con, directory, now=now)
         _sync_ubuntu_vex(
             con,
@@ -2372,28 +2357,17 @@ class _OptionalFeed:
             checked.
         count: Counts the records of stored bytes, checking them again.
         extension: The snapshot file's extension.
+        enabled_key: When set, the name of the boolean kwarg in
+            ``sync_feeds`` that gates this feed.  ``None`` means always
+            enabled.
     """
 
     feed: enums.FeedName
     download: Callable[[http.Fetcher, Callable[[float], None]], bytes]
     count: Callable[[bytes], int]
     extension: str
-
-
-def _download_debian(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
-    """Downloads the Debian tracker file and packs it the stored way.
-
-    It is checked by `_DEBIAN.count` before anything is stored.
-    """
-    return debian.normalise(fetch(debian.URL, debian.MAX_DOWNLOAD_BYTES))
-
-
-_DEBIAN = _OptionalFeed(
-    enums.FeedName.DEBIAN_TRACKER,
-    _download_debian,
-    lambda data: debian.validate(data).cves,
-    "json.gz",
-)
+    enabled_key: str | None = None
+    use_gzip: bool = False
 
 
 def _download_debian_list(
@@ -2414,39 +2388,49 @@ _DEBIAN_LIST = _OptionalFeed(
     lambda data: debian_cve_list.parse(data).entries,
     "txt.gz",
 )
-_ALPINE = _OptionalFeed(
-    enums.FeedName.ALPINE_SECDB,
-    alpine.download,
-    lambda data: alpine.parse(data).fix_count,
-    "json",
+_PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
+    _OptionalFeed(
+        spec.feed_name,
+        spec.download,
+        spec.count,
+        spec.extension,
+        spec.enabled_key,
+        spec.use_gzip,
+    )
+    for provider in _OS_PROVIDERS
+    for spec in provider.feed_specs
 )
 
 
-def _ubuntu_spec(feed: enums.FeedName) -> _OptionalFeed:
-    """How to download, store and count one Ubuntu release's OVAL file.
-
-    Args:
-        feed: The release's feed (`ubuntu_jammy`).
-
-    Returns:
-        The spec. The file is stored as Canonical sends it (bzip2); the
-        count is the release's CVEs that name a package, and it checks the
-        whole file first.
-    """
-    release = ubuntu.RELEASES[feed]
-
-    def download(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
-        return fetch(release.url, ubuntu.MAX_DOWNLOAD_BYTES)
-
-    return _OptionalFeed(
-        feed,
-        download,
-        lambda data: ubuntu.validate(data, feed).cves,
-        "xml.bz2",
-    )
-
-
-_UBUNTU = tuple(_ubuntu_spec(feed) for feed in ubuntu.FEEDS)
+def _sync_provider_feeds(
+    con: duckdb.DuckDBPyConnection,
+    directory: pathlib.Path,
+    results: list[FeedSyncResult],
+    *,
+    now: datetime.datetime,
+    feed_enabled: dict[str, bool],
+    offline: bool,
+    fetch: http.Fetcher,
+    gzip_fetch: http.Fetcher,
+    sleep: Callable[[float], None],
+) -> None:
+    """Syncs every optional feed registered by the OS provider registry."""
+    for feed in _PROVIDER_FEEDS:
+        enabled = (
+            feed_enabled.get(feed.enabled_key, True)
+            if feed.enabled_key is not None
+            else True
+        ) and not offline
+        _sync_optional(
+            con,
+            directory,
+            results,
+            feed,
+            now=now,
+            download=enabled,
+            fetch=gzip_fetch if feed.use_gzip else fetch,
+            sleep=sleep,
+        )
 
 
 def _sync_optional(
