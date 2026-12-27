@@ -685,7 +685,7 @@ def sync_feeds(
             directory,
             results,
             now=now,
-            alpine_enabled=alpine_enabled,
+            feed_enabled={"alpine_enabled": alpine_enabled},
             offline=offline,
             fetch=fetch,
             sleep=sleep,
@@ -2373,12 +2373,16 @@ class _OptionalFeed:
             checked.
         count: Counts the records of stored bytes, checking them again.
         extension: The snapshot file's extension.
+        enabled_key: When set, the name of the boolean kwarg in
+            ``sync_feeds`` that gates this feed.  ``None`` means always
+            enabled.
     """
 
     feed: enums.FeedName
     download: Callable[[http.Fetcher, Callable[[float], None]], bytes]
     count: Callable[[bytes], int]
     extension: str
+    enabled_key: str | None = None
 
 
 def _download_debian(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
@@ -2416,7 +2420,13 @@ _DEBIAN_LIST = _OptionalFeed(
     "txt.gz",
 )
 _PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
-    _OptionalFeed(spec.feed_name, spec.download, spec.count, spec.extension)
+    _OptionalFeed(
+        spec.feed_name,
+        spec.download,
+        spec.count,
+        spec.extension,
+        spec.enabled_key,
+    )
     for provider in _OS_PROVIDERS
     for spec in provider.feed_specs
 )
@@ -2455,15 +2465,18 @@ def _sync_provider_feeds(
     results: list[FeedSyncResult],
     *,
     now: datetime.datetime,
-    alpine_enabled: bool,
+    feed_enabled: dict[str, bool],
     offline: bool,
     fetch: http.Fetcher,
     sleep: Callable[[float], None],
 ) -> None:
     """Syncs every optional feed registered by the OS provider registry."""
     for feed in _PROVIDER_FEEDS:
-        is_alpine = feed.feed == enums.FeedName.ALPINE_SECDB
-        enabled = (alpine_enabled if is_alpine else True) and not offline
+        enabled = (
+            feed_enabled.get(feed.enabled_key, True)
+            if feed.enabled_key is not None
+            else True
+        ) and not offline
         _sync_optional(
             con,
             directory,

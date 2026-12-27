@@ -17,12 +17,16 @@ class FeedSpec:
         count: Counts the records of stored bytes, checking them again.
         extension: The snapshot file's extension, e.g. ``"json"`` or
             ``"json.gz"``.
+        enabled_key: When set, the name of the boolean kwarg in
+            ``sync_feeds`` that gates this feed (e.g.
+            ``"alpine_enabled"``).  ``None`` means always enabled.
     """
 
     feed_name: Any  # enums.FeedName — kept as Any to avoid a domain import
     download: Callable[..., bytes]
     count: Callable[[bytes], int]
     extension: str
+    enabled_key: str | None = None
 
 
 @dataclasses.dataclass(frozen=True, slots=True)

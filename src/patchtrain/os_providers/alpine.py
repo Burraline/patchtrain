@@ -7,14 +7,12 @@ from patchtrain.feeds import alpine as alpine_feed
 from patchtrain.ingest.os_branch import _alpine as _match_alpine_branch
 from patchtrain.os_providers.base import FeedSpec, OSProvider
 from patchtrain.policy import apk_version
-from patchtrain.policy import lifecycle as _lifecycle
+from patchtrain.policy.lifecycle import Alpine, Facts, Result, classify_alpine
 
 
-def _resolve_lifecycle(facts: object, alpine_data: object) -> object:
-    """Dispatches to lifecycle._classify_alpine."""
-    return _lifecycle._classify_alpine(  # pylint: disable=protected-access
-        facts, alpine_data  # type: ignore[arg-type]
-    )
+def _resolve_lifecycle(facts: Facts, alpine_data: Alpine) -> Result:
+    """Dispatches to lifecycle.classify_alpine."""
+    return classify_alpine(facts, alpine_data)
 
 
 PROVIDER = OSProvider(
@@ -28,6 +26,7 @@ PROVIDER = OSProvider(
             download=alpine_feed.download,
             count=lambda data: alpine_feed.parse(data).fix_count,
             extension="json",
+            enabled_key="alpine_enabled",
         ),
     ),
     resolve_lifecycle=_resolve_lifecycle,

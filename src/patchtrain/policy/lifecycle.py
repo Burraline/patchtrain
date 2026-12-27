@@ -1686,7 +1686,7 @@ _UBUNTU_FIX_KINDS: Sequence[tuple[bool, enums.LifecycleReason]] = (
 _UBUNTU_UNDER_INVESTIGATION = "under_investigation"
 
 
-def _classify_alpine(facts: Facts, alpine: Alpine) -> Result:
+def classify_alpine(facts: Facts, alpine: Alpine) -> Result:
     """Decides the lifecycle state of an `apk` finding (V2B-D17).
 
     SecDB lists fixes only. With several fixes for one CVE the newest is
@@ -2478,7 +2478,7 @@ def _classify(
             facts, debian or Debian(missing=_R.DEBIAN_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.APK:
-        return _classify_alpine(
+        return classify_alpine(
             facts, alpine or Alpine(missing=_R.ALPINE_NOT_DOWNLOADED)
         )
     not_downloaded = OSV_NOT_DOWNLOADED.get(facts.ecosystem or _E_RPM)
