@@ -1,7 +1,7 @@
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/patchtrain-lockup-on-dark.svg">
-    <img src="docs/images/patchtrain-lockup-on-light.svg" alt="Patchtrain by Burraline" width="263" height="64">
+    <img src="docs/images/patchtrain-lockup-on-light.svg" alt="Patchtrain" width="263" height="64">
   </picture>
 </p>
 
