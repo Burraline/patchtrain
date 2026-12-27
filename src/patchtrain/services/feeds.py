@@ -677,6 +677,7 @@ def sync_feeds(
             feed_enabled={
                 "alpine_enabled": alpine_enabled,
                 "debian_enabled": debian_enabled,
+                "ubuntu_enabled": ubuntu_enabled,
             },
             offline=offline,
             fetch=fetch,
@@ -684,17 +685,6 @@ def sync_feeds(
             or (fetcher if fetcher is not None else default_gzip_fetcher()),
             sleep=sleep,
         )
-        for release in _UBUNTU:
-            _sync_optional(
-                con,
-                directory,
-                results,
-                release,
-                now=now,
-                download=ubuntu_enabled and not offline,
-                fetch=fetch,
-                sleep=sleep,
-            )
         ensure_ubuntu_extracts(con, directory, now=now)
         _sync_ubuntu_vex(
             con,
@@ -2410,33 +2400,6 @@ _PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
     for provider in _OS_PROVIDERS
     for spec in provider.feed_specs
 )
-
-
-def _ubuntu_spec(feed: enums.FeedName) -> _OptionalFeed:
-    """How to download, store and count one Ubuntu release's OVAL file.
-
-    Args:
-        feed: The release's feed (`ubuntu_jammy`).
-
-    Returns:
-        The spec. The file is stored as Canonical sends it (bzip2); the
-        count is the release's CVEs that name a package, and it checks the
-        whole file first.
-    """
-    release = ubuntu.RELEASES[feed]
-
-    def download(fetch: http.Fetcher, _: Callable[[float], None]) -> bytes:
-        return fetch(release.url, ubuntu.MAX_DOWNLOAD_BYTES)
-
-    return _OptionalFeed(
-        feed,
-        download,
-        lambda data: ubuntu.validate(data, feed).cves,
-        "xml.bz2",
-    )
-
-
-_UBUNTU = tuple(_ubuntu_spec(feed) for feed in ubuntu.FEEDS)
 
 
 def _sync_provider_feeds(

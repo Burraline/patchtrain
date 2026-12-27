@@ -1520,7 +1520,7 @@ def _ubuntu_newest(
         return None
 
 
-def _classify_ubuntu(facts: Facts, ubuntu: Ubuntu) -> Result:
+def classify_ubuntu(facts: Facts, ubuntu: Ubuntu) -> Result:
     """Decides the lifecycle state of a `deb` finding on Ubuntu.
 
     `_ubuntu_result` reads the release's own data; on a release past its
@@ -2470,7 +2470,7 @@ def _classify(
     if facts.ecosystem == enums.PackageEcosystem.DEB and is_ubuntu(
         facts.os.branch
     ):
-        return _classify_ubuntu(
+        return classify_ubuntu(
             facts, ubuntu or Ubuntu(missing=_R.UBUNTU_NOT_DOWNLOADED)
         )
     if facts.ecosystem == enums.PackageEcosystem.DEB:
