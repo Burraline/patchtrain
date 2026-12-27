@@ -36,6 +36,7 @@ from patchtrain.feeds import ubuntu_vex
 from patchtrain.policy import osv as osv_policy
 from patchtrain.policy import pep440_version
 from patchtrain.policy import upgrade_warnings
+from patchtrain.os_providers import PROVIDERS as _OS_PROVIDERS
 from patchtrain.services import errors
 from patchtrain.services import feed_progress
 from patchtrain.services import redhat_mirror
@@ -679,13 +680,13 @@ def sync_feeds(
             or (fetcher if fetcher is not None else default_gzip_fetcher()),
             sleep=sleep,
         )
-        _sync_optional(
+        _sync_provider_feeds(
             con,
             directory,
             results,
-            _ALPINE,
             now=now,
-            download=alpine_enabled and not offline,
+            alpine_enabled=alpine_enabled,
+            offline=offline,
             fetch=fetch,
             sleep=sleep,
         )
@@ -2414,11 +2415,10 @@ _DEBIAN_LIST = _OptionalFeed(
     lambda data: debian_cve_list.parse(data).entries,
     "txt.gz",
 )
-_ALPINE = _OptionalFeed(
-    enums.FeedName.ALPINE_SECDB,
-    alpine.download,
-    lambda data: alpine.parse(data).fix_count,
-    "json",
+_PROVIDER_FEEDS: tuple[_OptionalFeed, ...] = tuple(
+    _OptionalFeed(spec.feed_name, spec.download, spec.count, spec.extension)
+    for provider in _OS_PROVIDERS
+    for spec in provider.feed_specs
 )
 
 
@@ -2447,6 +2447,33 @@ def _ubuntu_spec(feed: enums.FeedName) -> _OptionalFeed:
 
 
 _UBUNTU = tuple(_ubuntu_spec(feed) for feed in ubuntu.FEEDS)
+
+
+def _sync_provider_feeds(
+    con: duckdb.DuckDBPyConnection,
+    directory: pathlib.Path,
+    results: list[FeedSyncResult],
+    *,
+    now: datetime.datetime,
+    alpine_enabled: bool,
+    offline: bool,
+    fetch: http.Fetcher,
+    sleep: Callable[[float], None],
+) -> None:
+    """Syncs every optional feed registered by the OS provider registry."""
+    for feed in _PROVIDER_FEEDS:
+        is_alpine = feed.feed == enums.FeedName.ALPINE_SECDB
+        enabled = (alpine_enabled if is_alpine else True) and not offline
+        _sync_optional(
+            con,
+            directory,
+            results,
+            feed,
+            now=now,
+            download=enabled,
+            fetch=fetch,
+            sleep=sleep,
+        )
 
 
 def _sync_optional(

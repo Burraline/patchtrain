@@ -96,6 +96,7 @@ type = "layers"
 layers = [
   "patchtrain.cli",
   "patchtrain.services",
+  "patchtrain.os_providers",
   "patchtrain.policy | patchtrain.ingest | patchtrain.feeds | patchtrain.store",
   "patchtrain.domain",
 ]

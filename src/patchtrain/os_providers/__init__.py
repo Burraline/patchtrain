@@ -1,0 +1,24 @@
+"""OS provider registry."""
+
+from __future__ import annotations
+
+from patchtrain.os_providers import alpine as _alpine_mod
+from patchtrain.os_providers.base import FeedSpec, OSProvider
+
+PROVIDERS: tuple[OSProvider, ...] = (_alpine_mod.PROVIDER,)
+
+PROVIDERS_BY_ID: dict[str, OSProvider] = {p.os_id: p for p in PROVIDERS}
+
+
+def get_provider(os_id: str) -> OSProvider:
+    """Returns the provider for *os_id*, or raises ``KeyError``."""
+    return PROVIDERS_BY_ID[os_id]
+
+
+__all__ = [
+    "PROVIDERS",
+    "PROVIDERS_BY_ID",
+    "FeedSpec",
+    "OSProvider",
+    "get_provider",
+]
