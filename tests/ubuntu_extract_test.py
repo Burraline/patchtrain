@@ -7,14 +7,13 @@ malformed one must never be read as if it were right.
 """
 
 import datetime
-import os
 import gzip
 import json
+import os
 
 import feed_fakes
 import pytest
 import ubuntu_lifecycle_test as lifecycle_case
-
 
 from patchtrain.domain import enums
 from patchtrain.feeds import errors as feed_errors
@@ -22,8 +21,7 @@ from patchtrain.feeds import ubuntu
 from patchtrain.services import errors
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import snapshot_prune
-from patchtrain.store import db
-from patchtrain.store import snapshots
+from patchtrain.store import db, snapshots
 
 _JAMMY = enums.FeedName.UBUNTU_JAMMY
 _NOW = datetime.datetime(2026, 12, 11, 9, 0, tzinfo=datetime.timezone.utc)
@@ -408,10 +406,14 @@ def test_prune_removes_an_old_snapshots_extract_with_it(env):
 
 def test_a_dry_run_prune_keeps_the_extract(env):
     con, directory = env
+    old = snapshots.latest_snapshot(con, _JAMMY)
     old_extract = directory / _row(con)[0][2]
+    size = (
+        old_extract.stat().st_size + (directory / old.local_path).stat().st_size
+    )
     _sync_newer(con, directory)
     result = snapshot_prune.prune(con, directory, 1, dry_run=True)
     jammy = next(f for f in result.feeds if f.feed == _JAMMY)
-    assert len(jammy.removed) == 1
+    assert (jammy.removed, jammy.freed_bytes) == ((old.snapshot_id,), size)
     assert old_extract.exists()
     assert len([r for r in _row(con) if r[0].startswith("ubuntu_jammy")]) == 2
