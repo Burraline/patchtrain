@@ -19,12 +19,12 @@ from patchtrain.feeds import redhat_csaf
 from patchtrain.services import errors
 from patchtrain.services import feeds as feed_service
 from patchtrain.services import snapshot_prune
-from patchtrain.store import db
-from patchtrain.store import snapshots
+from patchtrain.store import db, snapshots
 
 _T0 = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
 _NPM = enums.FeedName.OSV_NPM
 _KEV = enums.FeedName.CISA_KEV
+_JAMMY = enums.FeedName.UBUNTU_JAMMY
 
 
 @pytest.fixture(name="env")
@@ -105,9 +105,53 @@ def test_a_dry_run_removes_nothing_and_says_what_it_would(env):
     assert _ids(con, _NPM) == npm
     assert all((directory / f"osv_npm/{i}.json").exists() for i in npm)
     assert snapshot_prune.render(result).splitlines() == [
-        f"osv_npm: kept 1, would remove 3: {npm[0]}, {npm[1]}, {npm[2]}",
-        "3 snapshots would be removed (kept the newest 1 of each feed).",
+        f"osv_npm: kept 1, would remove 3: {npm[0]}, {npm[1]}, {npm[2]}"
+        " (51 bytes)",
+        "3 snapshots would be removed, 51 bytes freed"
+        " (kept the newest 1 of each feed).",
     ]
+
+
+def test_dry_run_matches_real_prune_freed_bytes_including_extracts(
+    tmp_path,
+):
+    dry_path = tmp_path / "dry" / "vr.duckdb"
+    real_path = tmp_path / "real" / "vr.duckdb"
+    dry_path.parent.mkdir()
+    real_path.parent.mkdir()
+    dry_con = db.connect(dry_path)
+    real_con = db.connect(real_path)
+    dry_dir = feed_service.snapshot_directory(dry_path)
+    real_dir = feed_service.snapshot_directory(real_path)
+    old_jammy_id = ""
+    try:
+        for con, directory in ((dry_con, dry_dir), (real_con, real_dir)):
+            npm = _store(con, directory, _NPM, 2)
+            jammy = _store(con, directory, _JAMMY, 2)
+            old_jammy_id = jammy[0]
+            extract = (
+                directory / "ubuntu_jammy" / f"{old_jammy_id}.extract.json.gz"
+            )
+            extract.parent.mkdir(parents=True, exist_ok=True)
+            extract.write_bytes(b"extracted-data")
+            assert len(npm) == 2
+
+        dry_result = snapshot_prune.prune(dry_con, dry_dir, 1, dry_run=True)
+        real_result = snapshot_prune.prune(real_con, real_dir, 1, dry_run=False)
+    finally:
+        dry_con.close()
+        real_con.close()
+
+    assert dry_result.feeds == real_result.feeds
+    assert dry_result.missing_files == real_result.missing_files
+    assert dry_result.redhat_files == real_result.redhat_files
+    assert all(feed.freed_bytes > 0 for feed in dry_result.feeds)
+    assert (
+        dry_dir / "ubuntu_jammy" / f"{old_jammy_id}.extract.json.gz"
+    ).exists()
+    assert not (
+        real_dir / "ubuntu_jammy" / f"{old_jammy_id}.extract.json.gz"
+    ).exists()
 
 
 def test_the_default_keep_is_three():
@@ -395,7 +439,7 @@ def test_the_command_prints_change_1_with_no_actor(env, dry_run):
                 "kept": 3,
                 "kept_for_runs": 0,
                 "removed": 1,
-                "freed_bytes": 0 if dry_run else 18,
+                "freed_bytes": 18,
             }
         ],
         "missing_files": 0,
@@ -466,9 +510,9 @@ def test_keep_runs_of_one_reads_in_the_singular(env):
     result = snapshot_prune.prune(con, directory, 1, keep_runs=1, dry_run=True)
     assert _ids(con, _KEV) == kev
     assert snapshot_prune.render(result).splitlines() == [
-        f"cisa_kev: kept 1, would remove 2: {kev[0]}, {kev[1]}",
-        "2 snapshots would be removed (kept the newest 1 of each feed and"
-        " what the newest run names).",
+        f"cisa_kev: kept 1, would remove 2: {kev[0]}, {kev[1]} (36 bytes)",
+        "2 snapshots would be removed, 36 bytes freed"
+        " (kept the newest 1 of each feed and what the newest run names).",
     ]
 
 

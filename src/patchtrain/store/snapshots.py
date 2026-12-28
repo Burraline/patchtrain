@@ -19,8 +19,7 @@ from collections.abc import Collection, Iterator
 
 import duckdb
 
-from patchtrain.domain import enums
-from patchtrain.domain import records
+from patchtrain.domain import enums, records
 from patchtrain.store import timeutil
 
 _DIR_MODE = 0o700
@@ -961,6 +960,90 @@ def remove_extract_file(
     return _unlink_in_feed(
         directory, snapshot.feed_name, _extract_name(snapshot)
     )
+
+
+def snapshot_file_size(
+    directory: pathlib.Path, snapshot: records.SnapshotRecord
+) -> int | None:
+    """Returns a snapshot's file size in bytes without deleting it.
+
+    Mirrors `remove_snapshot_file`'s folder, link, and fallback rules.
+
+    Args:
+        directory: Root directory for snapshot files.
+        snapshot: The snapshot whose file size is measured.
+
+    Returns:
+        The size in bytes, or None when missing, not a regular file, or
+        blocked by a linked folder.
+    """
+    folder, _, name = snapshot.local_path.partition("/")
+    if folder != snapshot.feed_name.value or not name or "/" in name:
+        return _own_files_size(directory, snapshot)
+    return _stat_in_feed(directory, snapshot.feed_name, name)
+
+
+def extract_file_size(
+    directory: pathlib.Path, snapshot: records.SnapshotRecord
+) -> int | None:
+    """Returns a snapshot's extract size in bytes without deleting it.
+
+    Args:
+        directory: Root directory for snapshot files.
+        snapshot: The snapshot whose extract size is measured.
+
+    Returns:
+        The size in bytes, or None when absent or blocked by a linked folder.
+    """
+    return _stat_in_feed(directory, snapshot.feed_name, _extract_name(snapshot))
+
+
+def _own_files_size(
+    directory: pathlib.Path, snapshot: records.SnapshotRecord
+) -> int | None:
+    """Sums regular files in a feed folder matching `<snapshot_id>.<ext>`."""
+    own = re.compile(re.escape(snapshot.snapshot_id) + r"\.[A-Za-z0-9]+")
+    try:
+        with _folder(directory, snapshot.feed_name) as held:
+            if held is None:
+                return None
+            names = [n for n in os.listdir(held) if own.fullmatch(n)]
+            total = 0
+            matched = False
+            for name in names:
+                st = _lstat_in_held(held, name)
+                if st is not None:
+                    total += st.st_size
+                    matched = True
+            return total if matched else None
+    except _Linked:
+        return None
+
+
+def _stat_in_feed(
+    directory: pathlib.Path, feed_name: enums.FeedName, name: str
+) -> int | None:
+    """Returns the size of one regular file in a feed folder, or None."""
+    try:
+        with _folder(directory, feed_name) as held:
+            if held is None:
+                return None
+            st = _lstat_in_held(held, name)
+            return st.st_size if st is not None else None
+    except _Linked:
+        return None
+
+
+def _lstat_in_held(held: int, name: str) -> os.stat_result | None:
+    """Stats `name` relative to open dir fd
+    `held` without following symlinks."""
+    try:
+        st = os.stat(name, dir_fd=held, follow_symlinks=False)
+    except OSError:
+        return None
+    if not stat.S_ISREG(st.st_mode):
+        return None
+    return st
 
 
 def _unlink_own_files(

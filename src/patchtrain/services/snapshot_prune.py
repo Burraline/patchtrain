@@ -15,9 +15,7 @@ import pathlib
 
 import duckdb
 
-from patchtrain.domain import enums
-from patchtrain.domain import records
-from patchtrain.domain import text
+from patchtrain.domain import enums, records, text
 from patchtrain.services import errors
 from patchtrain.services import feeds as feed_service
 from patchtrain.store import snapshots
@@ -36,8 +34,8 @@ class FeedPrune:
         kept_for_runs: Of those, how many stay only because a stored run
             names them (they are older than the newest `keep`).
         removed: The removed snapshots' IDs, oldest first.
-        freed_bytes: Bytes of snapshot files and their extracts deleted.
-            Zero on a dry run.
+        freed_bytes: Bytes of snapshot files and their extracts deleted, or
+            estimated on a dry run.
     """
 
     feed: enums.FeedName
@@ -144,8 +142,16 @@ def prune(
     missing = 0
     for feed_name, feed, remove, for_runs in planned:
         freed = 0
-        if not dry_run:
-            for snapshot in remove:
+        for snapshot in remove:
+            if dry_run:
+                size = snapshots.snapshot_file_size(directory, snapshot)
+                if size is None:
+                    missing += 1
+                else:
+                    freed += size
+                # Its extract, if it has one, goes with it.
+                freed += snapshots.extract_file_size(directory, snapshot) or 0
+            else:
                 size = snapshots.remove_snapshot_file(directory, snapshot)
                 if size is None:
                     missing += 1
@@ -205,14 +211,12 @@ def render(result: PruneResult) -> str:
             line += f" ({feed.kept_for_runs} named by a stored run)"
         if feed.removed:
             line += f", {verb} {len(feed.removed)}: " + ", ".join(feed.removed)
-            if not result.dry_run:
-                line += f" ({_size(feed.freed_bytes)})"
+            line += f" ({_size(feed.freed_bytes)})"
         lines.append(line)
     freed = sum(feed.freed_bytes for feed in result.feeds)
     done = "would be removed" if result.dry_run else "removed"
     total = text.plural(result.removed, "snapshot") + f" {done}"
-    if not result.dry_run:
-        total += f", {_size(freed)} freed"
+    total += f", {_size(freed)} freed"
     kept = f"kept the newest {result.keep} of each feed"
     if result.keep_runs == 1:
         kept += " and what the newest run names"

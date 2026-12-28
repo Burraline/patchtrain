@@ -195,7 +195,7 @@ Without `--format json`, `context-coverage --assets` prints the same as a table.
 - `changed_at`: the time of the change.
 - `exception` (an add or a revoke): the exception as `exceptions/1` writes it, with its status at `changed_at`.
 - `unmerge` (an unmerge): `asset_id`, `merged_into` and `findings_unmerged`.
-- `prune` (a prune): `keep`, `keep_runs` (`null` without `--keep-runs`), and for each feed `kept`, `kept_for_runs`, `removed` and `freed_bytes`, then `missing_files` and `redhat_files`.
+- `prune` (a prune): `keep`, `keep_runs` (`null` without `--keep-runs`), and for each feed `kept`, `kept_for_runs`, `removed` and `freed_bytes` (bytes freed, or that `--dry-run` would free from snapshot files and extracts), then `missing_files` and `redhat_files`.
 
 The IDs can name a host: an unmerged asset ID such as `ip:192.0.2.30` does. A failure prints the `change/1` error document.
 
