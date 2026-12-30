@@ -13,9 +13,9 @@
 # are cloned and read, never built.
 #
 # Everything is written under WORK_DIR, which must be outside the
-# repository: raw reports in out/, clones in repos/, and the database,
-# plan.json and plan.brief.txt at the top. Raw scan output never goes
-# into the repository.
+# repository: raw reports in out/, clones in repos/, and the database and
+# plan.json at the top, with plan.brief.txt when the plan has packages to
+# upgrade. Raw scan output never goes into the repository.
 #
 # Needs trivy, grype, git and patchtrain on PATH (PATCHTRAIN overrides the
 # command). sync-feeds downloads the public feeds; see the getting-started
@@ -72,6 +72,13 @@ vulhub_sources=(
 chosen() {
   (( ${#wanted} == 0 )) || (( ${wanted[(Ie)$1]} ))
 }
+
+known=(${images%%=*} ${sources%%=*} ${vulhub_sources%%=*})
+unknown=(${wanted:|known})
+if (( ${#unknown} )); then
+  print -u2 "unknown target: ${unknown[*]} (see docs/test-targets.md)"
+  exit 2
+fi
 
 mkdir -p "$W/out" "$W/repos"
 db=$W/trial.duckdb
@@ -131,10 +138,6 @@ for entry in $vulhub_sources; do
   scan_source "$name" "$W/repos/vulhub/$folder/$pom"
 done
 
-if (( ingested == 0 )); then
-  print -u2 "no target matched: ${wanted[*]}"
-  exit 2
-fi
 # A sync that stops part way keeps what it received, and running it again
 # continues it; a feed host can be briefly unavailable.
 for attempt in 1 2 3; do

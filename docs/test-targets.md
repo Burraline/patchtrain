@@ -40,7 +40,8 @@ The script does these steps in order:
    `pom.xml` with `--build-file`. The Grype reports are kept alongside, for
    comparing the scanners.
 4. Runs `sync-feeds`, which downloads the public feeds, then `evaluate`.
-5. Writes `plan.json` and `plan.brief.txt`.
+5. Writes `plan.json`, and `plan.brief.txt` when the plan has packages to
+   upgrade (`plan` writes no brief for a plan of OS packages only).
 
 Results go in the work folder: reports in `out/`, clones in `repos/`, and the
 database and plan at the top.

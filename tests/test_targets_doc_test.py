@@ -6,6 +6,10 @@ for people. Both are read as text; nothing is scanned.
 
 import pathlib
 import re
+import shutil
+import subprocess
+
+import pytest
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1]
 _SCRIPT = (_ROOT / "tools/trials/scan-targets.sh").read_text(encoding="utf-8")
@@ -67,3 +71,32 @@ def test_the_script_reads_images_remotely_and_builds_nothing():
     assert '"registry:$ref"' in _SCRIPT
     for command in ("docker run", "docker compose", "docker pull", "mvn "):
         assert command not in _SCRIPT
+
+
+@pytest.mark.skipif(shutil.which("zsh") is None, reason="needs zsh")
+def test_an_unknown_target_stops_the_script_before_anything_is_made(
+    tmp_path,
+):
+    work = tmp_path / "trial"
+    done = subprocess.run(
+        [
+            "zsh",
+            str(_ROOT / "tools/trials/scan-targets.sh"),
+            str(work),
+            "src-jsc",
+            "src-jcs",
+            "alp35-postgres",
+            "deb9",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin", "PATCHTRAIN": "false"},
+    )
+
+    assert (done.returncode, done.stdout, done.stderr) == (
+        2,
+        "",
+        "unknown target: src-jcs deb9 (see docs/test-targets.md)\n",
+    )
+    assert not work.exists()
