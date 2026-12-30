@@ -70,6 +70,7 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `ASSET_NOT_IN_RUN` | No finding of the run is on the asset given. |
 | `ASSET_NOT_MERGED` | The asset given is not a merged asset. |
 | `ASSET_SPELLINGS_MERGED` | Warning: repositories scanned under spellings that differ only in case are one asset. |
+| `BUILD_FILE_NOT_GIVEN` | Plan hint: the Java level was not read, so a target's Java floor is not checked; give a build file at ingest (--build-file). |
 | `DATABASE_OUT_OF_DATE` | The database schema is older than this Patchtrain; run init-db. |
 | `DATABASE_ROW_INVALID` | A stored row breaks a rule and must be corrected by hand. |
 | `DATABASE_TOO_OLD` | The database was made before the schema was started afresh and cannot be opened. |
@@ -90,11 +91,14 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `FINDING_ALREADY_FIXED` | The finding given is already fixed. |
 | `FINDING_NOT_FOUND` | No finding has the ID given. |
 | `INTERNAL_ERROR` | An unexpected failure; the traceback is on standard error. It is printed as `error/1`, with exit code 1. |
+| `LOCKFILE_NOT_GIVEN` | Plan hint: the asset has no dependency graph; ingest a lockfile or CycloneDX SBOM (--lockfile), then evaluate again. |
+| `MODULE_LOCKFILES_NOT_GIVEN` | Plan hint: a release train is split and only the scan's graph is stored; ingest one lockfile or SBOM per module (--lockfile), then evaluate again. |
 | `NOTHING_TO_PLAN` | The run has no finding to plan. |
 | `NO_FINDINGS` | No finding has been stored; ingest a scan first. |
 | `NO_FLEET_RULES` | Warning: the run used no fleet rules, so every asset's exposure, environment and owner is unknown. |
 | `NO_RUN` | No evaluation run has been stored; run evaluate first. |
 | `OPTION_NOT_APPLICABLE` | An option given does not apply to the file or scan read. |
+| `OSV_ECOSYSTEM_NOT_SYNCED` | Plan hint: the run read no OSV data for an ecosystem the plan needs; sync it (sync-feeds --osv), then evaluate again. |
 | `OUT_OF_SCOPE` | A file given to ingest --scope names an asset outside the scope, or is a VEX file; nothing was stored. |
 | `OWNER_NOT_ACCEPTED` | Warning: a chosen owner was kept although its team does not accept the domain. |
 | `PLAN_INPUTS_MISSING` | Warning: the plan could not use some inputs, so targets may be missing or too low. |
@@ -213,6 +217,8 @@ A sync that stops at a failed feed remembers the failure, and the feeds after it
 ## `upgrade-plan/3`
 
 `plan` always prints JSON: `upgrade-plan/3` (schema `upgrade-plan-3.schema.json`), on standard output or in the `--output` file. `run` adds `fleet_rules_hash`, `scan_ids` and `feed_snapshot_ids` to the common fields. The body is `assets`, one plan per asset, and each holds `asset`, the asset object. Each stage's `id` is its key (see [How it works](how-it-works.md#upgrade-plan)). Each package has `own_target`, and each of its findings has `exception_id` and `fixed_version`. `credits` is the run's feed credits, the same list `report/1` gives; they must be shown with anything made from the plan. A plan written before `credits` existed has no such field. `own_target` is `null` when `evaluate` set no target for the package, even when each finding's `fixed_version` is known, and for a run stored before `own_target` existed.
+
+Advice codes (OS-D36): text that tells the reader what to run keeps its wording and has a code beside it, from the codes table above: `missing_inputs[].code`, `packages[].hint_code` and `stages[].hint_code` (`null` when the text carries no advice). `OSV_ECOSYSTEM_NOT_SYNCED` names the ecosystem in the entry's `name` or the package's `ecosystem`.
 
 Warnings: `PLAN_INPUTS_MISSING`, when some input could not be used (each asset's `missing_inputs` says what and how to fix it), and `SUGGESTIONS_NOT_ACCEPTED`, when suggestions for retired projects were left out. The full lines, with package names, also go to standard error. A failure with no `--output` prints the `upgrade-plan/3` error document on standard output.
 

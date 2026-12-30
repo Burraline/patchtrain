@@ -91,6 +91,14 @@
           ],
           "description": "Why, or what blocks a target (bounded text)."
         },
+        "hint_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+          "description": "The code of the advice target_reason carries, or null: OSV_ECOSYSTEM_NOT_SYNCED when the package's ecosystem had no OSV data in the run (OS-D36). target_reason keeps its wording."
+        },
         "modules": {
           "type": "array",
           "items": {
@@ -446,6 +454,14 @@
               },
               "gate": {
                 "type": "string"
+              },
+              "hint_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+                "description": "The code of the advice title carries, or null: BUILD_FILE_NOT_GIVEN on a runtime stage whose Java level was not read (OS-D36). title keeps its wording."
               }
             }
           }
@@ -495,6 +511,11 @@
               },
               "fix": {
                 "type": "string"
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+                "description": "What is missing, as a code (OS-D36): OSV_ECOSYSTEM_NOT_SYNCED (name is the sync-feeds --osv ecosystem), LOCKFILE_NOT_GIVEN or MODULE_LOCKFILES_NOT_GIVEN. fix keeps its command-line wording."
               }
             }
           }

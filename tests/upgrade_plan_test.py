@@ -820,12 +820,14 @@ def test_missing_inputs_names_each_absent_osv_feed_and_graph():
             "kind": "osv",
             "name": "maven",
             "fix": "patchtrain sync-feeds --osv maven, then evaluate again",
+            "code": "OSV_ECOSYSTEM_NOT_SYNCED",
         },
         {
             "kind": "graph",
             "name": "dependency graph",
             "fix": "ingest with --lockfile (a lockfile or CycloneDX SBOM),"
             " then evaluate again",
+            "code": "LOCKFILE_NOT_GIVEN",
         },
     ]
 
@@ -868,6 +870,10 @@ def test_plan_from_a_stored_run_says_what_was_not_read(env):
     (lib,) = item["packages"]
     assert lib["target"] is None
     assert "OSV data for maven not downloaded" in lib["target_reason"]
+    assert (lib["ecosystem"], lib["hint_code"]) == (
+        "maven",
+        "OSV_ECOSYSTEM_NOT_SYNCED",
+    )
 
 
 def test_the_cli_warns_on_stderr_and_keeps_stdout_json(env, tmp_path):
@@ -1244,6 +1250,7 @@ def test_a_split_train_with_only_the_scan_graph_asks_for_a_module_graph():
         ("graph", "module graph")
     ]
     assert "one lockfile or CycloneDX SBOM per module" in found[0]["fix"]
+    assert found[0]["code"] == "MODULE_LOCKFILES_NOT_GIVEN"
 
 
 def test_a_split_train_with_a_lockfile_asks_for_nothing():
@@ -1359,3 +1366,61 @@ def test_a_plan_without_credits_gets_no_credits_section():
     rewrite = upgrade_plan.openrewrite(plan).text
     assert not rewrite.startswith("# Where the data comes from")
     assert "description" not in json.loads(upgrade_plan.renovate(plan).text)
+
+
+# --- codes beside the advice (OS-D36) -----------------------------------------
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        r
+        for r in enums.LifecycleReason
+        if r.name.startswith("OSV_NOT_DOWNLOADED")
+    ],
+)
+def test_each_osv_not_downloaded_reason_has_its_hint_code(reason):
+    assert upgrade_plan.target_hint(reason.value) == "OSV_ECOSYSTEM_NOT_SYNCED"
+    # A target reason may carry a warning after it.
+    with_warning = f"{reason.value}; warning: two targets"
+    assert upgrade_plan.target_hint(with_warning) == "OSV_ECOSYSTEM_NOT_SYNCED"
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [None, "", "no fixed version is known", "clears all 2 open advisories"],
+)
+def test_a_reason_without_advice_has_no_hint_code(reason):
+    assert upgrade_plan.target_hint(reason) is None
+
+
+def test_each_plan_code_is_a_known_code_in_the_shared_schema():
+    shared = json.loads(
+        (plan_doc._SCHEMAS / "patchtrain-output-1.schema.json").read_text(  # pylint: disable=protected-access
+            encoding="utf-8"
+        )
+    )
+    known = shared["$defs"]["known_codes"]["enum"]
+    assert upgrade_plan.HINT_CODES == (
+        "OSV_ECOSYSTEM_NOT_SYNCED",
+        "LOCKFILE_NOT_GIVEN",
+        "MODULE_LOCKFILES_NOT_GIVEN",
+        "BUILD_FILE_NOT_GIVEN",
+    )
+    for code in upgrade_plan.HINT_CODES:
+        assert code in errors.CODES
+        assert code in known
+
+
+def test_every_code_in_a_plan_is_a_plan_code(env):
+    con, directory, _, report = env
+    _ingest(con, report)
+    _evaluate(con, directory)
+    plan = plan_service.build(con, [f"repo:{_REPO}"])
+    _valid(plan)
+    (item,) = plan["assets"]
+    found = [m["code"] for m in item["missing_inputs"]]
+    found += [p["hint_code"] for p in item["packages"]]
+    found += [s["hint_code"] for s in item["stages"]]
+    assert found and set(found) - {None} <= set(upgrade_plan.HINT_CODES)
+    assert "OSV_ECOSYSTEM_NOT_SYNCED" in found

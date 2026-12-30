@@ -22,6 +22,9 @@ from patchtrain.policy import trains
 from patchtrain.policy import upgrade_warnings
 
 GATE: Final = "Build and run the tests before the next stage."
+BUILD_FILE_NOT_GIVEN: Final = "BUILD_FILE_NOT_GIVEN"
+"""The runtime stage's `hint_code` when the Java level was not read: give a
+build file at ingest (OS-D36)."""
 
 _FAMILY: Final = (trains.BOOT_GROUP, trains.FRAMEWORK_GROUP)
 _ALTERNATIVE_PREFIXES: Final = ("successor: ", "retired: ")
@@ -233,6 +236,7 @@ def _runtime_stage(
                 [],
                 causes,
                 gate=True,
+                hint_code=BUILD_FILE_NOT_GIVEN,
             )
         ]
     if level >= floor:
@@ -685,8 +689,13 @@ def _stage(
     breaks: Iterable[str],
     notes: Sequence[str] = (),
     gate: bool = False,
+    hint_code: str | None = None,
 ) -> dict[str, Any]:
-    """One stage, with its breaks once each."""
+    """One stage, with its breaks once each.
+
+    `hint_code` names the advice a title carries, so a reader can word it
+    itself (OS-D36); the title keeps its command-line wording.
+    """
     return {
         "id": kind,
         "kind": kind,
@@ -695,4 +704,5 @@ def _stage(
         "breaks": list(dict.fromkeys(breaks)),
         "notes": list(notes),
         "gate": GATE if gate else "",
+        "hint_code": hint_code,
     }

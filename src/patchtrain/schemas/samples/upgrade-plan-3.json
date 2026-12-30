@@ -45,6 +45,7 @@
           "target": "2.0.1",
           "own_target": "2.0.1",
           "target_reason": "clears all 2 open advisories (published)",
+          "hint_code": null,
           "ceiling": null,
           "modules": [],
           "checks": {
@@ -93,6 +94,7 @@
           "target": null,
           "own_target": null,
           "target_reason": "no fixed version is known",
+          "hint_code": null,
           "ceiling": null,
           "modules": [],
           "checks": {
@@ -134,7 +136,8 @@
           "notes": [
             "Confirm the installed versions run on that Java before the later stages."
           ],
-          "gate": "Build and run the tests before the next stage."
+          "gate": "Build and run the tests before the next stage.",
+          "hint_code": null
         },
         {
           "id": "independent",
@@ -154,7 +157,8 @@
             "Known break"
           ],
           "notes": [],
-          "gate": "Build and run the tests before the next stage."
+          "gate": "Build and run the tests before the next stage.",
+          "hint_code": null
         },
         {
           "id": "person",
@@ -169,7 +173,8 @@
           ],
           "breaks": [],
           "notes": [],
-          "gate": ""
+          "gate": "",
+          "hint_code": null
         }
       ],
       "accepted_suggestions": []

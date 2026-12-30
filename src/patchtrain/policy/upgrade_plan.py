@@ -96,6 +96,26 @@ _OSV_INPUTS: Final = {
 """Per ecosystem: the OSV snapshot's name (a snapshot ID starts with it and
 a hyphen) and the token `sync-feeds --osv` takes."""
 
+OSV_ECOSYSTEM_NOT_SYNCED: Final = "OSV_ECOSYSTEM_NOT_SYNCED"
+LOCKFILE_NOT_GIVEN: Final = "LOCKFILE_NOT_GIVEN"
+MODULE_LOCKFILES_NOT_GIVEN: Final = "MODULE_LOCKFILES_NOT_GIVEN"
+HINT_CODES: Final = (
+    OSV_ECOSYSTEM_NOT_SYNCED,
+    LOCKFILE_NOT_GIVEN,
+    MODULE_LOCKFILES_NOT_GIVEN,
+    upgrade_stages.BUILD_FILE_NOT_GIVEN,
+)
+"""The codes next to the plan's command-line advice (OS-D36): a
+`missing_inputs` item's `code`, and a package's or stage's `hint_code`. The
+text keeps its wording; a reader can word the advice from the code and the
+entry's `name` or `ecosystem`. Each is in `errors.CODES`."""
+_OSV_MISSING: Final = tuple(
+    reason.value
+    for reason in enums.LifecycleReason
+    if reason.name.startswith("OSV_NOT_DOWNLOADED_")
+)
+"""The target reasons that say an ecosystem's OSV data was not read."""
+
 _GRAPH_ECOSYSTEMS: Final = frozenset(
     {
         enums.PackageEcosystem.NPM,
@@ -166,6 +186,21 @@ def purl(
     return text if version is None else f"{text}@{_quote(version)}"
 
 
+def target_hint(reason: str | None) -> str | None:
+    """The code of the advice a target reason carries, if any (OS-D36).
+
+    Args:
+        reason: A package's target reason, as stored with the run.
+
+    Returns:
+        `OSV_ECOSYSTEM_NOT_SYNCED` when the reason says the ecosystem's OSV
+        data was not read (the package's `ecosystem` names it), else None.
+    """
+    if reason and any(text in reason for text in _OSV_MISSING):
+        return OSV_ECOSYSTEM_NOT_SYNCED
+    return None
+
+
 def _quote(part: str) -> str:
     return urllib.parse.quote(part, safe=".-_~")
 
@@ -192,7 +227,7 @@ def missing_inputs(
             target on the asset.
 
     Returns:
-        One entry (`kind`, `name`, `fix`) per OSV feed the plan's
+        One entry (`kind`, `name`, `fix`, `code`) per OSV feed the plan's
         ecosystems need and the run did not read; one for the graph when
         an ecosystem it covers is in the plan and there is none; and one
         for the module graph when only the scan's graph is there and a
@@ -211,6 +246,7 @@ def missing_inputs(
                     "name": token,
                     "fix": f"patchtrain sync-feeds --osv {token}, then"
                     " evaluate again",
+                    "code": OSV_ECOSYSTEM_NOT_SYNCED,
                 }
             )
     if not has_graph and wanted & _GRAPH_ECOSYSTEMS:
@@ -220,6 +256,7 @@ def missing_inputs(
                 "name": "dependency graph",
                 "fix": "ingest with --lockfile (a lockfile or CycloneDX"
                 " SBOM), then evaluate again",
+                "code": LOCKFILE_NOT_GIVEN,
             }
         )
     elif has_graph and not has_lockfile and split_train:
@@ -230,6 +267,7 @@ def missing_inputs(
                 "fix": "ingest with --lockfile, one lockfile or CycloneDX"
                 " SBOM per module, so release-train members can align"
                 " across installed versions, then evaluate again",
+                "code": MODULE_LOCKFILES_NOT_GIVEN,
             }
         )
     return found
@@ -350,6 +388,7 @@ def _package(
         "target": first.package_target,
         "own_target": first.target_evidence.own_target,
         "target_reason": first.package_target_reason,
+        "hint_code": target_hint(first.package_target_reason),
         "ceiling": first.upgrade_ceiling,
         "modules": list(
             modules.get((first.package_key, first.installed_version or ""), ())
