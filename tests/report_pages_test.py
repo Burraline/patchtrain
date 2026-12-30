@@ -3,6 +3,7 @@
 Synthetic rows and the synthetic golden scans only.
 """
 
+import dataclasses
 import datetime
 import json
 import uuid
@@ -15,6 +16,7 @@ from run_documents_test import _check
 
 from patchtrain import cli
 from patchtrain.domain import enums
+from patchtrain.domain import ranking
 from patchtrain.domain import records
 from patchtrain.services import errors
 from patchtrain.services import report as report_service
@@ -202,6 +204,26 @@ def test_over_40000_findings_in_one_tier_read_in_parts_under_64_mb():
     joined = [i for _, d in parts for i in _ids(d)]
     assert joined == [str(r.finding_id) for r in data.rows]
     assert len(set(joined)) == 41_000
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_findings_that_tie_but_for_arch_have_one_order(reverse):
+    # Same tier, SLA, EPSS, advisory, asset and package: two arches of one
+    # package. Only the finding ID tells them apart.
+    rows = [
+        dataclasses.replace(_row(0), finding_id=uuid.UUID(int=n))
+        for n in (7, 3, 5)
+    ]
+    rows = rows[::-1] if reverse else rows
+    ordered = sorted(rows, key=ranking.report_sort_key)
+
+    assert [r.finding_id.int for r in ordered] == [3, 5, 7]
+    run = records.EvaluationRun("run-ties", _NOW, "0.1b", "ab" * 32, (), ())
+    data = report_service.ReportData(run, ordered, stored=True)
+    parts = [document for _, document in _parts(data, 1)]
+    assert [f["finding_id"] for p in parts for f in p["findings"]] == [
+        str(uuid.UUID(int=n)) for n in (3, 5, 7)
+    ]
 
 
 # --- the command line ---------------------------------------------------------
