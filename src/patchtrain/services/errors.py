@@ -20,6 +20,10 @@ CODES: Final[dict[str, str]] = {
     "ASSET_NOT_MERGED": "The asset given is not a merged asset.",
     "ASSET_SPELLINGS_MERGED": "Warning: repositories scanned under spellings "
     "that differ only in case are one asset.",
+    "BUILD_FILE_NOT_GIVEN": (
+        "Plan hint: the Java level was not read, so a target's Java floor"
+        " is not checked; give a build file at ingest (--build-file)."
+    ),
     "DATABASE_OUT_OF_DATE": "The database schema is older than this "
     "Patchtrain; run init-db.",
     "DATABASE_ROW_INVALID": "A stored row breaks a rule and must be corrected "
@@ -52,6 +56,15 @@ CODES: Final[dict[str, str]] = {
     "FINDING_NOT_FOUND": "No finding has the ID given.",
     INTERNAL_ERROR: "An unexpected failure; the traceback is on standard "
     "error. It is printed as `error/1`, with exit code 1.",
+    "LOCKFILE_NOT_GIVEN": (
+        "Plan hint: the asset has no dependency graph; ingest a lockfile or"
+        " CycloneDX SBOM (--lockfile), then evaluate again."
+    ),
+    "MODULE_LOCKFILES_NOT_GIVEN": (
+        "Plan hint: a release train is split and only the scan's graph is"
+        " stored; ingest one lockfile or SBOM per module (--lockfile), then"
+        " evaluate again."
+    ),
     "NOTHING_TO_PLAN": "The run has no finding to plan.",
     "NO_FINDINGS": "No finding has been stored; ingest a scan first.",
     "NO_FLEET_RULES": "Warning: the run used no fleet rules, so every "
@@ -59,6 +72,10 @@ CODES: Final[dict[str, str]] = {
     "NO_RUN": "No evaluation run has been stored; run evaluate first.",
     "OPTION_NOT_APPLICABLE": "An option given does not apply to the file or "
     "scan read.",
+    "OSV_ECOSYSTEM_NOT_SYNCED": (
+        "Plan hint: the run read no OSV data for an ecosystem the plan"
+        " needs; sync it (sync-feeds --osv), then evaluate again."
+    ),
     "OUT_OF_SCOPE": "A file given to ingest --scope names an asset outside "
     "the scope, or is a VEX file; nothing was stored.",
     "OWNER_NOT_ACCEPTED": "Warning: a chosen owner was kept although its team "

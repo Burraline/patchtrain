@@ -135,6 +135,8 @@ def test_java_8_under_a_java_17_floor_is_the_first_stage():
     assert "Java 8" in first["title"] and "Java 17" in first["title"]
     assert first["gate"] == upgrade_stages.GATE
     assert any("Spring" in b for b in first["breaks"])
+    # The title carries no advice, so no code (OS-D36).
+    assert all(stage["hint_code"] is None for stage in stages)
 
 
 def test_a_package_java_level_is_named_with_its_package():
@@ -186,6 +188,8 @@ def test_an_unread_java_level_is_said_and_not_guessed():
     first = stages[0]
     assert first["kind"] == "runtime"
     assert "not read" in first["title"]
+    assert first["title"].endswith("(give --build-file)")
+    assert first["hint_code"] == "BUILD_FILE_NOT_GIVEN"
     assert not first["steps"]
 
 
