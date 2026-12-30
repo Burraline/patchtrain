@@ -33,6 +33,7 @@ Each document governs one area. When two disagree, the earlier one in the preced
 | `design.md` | The current specification: schema, rules, policy tables, scope | Changing behavior, schema, or rules. Large (about 110 KB). Read the relevant section only |
 | `spec-rows.md` | What each spec row ID (`V4-D31`) means, and the design section that states it | Reading a row ID in code, a test or the design |
 | `releasing.md` | Versions, the changelog and the release workflow | Preparing a release |
+| `test-targets.md` | The public test targets and the scan-only end-to-end trial (`tools/trials/scan-targets.sh`) | Trying a change on real public images and apps |
 | `decisions/` | Decision records (template: `0000-template.md`) | Before reopening a settled choice |
 | `../THIRD_PARTY_FEEDS.md` | Feed terms and bundled software | Adding a feed or dependency |
 
