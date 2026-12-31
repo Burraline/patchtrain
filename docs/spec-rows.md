@@ -208,7 +208,7 @@ Left out: GO-D6 (which targets the benchmark scanned).
 
 | ID | Rule | Design |
 |---|---|---|
-| RP-D1 | A release is a GitHub release only, with nothing uploaded to PyPI or any other package index (owner, 2026-12-31: "leave it off pypi"); the release workflow is proved on a release candidate tag, and the final tag waits until the owner has seen the candidate's result. Accepted by the owner 2026-12-31. | 9 |
+| RP-D1 | A release is a GitHub release only, with nothing uploaded to PyPI or any other package index (owner, 2026-12-31: "leave it off pypi"). Accepted by the owner 2026-12-31. A final version is tagged without a release candidate first (owner, 2026-12-31: "let's drop the test versions"). Built detail, not yet accepted: the workflow still builds an `a`, `b` or `rc` tag as a draft pre-release. | 9 |
 | RP-D2 | The version follows SemVer, written by hand in `pyproject.toml` as the one source; a release tag must match it. | 9 |
 | RP-D3 | `CHANGELOG.md` follows the "Keep a Changelog" layout, one entry per release, written from the change notes. | 9 |
 | RP-D4 | The workflow has no job that uploads to a package index and stores no publishing token (accepted by the owner 2026-12-31). Built details, not yet accepted: it attaches the built files, a `SHA256SUMS` file and a provenance attestation for each file to the GitHub release, and a test fails if an upload is added. | 9 |

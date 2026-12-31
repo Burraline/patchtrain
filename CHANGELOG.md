@@ -2,11 +2,11 @@
 
 All notable changes to Patchtrain are recorded here. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each entry is written from the change notes merged since the last release (release process: `docs/releasing.md`).
 
-## [1.0.1] - unreleased
+## [1.0.1] - 2026-12-31
 
 A patch release: `sync-feeds` no longer downloads a large OSV file again from the start after an interruption. Nothing else changes, and there is nothing to do but install it.
 
-### Changed
+### Fixed
 
 - **Feeds:** `sync-feeds` continues an interrupted OSV download (a dropped connection, a timeout or Ctrl-C) where it stopped, instead of downloading the whole file again, as long as the file has not changed upstream. This covers the six language ecosystems and OSV's Debian file (95 MB). The partial file waits in the feed's private `download` folder (`<database>.snapshots/<feed>/download/`) and is deleted once the file is stored. There is no new option (OS-D39).
 - **Feeds:** a file that has finished downloading but is not yet stored is kept too, so a `sync-feeds` stopped while it checks and stores the file (a few seconds) does not download it again. The next sync first asks OSV whether the file changed: on "not modified" it checks and stores the kept file, on a newer file it downloads that one, and when OSV cannot be asked the feed fails for that sync and the newest stored snapshot stands. A kept file that fails its check is deleted and downloaded again.

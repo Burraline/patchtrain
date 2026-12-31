@@ -1,6 +1,6 @@
 # Releasing Patchtrain
 
-The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release is 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26 and 2026-12-31 (twice).
+The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release was 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26 and 2026-12-31 (twice).
 
 ## Rules
 
@@ -10,9 +10,9 @@ The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted 
   - From 1.0, a change that breaks a documented behaviour or output needs a new major version.
 - **Each release has an entry in `CHANGELOG.md`.** Write it from the `changes.d` notes merged since the last release, for the people who use the tool: what they can now do, what changed, and what they must do.
   - A final release's heading has its date (`## [1.0.0] - 2027-01-15`).
-  - A pre-release reads its final version's entry, which may still say `unreleased`.
+  - A pre-release, if one is made, reads its final version's entry, which may still say `unreleased`.
 - **Tags** are `v<version>`, on a merge commit of `main`. A `v*` tag can be created but never moved or deleted (a repository rule since 2026-12-26). A tag that fails therefore cannot be reused, and the next attempt takes the next number.
-- **A release candidate comes first.** Tag `v1.0.0rc1` before `v1.0.0`. Tag the final version only on a merge commit whose candidate has passed the release workflow.
+- **No release candidate is needed.** A final version is tagged directly (owner, 2026-12-31: "let's drop the test versions"). The workflow still builds an `a`, `b` or `rc` tag as a draft pre-release, for a release that the owner wants tried first.
 - **No package index.** The workflow has no job that uploads anywhere, and `tests/release_workflow_test.py` fails if one is added. Patchtrain is not on PyPI, and a package named `patchtrain` there is not this project.
 - **Publishing a GitHub release is public and cannot be undone.** Release immutability is on, so a published release, its tag and its files are locked. The workflow therefore stops at a draft, which is not public and can be deleted, and the owner publishes it by hand.
 
@@ -24,14 +24,14 @@ The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted 
    - runs `nox -s changes` to fold the change notes into the entry, then sorts them into its sections. This can also go in an earlier PR.
 
    The reviewer reviews and merges.
-2. **Tag a candidate.** On the merge commit, push a release candidate tag. This is an owner step, or the reviewer's on the owner's word. The version in `pyproject.toml` must be the candidate's (`1.0.0rc1`), since the release check compares the two:
+2. **Tag it.** On the merge commit, push the version's tag. This is an owner step, or the reviewer's on the owner's word. The tag must match the version in `pyproject.toml`, since the release check compares the two:
 
    ```bash
-   git tag -a v1.0.0rc1 -m "Patchtrain 1.0.0rc1"
+   git tag -a v1.0.1 -m "Patchtrain 1.0.1"
    ```
 
    ```bash
-   git push origin v1.0.0rc1
+   git push origin v1.0.1
    ```
 
    A tag cannot be moved, so check the commit before pushing it.
@@ -53,16 +53,15 @@ The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted 
    - Download its files:
 
      ```bash
-     gh release download v1.0.0rc1 --dir check
+     gh release download v1.0.1 --dir check
      ```
 
-   - Check them: `sha256sum -c SHA256SUMS` in that folder, and `gh attestation verify patchtrain-1.0.0rc1-py3-none-any.whl --repo Burraline/patchtrain`.
+   - Check them: `sha256sum -c SHA256SUMS` in that folder, and `gh attestation verify patchtrain-1.0.1-py3-none-any.whl --repo Burraline/patchtrain`.
    - Install the wheel with `uv tool install --python 3.14`, and run the README demo.
    - Read the notes.
    - Then the owner presses **Publish release** on the Releases page. A draft that is wrong can be deleted instead; its tag stays, so the next attempt takes the next number.
 
-   Once the candidate is published and its install by URL works, open a PR that sets the final version, dates the changelog entry, and moves the README's and the getting-started guide's install and clone steps to the new release. Tag its merge commit the same way (`v1.0.0`). Those steps name only a published final release, never a candidate or `main`.
-5. **Back to development.** Once the final release is published, open a PR that sets `main` to the next development version (`1.1.0.dev0` after `1.0.1`) and runs `uv lock`.
+5. **After publishing.** Open a PR that moves the README's and the getting-started guide's install and clone steps to the new release, and sets `main` to the next development version (`1.1.0.dev0` after `1.0.1`) with `uv lock`. Those steps name only a published release, never `main` or a draft, so they move only once the release is public.
 
 ## Installing a release
 
@@ -90,6 +89,6 @@ To move to a later release, run the same command with the new version and `--for
 
 ## When a release fails
 
-- **The check or a gate fails on a tag:** nothing was released. The tag cannot be deleted or moved, so leave it. Fix it on `main`, set the next number in `pyproject.toml` (`1.0.0rc2` after `1.0.0rc1`, or `1.0.1` after a final `1.0.0`), and tag that merge commit.
+- **The check or a gate fails on a tag:** nothing was released. The tag cannot be deleted or moved, so leave it. Fix it on `main`, set the next number in `pyproject.toml` (`1.0.2` after a failed `1.0.1`), and tag that merge commit.
 - **The `release` job fails after the attestation but before the draft is made:** rerun the failed job from the run page. Nothing was public, and the job creates the draft again from the same `dist` artifact.
-- **A published release is wrong:** it cannot be changed or deleted. Say so in the next release's notes, and release the next patch or pre-release number.
+- **A published release is wrong:** it cannot be changed or deleted. Say so in the next release's notes, and release the next patch number.
