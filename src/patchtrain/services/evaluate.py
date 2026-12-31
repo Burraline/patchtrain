@@ -1732,8 +1732,7 @@ def _group_bumps(
                     name,
                     installed,
                     None,
-                    "the parent is not in the registry snapshot; run"
-                    " sync-feeds",
+                    parent_bump.NO_NPM_PARENT,
                 )
             )
             continue
@@ -1816,8 +1815,7 @@ def _pypi_bumps(
                     name,
                     installed,
                     None,
-                    "the parent is not in the registry snapshot; run"
-                    " sync-feeds --registry",
+                    parent_bump.NO_PYPI_PARENT,
                 )
             )
             continue

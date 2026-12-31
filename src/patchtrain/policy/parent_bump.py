@@ -36,9 +36,24 @@ NO_RELEASES: Final = (
     "the parent's releases are not in the registry snapshot; run"
     " sync-feeds --registry"
 )
-NOT_SYNCED_REASONS: Final = (NO_DEPENDENCIES, NO_RELEASES)
+NO_NPM_PARENT: Final = (
+    "the parent is not in the registry snapshot; run sync-feeds"
+)
+NO_PYPI_PARENT: Final = (
+    "the parent is not in the registry snapshot; run sync-feeds --registry"
+)
+NOT_SYNCED_REASONS: Final = (
+    NO_DEPENDENCIES,
+    NO_RELEASES,
+    NO_NPM_PARENT,
+    NO_PYPI_PARENT,
+)
 """The bump reasons that say the registry snapshot lacks what a bump needs
-(the plan's and the report's `hint_code` is `REGISTRY_NOT_SYNCED`)."""
+(the plan's and the report's `hint_code` is `REGISTRY_NOT_SYNCED`).
+
+The code is read from the stored text, so when a reason is reworded, the
+old wording stays here beside the new one, or runs stored before the
+change lose their code."""
 
 
 def resolves_to(

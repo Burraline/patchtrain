@@ -190,6 +190,30 @@ def test_default_empty_snapshot_gives_unknown_with_the_reason_not_a_crash(env):
     assert "Red Hat lookup not enabled" in reasons
 
 
+def test_every_red_hat_lookup_finding_has_its_code_rocky_too(env):
+    # Rocky and Alma add a note after the reason (OS-D38).
+    con, directory = env
+    result, _ = _states(con, directory)
+
+    report = report_service.render(
+        report_service.ReportData(result.run, result.rows, stored=True),
+        report_service.ReportFormat.JSON,
+    )
+
+    off = [
+        (f["lifecycle_reason"], f["lifecycle_hint_code"])
+        for f in json.loads(report)["findings"]
+        if f["lifecycle_reason"].startswith("Red Hat lookup not enabled")
+    ]
+    assert (
+        "Red Hat lookup not enabled; Rocky/Alma use Red Hat data as an"
+        " approximation",
+        "REDHAT_LOOKUP_NOT_ENABLED",
+    ) in off
+    assert len(off) == 5
+    assert {code for _, code in off} == {"REDHAT_LOOKUP_NOT_ENABLED"}
+
+
 def test_stored_snapshot_decides_each_state_offline(env):
     con, directory = env
     _mirror_with(con, directory, {_CVE: feed_fakes.vex_for(_CVE)})

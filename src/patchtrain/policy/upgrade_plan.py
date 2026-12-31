@@ -216,7 +216,8 @@ def lifecycle_hint(reason: str | None) -> str | None:
     """The code of the advice a lifecycle reason carries, if any.
 
     Read from the stored text, so a run stored before the codes existed
-    gets them too.
+    gets them too. The reason may be followed by notes, such as
+    `; Rocky/Alma use Red Hat data as an approximation` or ` (fix 1.2)`.
 
     Args:
         reason: A finding's lifecycle reason, as the report gives it.
@@ -226,7 +227,8 @@ def lifecycle_hint(reason: str | None) -> str | None:
         read, `REDHAT_LOOKUP_NOT_ENABLED` when Red Hat data was not
         mirrored, else None.
     """
-    if reason == enums.LifecycleReason.LOOKUP_OFF.value:
+    off = enums.LifecycleReason.LOOKUP_OFF.value
+    if reason and (reason == off or reason.startswith((f"{off};", f"{off} ("))):
         return REDHAT_LOOKUP_NOT_ENABLED
     return target_hint(reason)
 
