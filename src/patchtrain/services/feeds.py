@@ -2939,11 +2939,13 @@ def _sync_osv_debian_file(
         UserError: The download or a stored file failed validation.
     """
     feed = enums.FeedName.OSV_DEBIAN
+    downloaded = False
     try:
         if download:
             content = _osv_whole_file(
                 directory, debian_osv.SOURCE, fetch, conditional
             )
+            downloaded = conditional is not None
             newest = snapshots.latest_snapshot(con, feed)
             fixes = None
             if (
@@ -2981,11 +2983,15 @@ def _sync_osv_debian_file(
                     now,
                 )
     except feed_errors.FeedError as error:
+        if downloaded:
+            _osv_clear(directory, feed)  # A whole file that is bad.
         if download:
             _note(feed, error)
         raise errors.UserError(
             f"{feed.value}: {error}", code="FEED_SYNC_FAILED"
         ) from error
+    if downloaded:
+        _osv_clear(directory, feed)  # Stored: the download is done.
     if download:
         _note(feed)
     results.append(
@@ -3178,7 +3184,14 @@ def _sync_osv(
                     results.append(_log(fetched))
                     continue
                 content, sent = fetched
-                summary = osv.validate(content, feed)
+                try:
+                    summary = osv.validate(content, feed)
+                except feed_errors.FeedError:
+                    if conditional is not None:
+                        _osv_clear(
+                            directory, feed
+                        )  # Bad: never offer it again.
+                    raise
             except (feed_errors.FeedError, errors.UserError) as error:
                 failed = True
                 _note(feed, error)
@@ -3196,6 +3209,8 @@ def _sync_osv(
                 snapshots.set_validators(
                     con, snapshot, sent.etag, sent.last_modified
                 )
+            if conditional is not None:
+                _osv_clear(directory, feed)  # Stored: the download is done.
             _note(feed)
             count = summary.records
         else:
@@ -3248,6 +3263,27 @@ def _osv_whole_file(
     if answer.body is None:
         raise feed_errors.FeedError("the server sent no body")
     return answer.body
+
+
+def _osv_clear(directory: pathlib.Path, feed: enums.FeedName) -> None:
+    """Deletes a finished OSV download once its copy is stored or refused.
+
+    Until then the file, its ETag and its finished mark stay, so a stop
+    while the file is checked and stored loses nothing: the next sync
+    checks the same file again instead of downloading it (OS-D39). A
+    linked folder was never written to, so nothing is deleted there.
+
+    Args:
+        directory: Where snapshot files live.
+        feed: The OSV feed.
+    """
+    try:
+        partial = snapshots.download_path(
+            directory, feed, _OSV_PARTIAL, keep=http.partial_names(_OSV_PARTIAL)
+        )
+    except snapshots.LinkedFolderError:
+        return
+    http.drop_partial(partial)
 
 
 _OSV_PARTIAL: Final = "all.zip"
@@ -3317,7 +3353,7 @@ def _osv_partial(
             directory,
             feed,
             _OSV_PARTIAL,
-            keep=(http.etag_path(pathlib.Path(_OSV_PARTIAL)).name,),
+            keep=http.partial_names(_OSV_PARTIAL),
         )
     except snapshots.LinkedFolderError as error:
         _LOGGER.warning(

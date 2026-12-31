@@ -24,6 +24,7 @@ _URL = "https://example.test/PyPI/all.zip"
 _ETAG = '"abc123"'
 _BODY = b"0123456789abcdefghij"
 _PYPI = enums.FeedName.OSV_PYPI
+_FINISHED = ["all.zip", "all.zip.done", "all.zip.etag"]
 _DEBIAN = enums.FeedName.OSV_DEBIAN
 
 
@@ -114,7 +115,7 @@ def _files(partial):
 # --- the download ------------------------------------------------------------
 
 
-def test_a_whole_download_returns_the_body_and_leaves_nothing(
+def test_a_whole_download_is_kept_and_marked_until_dropped(
     tmp_path, monkeypatch
 ):
     opener = _Opener(_whole())
@@ -122,7 +123,7 @@ def test_a_whole_download_returns_the_body_and_leaves_nothing(
     partial = _partial(tmp_path, etag=None)
     answer = _fetch(partial)
     assert answer == http.Conditional(_BODY, http.Validators(_ETAG, None))
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
     assert not opener.requests[0].has_header("Range")
     assert not opener.requests[0].has_header("If-range")
 
@@ -153,7 +154,7 @@ def test_the_next_call_asks_only_for_the_rest(tmp_path, monkeypatch):
     assert sent.get_header("Range") == "bytes=12-"
     assert sent.get_header("If-range") == _ETAG
     assert sent.get_header("If-none-match") == '"old"'
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
 
 
 def test_a_file_changed_upstream_is_downloaded_whole_again(
@@ -165,7 +166,7 @@ def test_a_file_changed_upstream_is_downloaded_whole_again(
     partial = _partial(tmp_path, _BODY[:12])
     answer = _fetch(partial)
     assert answer == http.Conditional(new, http.Validators('"v2"', None))
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
 
 
 def test_a_new_file_interrupted_keeps_only_its_own_bytes_and_etag(
@@ -216,7 +217,7 @@ def test_a_206_of_a_changed_file_starts_over_in_the_same_call(
     assert not second.has_header("Range")
     assert not second.has_header("If-range")
     assert second.get_header("If-none-match") == '"v0"'
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
 
 
 def test_a_restart_after_a_changed_file_keeps_only_the_new_bytes(
@@ -237,7 +238,7 @@ def test_a_server_that_ignores_the_range_starts_over(tmp_path, monkeypatch):
     partial = _partial(tmp_path, b"stale bytes!")
     answer = _fetch(partial)
     assert answer.body == _BODY
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
 
 
 @pytest.mark.parametrize("etag", [None, 'W/"weak"', "bad\nvalue"])
@@ -264,7 +265,7 @@ def test_a_file_sent_without_a_strong_etag_is_not_continued(
     _use(monkeypatch, opener)
     assert _fetch(partial).body == _BODY
     assert not opener.requests[0].has_header("Range")
-    assert _files(partial) == []
+    assert _files(partial) == ["all.zip"]
 
 
 def test_a_body_shorter_than_announced_is_never_returned(tmp_path, monkeypatch):
@@ -309,7 +310,7 @@ def test_a_416_starts_over_once_from_zero(tmp_path, monkeypatch):
     assert _fetch(partial).body == _BODY
     assert opener.requests[0].get_header("Range") == "bytes=20-"
     assert not opener.requests[1].has_header("Range")
-    assert _files(partial) == []
+    assert _files(partial) == _FINISHED
 
 
 def test_a_partial_file_over_the_cap_is_dropped_first(tmp_path, monkeypatch):
@@ -336,6 +337,94 @@ def test_a_download_requires_https(tmp_path):
             max_bytes=10,
             validators=None,
         )
+
+
+def test_a_finished_download_is_marked_with_its_last_modified(
+    tmp_path, monkeypatch
+):
+    response = _whole()
+    response.headers["Last-Modified"] = "Wed, 30 Dec 2099 20:50:22 GMT"
+    _use(monkeypatch, _Opener(response))
+    partial = _partial(tmp_path, etag=None)
+    _fetch(partial)
+    mark = http.done_path(partial)
+    assert mark.read_text(encoding="ascii") == "Wed, 30 Dec 2099 20:50:22 GMT"
+    assert mark.stat().st_mode & 0o777 == 0o600
+    http.drop_partial(partial)
+    assert _files(partial) == []
+
+
+def _marked(tmp_path, body=_BODY):
+    """A finished download that was stopped before its copy was stored."""
+    partial = _partial(tmp_path, body)
+    http.done_path(partial).write_text("Mon", encoding="ascii")
+    return partial
+
+
+def _not_modified():
+    return urllib.error.HTTPError(_URL, 304, "Not Modified", {}, None)
+
+
+def test_a_marked_file_is_reused_when_the_server_says_unchanged(
+    tmp_path, monkeypatch
+):
+    opener = _Opener(_not_modified())
+    _use(monkeypatch, opener)
+    partial = _marked(tmp_path)
+    answer = _fetch(partial, http.Validators('"older"', "Sun"))
+    assert answer == http.Conditional(_BODY, http.Validators(_ETAG, "Mon"))
+    assert len(opener.requests) == 1
+    sent = opener.requests[0]
+    assert sent.get_header("If-none-match") == _ETAG
+    assert not sent.has_header("If-modified-since")
+    assert not sent.has_header("Range")
+    assert not sent.has_header("If-range")
+    assert _files(partial) == _FINISHED
+
+
+def test_a_marked_file_that_changed_upstream_is_replaced(tmp_path, monkeypatch):
+    new = b"NEW-FILE-CONTENTS"
+    _use(monkeypatch, _Opener(_whole(new, '"v2"')))
+    partial = _marked(tmp_path)
+    answer = _fetch(partial)
+    assert answer == http.Conditional(new, http.Validators('"v2"', None))
+    assert partial.read_bytes() == new
+    assert http.etag_path(partial).read_text(encoding="ascii") == '"v2"'
+    assert _files(partial) == _FINISHED
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        urllib.error.HTTPError(_URL, 503, "Unavailable", {}, None),
+        urllib.error.URLError(TimeoutError()),
+    ],
+)
+def test_a_marked_file_is_kept_when_the_server_cannot_be_asked(
+    tmp_path, monkeypatch, failure
+):
+    _use(monkeypatch, _Opener(failure))
+    partial = _marked(tmp_path)
+    with pytest.raises(errors.FetchError):
+        _fetch(partial)
+    assert partial.read_bytes() == _BODY
+    assert http.done_path(partial).read_text(encoding="ascii") == "Mon"
+    assert _files(partial) == _FINISHED
+
+
+@pytest.mark.parametrize(
+    "etag, held", [(None, _BODY), ('W/"weak"', _BODY), (_ETAG, b"x" * 101)]
+)
+def test_a_mark_that_does_not_hold_is_dropped_and_downloaded(
+    tmp_path, monkeypatch, etag, held
+):
+    opener = _Opener(_whole())
+    _use(monkeypatch, opener)
+    partial = _partial(tmp_path, held, etag=etag)
+    http.done_path(partial).write_text("", encoding="ascii")
+    assert _fetch(partial).body == _BODY
+    assert not opener.requests[0].has_header("Range")
+    assert _files(partial) == _FINISHED
 
 
 # --- the sync ----------------------------------------------------------------
@@ -458,6 +547,96 @@ def test_osv_debian_file_is_continued_by_the_next_sync(
     assert result.changed
     assert result.record_count == 1 + feed_fakes.DEBIAN_OSV_FILLER
     assert not list(folder.iterdir())
+
+
+def _stop_storing_once(monkeypatch, feed):
+    """Makes the first snapshot write of `feed` stop as Ctrl-C would."""
+    real = snapshots.write_snapshot
+    calls = []
+
+    def write(*args, **kwargs):
+        if args[2] == feed:
+            calls.append(feed)
+            if len(calls) == 1:
+                raise KeyboardInterrupt
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(snapshots, "write_snapshot", write)
+    return calls
+
+
+@pytest.mark.parametrize("feed", [_PYPI, _DEBIAN])
+def test_a_stop_before_the_copy_is_stored_downloads_nothing_again(
+    con, tmp_path, monkeypatch, osv_zip, feed
+):
+    zipped = osv_zip if feed == _PYPI else feed_fakes.debian_osv_zip()
+    directory = tmp_path / "snapshots"
+    _use(monkeypatch, _Opener(_whole(zipped)))
+    calls = _stop_storing_once(monkeypatch, feed)
+    with pytest.raises(KeyboardInterrupt):
+        _sync(con, directory, feed)
+    folder = directory / feed.value / "download"
+    assert sorted(p.name for p in folder.iterdir()) == _FINISHED
+    opener = _Opener(_not_modified())
+    _use(monkeypatch, opener)
+    results = _sync(con, directory, feed)
+    assert len(opener.requests) == 1
+    sent = opener.requests[0]
+    assert sent.get_header("If-none-match") == _ETAG
+    assert not sent.has_header("Range")
+    assert calls == [feed, feed]
+    (result,) = [r for r in results if r.feed == feed]
+    assert result.changed
+    assert not list(folder.iterdir())
+
+
+@pytest.mark.parametrize("feed", [_PYPI, _DEBIAN])
+def test_a_finished_file_that_is_bad_is_deleted_not_retried(
+    con, tmp_path, monkeypatch, osv_zip, feed
+):
+    zipped = osv_zip if feed == _PYPI else feed_fakes.debian_osv_zip()
+    directory = tmp_path / "snapshots"
+    held = snapshots.download_path(directory, feed, "all.zip")
+    held.write_bytes(b"not a zip at all")
+    http.etag_path(held).write_text(_ETAG, encoding="ascii")
+    http.done_path(held).write_text("", encoding="ascii")
+    _use(monkeypatch, _Opener(_not_modified()))
+    if feed == _PYPI:
+        _sync(con, directory, feed)  # A warning: an optional feed.
+    else:
+        with pytest.raises(feed_service.PartialSyncError):
+            _sync(con, directory, feed)
+    assert snapshots.latest_snapshot(con, feed) is None
+    assert not list(held.parent.iterdir())
+    opener = _Opener(_whole(zipped))
+    _use(monkeypatch, opener)
+    results = _sync(con, directory, feed)
+    assert not opener.requests[0].has_header("Range")
+    (result,) = [r for r in results if r.feed == feed]
+    assert result.changed
+    assert not list(held.parent.iterdir())
+
+
+@pytest.mark.parametrize("feed", [_PYPI, _DEBIAN])
+def test_a_marked_file_is_not_stored_when_the_server_cannot_be_asked(
+    con, tmp_path, monkeypatch, osv_zip, feed
+):
+    # Stored as fetched now, an old file would carry a false date.
+    zipped = osv_zip if feed == _PYPI else feed_fakes.debian_osv_zip()
+    directory = tmp_path / "snapshots"
+    held = snapshots.download_path(directory, feed, "all.zip")
+    held.write_bytes(zipped)
+    http.etag_path(held).write_text(_ETAG, encoding="ascii")
+    http.done_path(held).write_text("", encoding="ascii")
+    failure = urllib.error.HTTPError(_URL, 503, "Unavailable", {}, None)
+    _use(monkeypatch, _Opener(failure))
+    if feed == _PYPI:
+        _sync(con, directory, feed)  # A warning: an optional feed.
+    else:
+        with pytest.raises(feed_service.PartialSyncError):
+            _sync(con, directory, feed)
+    assert snapshots.latest_snapshot(con, feed) is None
+    assert sorted(p.name for p in held.parent.iterdir()) == _FINISHED
 
 
 def test_a_linked_feed_folder_downloads_without_resuming(
