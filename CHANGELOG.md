@@ -61,14 +61,14 @@ Patchtrain is not on PyPI. Install it from the release's wheel or its tag, as th
   - A shipped list names the successors of moved artifacts (such as `bcprov-jdk15on` to `-jdk18on`), and the alternatives for retired ones (such as `atty` and `failure` in Rust).
 - **Output:**
   - `report` (table and JSON), `actions`, `teams`, `context-coverage` (`--assets` lists every asset with its context and what set it), `coverage-review` and `priority-vs-source`.
-  - `report --format json` gives each finding `first_seen_at`, `compensating_control_required`, and `steps` that explain its lifecycle, domain, owner, tier and queue. `--limit N --after FINDING_ID` reads a large fleet in parts of at most 20,000 findings.
+  - `report --format json` gives each finding `first_seen_at`, `compensating_control_required`, and `steps` that explain its lifecycle, domain, owner, tier and queue. `--limit N --after FINDING_ID` reads a large fleet in parts of at most 20,000 findings. Each finding also has its `ecosystem`, and a code beside any reason that tells you what to run (`lifecycle_hint_code`, `package_target_hint_code`, and each parent bump's `hint_code`), so a program that shows the report elsewhere can word the advice itself.
   - `export` writes one queue, or one team's findings, as a CSV that is safe to open in a spreadsheet.
   - `plan` writes the upgrade plan as JSON (`upgrade-plan/3`), with the run's feed credits and a code beside each piece of advice. `--emit` adds three files:
     - OpenRewrite recipes, one per stage, that move each module within its own version line;
     - a Renovate config;
     - a brief.
   - `close`, `unmerge`, `exception add`, `exception revoke` and `snapshots prune` can print a `change/1` document of what changed, who changed it and why. `sync-feeds` can print `feeds/1`.
-  - Every JSON document follows one output standard, `patchtrain-output/1`, set out in the [JSON output](docs/guide/output.md) guide. There is a schema for each document, shipped in the package, plus error codes, warnings a program can read, and times in whole seconds ending in `Z`.
+  - Every JSON document follows one output standard, `patchtrain-output/1`, set out in the [JSON output](https://github.com/Burraline/patchtrain/blob/main/docs/guide/output.md) guide. There is a schema for each document, shipped in the package, plus error codes, warnings a program can read, and times in whole seconds ending in `Z`.
   - With `--format json`, a failure prints the `error/1` document on standard output. A wrong command line exits 2 and gives the hint `see patchtrain <command> --help`.
 - **Settings schemas:** the package ships a JSON Schema for each settings file: fleet rules, teams, domains, and a generic CSV column mapping (`src/patchtrain/schemas/settings-*.schema.json`).
 - **Licences:** the package ships `patchtrain/NOTICE.md`, with the MIT licence of the Node.js Security Working Group's data. `report` credits each feed the run used. `THIRD_PARTY_FEEDS.md` records each feed's terms.
@@ -82,6 +82,6 @@ The project was called ShisaGate before 1.0, and it is now **Patchtrain**, by Bu
 
 There are no old-name aliases. The schemas still accept `shisagate-output/1` for older files. Each command warns about any `SHISAGATE_` variable still set, without printing its value, and about a `shisagate.duckdb` left at the default path. The getting-started guide's "Moving from ShisaGate" section lists the steps.
 
-The JSON documents of pre-release builds changed before 1.0. The `upgrade-plan/2` schema stays for older plan files, and the [JSON output](docs/guide/output.md) guide describes each document as 1.0 writes it.
+The JSON documents of pre-release builds changed before 1.0. The `upgrade-plan/2` schema stays for older plan files, and the [JSON output](https://github.com/Burraline/patchtrain/blob/main/docs/guide/output.md) guide describes each document as 1.0 writes it.
 
-[1.0.0]: https://github.com/Burraline/patchtrain/commits/main
+[1.0.0]: https://github.com/Burraline/patchtrain/releases/tag/v1.0.0
