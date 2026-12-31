@@ -117,6 +117,27 @@
                 "description": "The package, or the plugin ID when no package was extracted.",
                 "type": "string"
               },
+              "ecosystem": {
+                "description": "Where the package comes from, such as npm, or null when no package was read (OS-D38).",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "rpm",
+                  "deb",
+                  "apk",
+                  "pypi",
+                  "npm",
+                  "maven",
+                  "go",
+                  "cargo",
+                  "rubygems",
+                  "appliance",
+                  "product",
+                  null
+                ]
+              },
               "finding_id": {
                 "type": "string",
                 "minLength": 1
@@ -126,6 +147,19 @@
               },
               "lifecycle_reason": {
                 "type": "string"
+              },
+              "lifecycle_hint_code": {
+                "description": "The advice its reason carries, or null (OS-D38).",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "OSV_ECOSYSTEM_NOT_SYNCED",
+                  "REDHAT_LOOKUP_NOT_ENABLED",
+                  "REGISTRY_NOT_SYNCED",
+                  null
+                ]
               },
               "queue": {
                 "$ref": "patchtrain-output-1.schema.json#/$defs/queue"
@@ -281,6 +315,19 @@
                   "null"
                 ]
               },
+              "package_target_hint_code": {
+                "description": "The advice its reason carries, or null (OS-D38).",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "OSV_ECOSYSTEM_NOT_SYNCED",
+                  "REDHAT_LOOKUP_NOT_ENABLED",
+                  "REGISTRY_NOT_SYNCED",
+                  null
+                ]
+              },
               "parent_bumps": {
                 "type": "array",
                 "items": {
@@ -311,6 +358,17 @@
                       "type": [
                         "string",
                         "null"
+                      ]
+                    },
+                    "hint_code": {
+                      "description": "The advice its reason carries, or null (OS-D38).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "REGISTRY_NOT_SYNCED",
+                        null
                       ]
                     }
                   }

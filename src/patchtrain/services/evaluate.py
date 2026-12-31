@@ -3182,6 +3182,7 @@ def _dry_rows(
                 title=by_finding[d.finding_id].title,
                 asset_id=by_finding[d.finding_id].asset_id,
                 package_key=by_finding[d.finding_id].package_key,
+                package_ecosystem=by_finding[d.finding_id].package_ecosystem,
                 kev=d.evaluated_kev,
                 epss=d.evaluated_epss,
                 cvss=d.evaluated_cvss,

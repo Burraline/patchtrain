@@ -19,6 +19,7 @@ from collections.abc import Callable
 from collections.abc import Collection
 from collections.abc import Mapping
 from collections.abc import Sequence
+from typing import Final
 
 from packaging import specifiers
 from packaging import version as packaging_version
@@ -26,6 +27,18 @@ from packaging import version as packaging_version
 from patchtrain.domain import records
 from patchtrain.policy import npm_range
 from patchtrain.policy import pep440_version
+
+NO_DEPENDENCIES: Final = (
+    "the parent's dependencies are not in the registry snapshot; run"
+    " sync-feeds"
+)
+NO_RELEASES: Final = (
+    "the parent's releases are not in the registry snapshot; run"
+    " sync-feeds --registry"
+)
+NOT_SYNCED_REASONS: Final = (NO_DEPENDENCIES, NO_RELEASES)
+"""The bump reasons that say the registry snapshot lacks what a bump needs
+(the plan's and the report's `hint_code` is `REGISTRY_NOT_SYNCED`)."""
 
 
 def resolves_to(
@@ -88,8 +101,7 @@ def parent_bump(
     floor = npm_range.version(installed)
     goal = npm_range.version(target)
     if ranges is None:
-        return no(parent, installed, None, "the parent's dependencies are"
-                  " not in the registry snapshot; run sync-feeds")  # fmt: skip
+        return no(parent, installed, None, NO_DEPENDENCIES)
     if floor is None or goal is None:
         return no(parent, installed, None, "a version could not be read")
     now = ranges.get(installed, {}).get(child)
@@ -279,13 +291,7 @@ def pypi_bump(
     """
     no = records.ParentBump
     if not ranges:
-        return no(
-            parent,
-            installed,
-            None,
-            "the parent's releases are not in the registry snapshot; run"
-            " sync-feeds --registry",
-        )
+        return no(parent, installed, None, NO_RELEASES)
     withdrawn = published[1]
     try:
         floor = packaging_version.Version(installed)

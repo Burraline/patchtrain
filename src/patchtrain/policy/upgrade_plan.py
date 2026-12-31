@@ -31,6 +31,7 @@ import yaml
 
 from patchtrain.domain import enums
 from patchtrain.domain import records
+from patchtrain.policy import parent_bump
 from patchtrain.policy import upgrade_stages
 
 SCHEMA: Final = "upgrade-plan/3"
@@ -99,16 +100,26 @@ a hyphen) and the token `sync-feeds --osv` takes."""
 OSV_ECOSYSTEM_NOT_SYNCED: Final = "OSV_ECOSYSTEM_NOT_SYNCED"
 LOCKFILE_NOT_GIVEN: Final = "LOCKFILE_NOT_GIVEN"
 MODULE_LOCKFILES_NOT_GIVEN: Final = "MODULE_LOCKFILES_NOT_GIVEN"
+REDHAT_LOOKUP_NOT_ENABLED: Final = "REDHAT_LOOKUP_NOT_ENABLED"
+REGISTRY_NOT_SYNCED: Final = "REGISTRY_NOT_SYNCED"
 HINT_CODES: Final = (
     OSV_ECOSYSTEM_NOT_SYNCED,
     LOCKFILE_NOT_GIVEN,
     MODULE_LOCKFILES_NOT_GIVEN,
     upgrade_stages.BUILD_FILE_NOT_GIVEN,
+    REGISTRY_NOT_SYNCED,
 )
 """The codes next to the plan's command-line advice (OS-D36): a
-`missing_inputs` item's `code`, and a package's or stage's `hint_code`. The
-text keeps its wording; a reader can word the advice from the code and the
-entry's `name` or `ecosystem`. Each is in `errors.CODES`."""
+`missing_inputs` item's `code`, and a package's, stage's or parent bump's
+`hint_code`. The text keeps its wording; a reader can word the advice from
+the code and the entry's `name` or `ecosystem`. Each is in `errors.CODES`."""
+REPORT_HINT_CODES: Final = (
+    OSV_ECOSYSTEM_NOT_SYNCED,
+    REDHAT_LOOKUP_NOT_ENABLED,
+    REGISTRY_NOT_SYNCED,
+)
+"""The codes next to a `report/1` finding's advice: `lifecycle_hint_code`,
+`package_target_hint_code` and each parent bump's `hint_code`."""
 _OSV_MISSING: Final = tuple(
     reason.value
     for reason in enums.LifecycleReason
@@ -198,6 +209,40 @@ def target_hint(reason: str | None) -> str | None:
     """
     if reason and any(text in reason for text in _OSV_MISSING):
         return OSV_ECOSYSTEM_NOT_SYNCED
+    return None
+
+
+def lifecycle_hint(reason: str | None) -> str | None:
+    """The code of the advice a lifecycle reason carries, if any.
+
+    Read from the stored text, so a run stored before the codes existed
+    gets them too.
+
+    Args:
+        reason: A finding's lifecycle reason, as the report gives it.
+
+    Returns:
+        `OSV_ECOSYSTEM_NOT_SYNCED` when the ecosystem's OSV data was not
+        read, `REDHAT_LOOKUP_NOT_ENABLED` when Red Hat data was not
+        mirrored, else None.
+    """
+    if reason == enums.LifecycleReason.LOOKUP_OFF.value:
+        return REDHAT_LOOKUP_NOT_ENABLED
+    return target_hint(reason)
+
+
+def bump_hint(reason: str | None) -> str | None:
+    """The code of the advice a parent bump's reason carries, if any.
+
+    Args:
+        reason: A parent bump's reason, as stored with the run.
+
+    Returns:
+        `REGISTRY_NOT_SYNCED` when the registry snapshot lacks what the
+        bump needs, else None.
+    """
+    if reason in parent_bump.NOT_SYNCED_REASONS:
+        return REGISTRY_NOT_SYNCED
     return None
 
 
@@ -468,6 +513,8 @@ def _set_by(first: records.ReportRow) -> dict[str, Any] | None:
 def bump_json(bump: records.ParentBump) -> dict[str, str | None]:
     """One parent bump as the plan and the JSON report write it (V4-D11).
 
+    `hint_code` names the advice its reason carries (OS-D36), or is None.
+
     Args:
         bump: The bump.
 
@@ -479,6 +526,7 @@ def bump_json(bump: records.ParentBump) -> dict[str, str | None]:
         "installed": bump.installed,
         "version": bump.version,
         "reason": bump.reason,
+        "hint_code": bump_hint(bump.reason),
     }
 
 

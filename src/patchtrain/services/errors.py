@@ -73,8 +73,8 @@ CODES: Final[dict[str, str]] = {
     "OPTION_NOT_APPLICABLE": "An option given does not apply to the file or "
     "scan read.",
     "OSV_ECOSYSTEM_NOT_SYNCED": (
-        "Plan hint: the run read no OSV data for an ecosystem the plan"
-        " needs; sync it (sync-feeds --osv), then evaluate again."
+        "Plan and report hint: the run read no OSV data for an ecosystem a"
+        " package needs; sync it (sync-feeds --osv), then evaluate again."
     ),
     "OUT_OF_SCOPE": "A file given to ingest --scope names an asset outside "
     "the scope, or is a VEX file; nothing was stored.",
@@ -88,6 +88,15 @@ CODES: Final[dict[str, str]] = {
     ),
     "PATH_REFUSED": "A path is a symbolic link, not a regular file or folder, "
     "or does not exist.",
+    "REDHAT_LOOKUP_NOT_ENABLED": (
+        "Report hint: the run read no Red Hat data for a Red Hat finding;"
+        " mirror it (sync-feeds --redhat-mirror), then evaluate again."
+    ),
+    "REGISTRY_NOT_SYNCED": (
+        "Plan and report hint: the registry snapshot lacks a parent's"
+        " releases or dependencies; sync it (sync-feeds --registry), then"
+        " evaluate again."
+    ),
     "ROWS_REFUSED": "Warning: rows or results of a scan file were refused.",
     "RULES_DIFFER_FROM_RUN": "Warning: the fleet rules given differ from the "
     "latest run's, so the context shown is not the one its open findings were "

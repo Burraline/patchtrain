@@ -684,9 +684,17 @@ def _json(
                 "rule_today": held_rule(row),
                 "advisory": row.advisory_id,
                 "package": row.package_key,
+                "ecosystem": (
+                    row.package_ecosystem.value
+                    if row.package_ecosystem
+                    else None
+                ),
                 "finding_id": str(row.finding_id),
                 "lifecycle": row.lifecycle_state.value,
                 "lifecycle_reason": lifecycle_reason(row),
+                "lifecycle_hint_code": upgrade_plan.lifecycle_hint(
+                    lifecycle_reason(row)
+                ),
                 "queue": row.primary_queue.value,
                 "owner": _owner(row),
                 "exception_id": row.exception_id,
@@ -722,6 +730,9 @@ def _json(
                 "upgrade_warnings": list(row.upgrade_warnings),
                 "package_target": row.package_target,
                 "package_target_reason": row.package_target_reason,
+                "package_target_hint_code": upgrade_plan.target_hint(
+                    row.package_target_reason
+                ),
                 "parent_bumps": [
                     upgrade_plan.bump_json(bump) for bump in row.parent_bumps
                 ],
