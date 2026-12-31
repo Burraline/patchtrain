@@ -274,6 +274,17 @@
               },
               "reason": {
                 "type": "string"
+              },
+              "hint_code": {
+                "description": "The advice its reason carries, or null (OS-D36).",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "REGISTRY_NOT_SYNCED",
+                  null
+                ]
               }
             }
           }

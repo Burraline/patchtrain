@@ -1732,8 +1732,7 @@ def _group_bumps(
                     name,
                     installed,
                     None,
-                    "the parent is not in the registry snapshot; run"
-                    " sync-feeds",
+                    parent_bump.NO_NPM_PARENT,
                 )
             )
             continue
@@ -1816,8 +1815,7 @@ def _pypi_bumps(
                     name,
                     installed,
                     None,
-                    "the parent is not in the registry snapshot; run"
-                    " sync-feeds --registry",
+                    parent_bump.NO_PYPI_PARENT,
                 )
             )
             continue
@@ -3182,6 +3180,7 @@ def _dry_rows(
                 title=by_finding[d.finding_id].title,
                 asset_id=by_finding[d.finding_id].asset_id,
                 package_key=by_finding[d.finding_id].package_key,
+                package_ecosystem=by_finding[d.finding_id].package_ecosystem,
                 kev=d.evaluated_kev,
                 epss=d.evaluated_epss,
                 cvss=d.evaluated_cvss,

@@ -790,12 +790,14 @@ def test_parent_bumps_go_into_the_plan_and_the_brief():
             "installed": "4.17.1",
             "version": "4.20.0",
             "reason": "its range",
+            "hint_code": None,
         },
         {
             "parent": "webpack",
             "installed": "5.0.0",
             "version": None,
             "reason": "no `later` one",
+            "hint_code": None,
         },
     ]
     assert plan_doc.brief_body(plan).splitlines()[-1] == (
@@ -1406,6 +1408,7 @@ def test_each_plan_code_is_a_known_code_in_the_shared_schema():
         "LOCKFILE_NOT_GIVEN",
         "MODULE_LOCKFILES_NOT_GIVEN",
         "BUILD_FILE_NOT_GIVEN",
+        "REGISTRY_NOT_SYNCED",
     )
     for code in upgrade_plan.HINT_CODES:
         assert code in errors.CODES

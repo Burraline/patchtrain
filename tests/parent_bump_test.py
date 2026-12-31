@@ -8,6 +8,7 @@ from patchtrain.domain import enums
 from patchtrain.domain import records
 from patchtrain.feeds import registry
 from patchtrain.policy import parent_bump
+from patchtrain.policy import upgrade_plan
 from patchtrain.store import runs
 
 _B = records.ParentBump
@@ -281,4 +282,61 @@ def test_a_parent_missing_from_the_registry_says_so(monkeypatch):
     assert found == (
         _B("express", "4.17.1", None, reason),
         _B("left-pad", "1.0.0", None, reason),
+    )
+    assert [upgrade_plan.bump_json(b)["hint_code"] for b in found] == [
+        "REGISTRY_NOT_SYNCED",
+        "REGISTRY_NOT_SYNCED",
+    ]
+
+
+def test_a_pypi_parent_missing_from_the_registry_says_so(monkeypatch):
+    # pylint: disable=import-outside-toplevel,protected-access
+    import types
+    import uuid
+
+    from patchtrain.policy import osv as osv_policy
+    from patchtrain.services import evaluate
+
+    pypi = enums.PackageEcosystem.PYPI
+    child = registry.Entry(
+        "2099-01-01T00:00:00Z",
+        True,
+        registry.Published(("2.0.0", "2.1.0"), frozenset()),
+    )
+    finding = records.StoredFinding(
+        uuid.UUID(int=2),
+        "scan-1",
+        records.FindingRecord(
+            asset_id="repo:example.test/app",
+            advisory_id="CVE-2099-0002",
+            cve_id="CVE-2099-0002",
+            package_key="urllib3",
+            raw_plugin_id=None,
+            title=None,
+            cvss_score=None,
+            package_name="urllib3",
+            installed_version="2.0.0",
+            package_ecosystem=pypi,
+            direct_parents=("requests@2.31.0",),
+        ),
+    )
+    feeds = types.SimpleNamespace(
+        registry={pypi: (None, {registry.pypi_key("urllib3"): child})}
+    )
+    monkeypatch.setattr(
+        evaluate,
+        "_osv_advisories",
+        lambda *_: types.SimpleNamespace(advisories=()),
+    )
+
+    found = evaluate._group_bumps(
+        [finding], [0], feeds, osv_policy.PackageTarget("2.1.0", "r")
+    )
+
+    reason = (
+        "the parent is not in the registry snapshot; run sync-feeds --registry"
+    )
+    assert found == (_B("requests", "2.31.0", None, reason),)
+    assert upgrade_plan.bump_json(found[0])["hint_code"] == (
+        "REGISTRY_NOT_SYNCED"
     )
