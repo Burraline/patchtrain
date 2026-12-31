@@ -31,7 +31,7 @@ These are targets, not guarantees; this is a small project.
 ## Supported versions
 
 Only the latest release gets fixes. Releases are on the repository's Releases
-page; the latest is the second 1.0.0 release candidate, 1.0.0rc2.
+page; the first final release is 1.0.0.
 
 ## What is in scope
 
