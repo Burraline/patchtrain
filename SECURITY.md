@@ -30,8 +30,8 @@ These are targets, not guarantees; this is a small project.
 
 ## Supported versions
 
-Only the latest release gets fixes. No release has been published yet; the
-current development version is 1.0.0.dev0.
+Only the latest release gets fixes. Releases are on the repository's Releases
+page; the first is the 1.0.0 release candidate, 1.0.0rc1.
 
 ## What is in scope
 
