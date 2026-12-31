@@ -696,6 +696,11 @@ def sync_feeds(
             build_missing=offline,
             fetch=fetch,
         )
+        conditional = (
+            conditional_fetcher
+            if conditional_fetcher is not None
+            else (default_conditional_fetcher() if fetcher is None else None)
+        )
         _sync_debian_osv(
             con,
             directory,
@@ -706,6 +711,7 @@ def sync_feeds(
             and not offline,
             build_missing=offline,
             fetch=fetch,
+            conditional=conditional,
             list_fetch=gzip_fetcher
             or (fetcher if fetcher is not None else default_gzip_fetcher()),
         )
@@ -729,9 +735,7 @@ def sync_feeds(
             requested=() if offline else osv_feeds,
             fetch=fetch,
             warn=say,
-            conditional=conditional_fetcher
-            if conditional_fetcher is not None
-            else (default_conditional_fetcher() if fetcher is None else None),
+            conditional=conditional,
         )
     except MissingSnapshotError:
         raise
@@ -2858,6 +2862,7 @@ def _sync_debian_osv(
     build_missing: bool,
     fetch: http.Fetcher,
     list_fetch: http.Fetcher,
+    conditional: http.ConditionalFetcher | None = None,
 ) -> None:
     """Snapshots the Debian 9 to 11 sources: OSV's file, then the CVE list.
 
@@ -2874,6 +2879,8 @@ def _sync_debian_osv(
         build_missing: True to build a stored OSV snapshot's missing extract.
         fetch: Downloads a URL with a byte limit.
         list_fetch: Downloads the CVE list, asking for a gzipped body.
+        conditional: Downloads OSV's file so that an interrupted download
+            is continued (OS-D39), or None to use `fetch`.
 
     Raises:
         UserError: A download or a stored file failed validation.
@@ -2886,6 +2893,7 @@ def _sync_debian_osv(
         download=download,
         build_missing=build_missing,
         fetch=fetch,
+        conditional=conditional,
     )
     _sync_optional(
         con,
@@ -2908,6 +2916,7 @@ def _sync_osv_debian_file(
     download: bool,
     build_missing: bool,
     fetch: http.Fetcher,
+    conditional: http.ConditionalFetcher | None = None,
 ) -> None:
     """Snapshots OSV's Debian file and its extract (V4-D70).
 
@@ -2932,7 +2941,9 @@ def _sync_osv_debian_file(
     feed = enums.FeedName.OSV_DEBIAN
     try:
         if download:
-            content = fetch(debian_osv.URL, debian_osv.MAX_DOWNLOAD_BYTES)
+            content = _osv_whole_file(
+                directory, debian_osv.SOURCE, fetch, conditional
+            )
             newest = snapshots.latest_snapshot(con, feed)
             fixes = None
             if (
@@ -3204,6 +3215,39 @@ def _sync_osv(
                     f"{feed.value}: {error}", code="FEED_SYNC_FAILED"
                 ) from error
         results.append(_log(FeedSyncResult(feed, snapshot, changed, count)))
+
+
+def _osv_whole_file(
+    directory: pathlib.Path,
+    source: osv.Source,
+    fetch: http.Fetcher,
+    conditional: http.ConditionalFetcher | None,
+) -> bytes:
+    """Downloads an OSV file in full, continuing an interrupted download.
+
+    Used for OSV's Debian file, which is downloaded on every sync: the
+    conditional downloader is asked with no stored validators, so it never
+    answers 304, and only continues a partial download (OS-D39).
+
+    Args:
+        directory: Where snapshot files live.
+        source: The OSV file.
+        fetch: The plain downloader, used without a conditional one.
+        conditional: The conditional downloader, or None.
+
+    Returns:
+        The file's bytes, not yet validated.
+
+    Raises:
+        FeedError: The download failed.
+    """
+    if conditional is None:
+        return fetch(source.url, source.max_zip_bytes)
+    with _osv_partial(directory, source.feed) as partial:
+        answer = conditional(source.url, source.max_zip_bytes, None, partial)
+    if answer.body is None:
+        raise feed_errors.FeedError("the server sent no body")
+    return answer.body
 
 
 _OSV_PARTIAL: Final = "all.zip"

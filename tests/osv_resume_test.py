@@ -24,6 +24,7 @@ _URL = "https://example.test/PyPI/all.zip"
 _ETAG = '"abc123"'
 _BODY = b"0123456789abcdefghij"
 _PYPI = enums.FeedName.OSV_PYPI
+_DEBIAN = enums.FeedName.OSV_DEBIAN
 
 
 class _Response(io.BytesIO):
@@ -376,16 +377,16 @@ def _con(tmp_path):
     connection.close()
 
 
-def _sync(con, directory):
+def _sync(con, directory, feed=_PYPI):
     return feed_service.sync_feeds(
         con,
         directory,
         now=datetime.datetime(2099, 1, 3, tzinfo=datetime.timezone.utc),
         fetcher=feed_fakes.Fetcher(),
         conditional_fetcher=http.conditional_fetcher_for(),
-        osv_feeds=[_PYPI],
+        osv_feeds=[feed],
         amazon_enabled=False,
-        debian_enabled=False,
+        debian_enabled=feed == _DEBIAN,
         alpine_enabled=False,
         ubuntu_enabled=False,
     )
@@ -432,6 +433,31 @@ def test_a_sync_whose_file_changed_mid_download_finishes_in_one_go(
     assert snapshots.validators(con, result.snapshot) == ('"new"', None)
     assert not opener.requests[1].has_header("Range")
     assert not list(held.parent.iterdir())
+
+
+def test_osv_debian_file_is_continued_by_the_next_sync(
+    con, tmp_path, monkeypatch
+):
+    directory = tmp_path / "snapshots"
+    zipped = feed_fakes.debian_osv_zip()
+    half = len(zipped) // 2
+    first = _whole(zipped, fail_after=half)
+    first.fail_after_error = KeyboardInterrupt()
+    _use(monkeypatch, _Opener(first))
+    with pytest.raises(KeyboardInterrupt):
+        _sync(con, directory, _DEBIAN)
+    folder = directory / _DEBIAN.value / "download"
+    assert (folder / "all.zip").stat().st_size == half
+    opener = _Opener(_rest(half, zipped))
+    _use(monkeypatch, opener)
+    results = _sync(con, directory, _DEBIAN)
+    sent = opener.requests[0]
+    assert sent.get_header("Range") == f"bytes={half}-"
+    assert not sent.has_header("If-none-match")
+    (result,) = [r for r in results if r.feed == _DEBIAN]
+    assert result.changed
+    assert result.record_count == 1 + feed_fakes.DEBIAN_OSV_FILLER
+    assert not list(folder.iterdir())
 
 
 def test_a_linked_feed_folder_downloads_without_resuming(
