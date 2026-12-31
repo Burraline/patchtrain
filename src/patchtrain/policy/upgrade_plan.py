@@ -771,9 +771,11 @@ def _per_line_line(
     """The header line for an artifact a stage moves line by line (V4-D61)."""
     moves = ", ".join(f"{_plain(a)} to {_plain(b)}" for a, b in pairs)
     return (
-        f"# Line by line in stage {number}: {_plain(package)} {moves} (a"
-        " version set outside this build, as by an imported BOM, is not"
-        " changed; check each module after the run)"
+        f"# Line by line in stage {number}: {_plain(package)} {moves} (left"
+        " as it is: a version from an imported BOM or a registry parent, a"
+        " Gradle version catalog or gradle.properties, or a Maven child's"
+        " own override of its parent's property; check each module after"
+        " the run)"
     )
 
 

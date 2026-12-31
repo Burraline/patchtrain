@@ -14,6 +14,11 @@ from patchtrain.policy import upgrade_stages
 
 _BOOT = "org.springframework.boot:spring-boot"
 _CORE = "org.springframework:spring-core"
+_LEFT_AS_IT_IS = (
+    " (left as it is: a version from an imported BOM or a registry parent, a"
+    " Gradle version catalog or gradle.properties, or a Maven child's own"
+    " override of its parent's property; check each module after the run)"
+)
 
 
 def _plan(*assets):
@@ -227,8 +232,7 @@ def test_the_header_names_the_artifact_moved_line_by_line():
 
     assert header == [
         "# Line by line in stage 2: org.springframework:spring-core 5.3.39 to"
-        " 5.3.40, 6.2.3 to 6.2.19 (a version set outside this build, as by an"
-        " imported BOM, is not changed; check each module after the run)"
+        " 5.3.40, 6.2.3 to 6.2.19" + _LEFT_AS_IT_IS
     ]
     assert not [x for x in made.text.splitlines() if "Left out of" in x]
     assert made.skipped_reason == ""
@@ -282,8 +286,7 @@ def test_an_artifact_with_a_line_the_stage_does_not_move_moves_its_line():
     assert context == ["6.2.3", "6.2.3"]
     assert (
         "# Line by line in stage 2: org.springframework:spring-context 6.2.3"
-        " to 6.2.19 (a version set outside this build, as by an imported"
-        " BOM, is not changed; check each module after the run)"
+        " to 6.2.19" + _LEFT_AS_IT_IS
     ) in made.text.splitlines()
 
 
