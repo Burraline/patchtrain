@@ -125,7 +125,7 @@ def old_name_warnings(
     """
     lines = [
         f"warning: {name} is set but is no longer read; rename it to"
-        f" PATCHTRAIN_{name.removeprefix('SHISAGATE_')}"
+        f" PATCHTRAIN_{name.removeprefix("SHISAGATE_")}"
         for name in sorted(environ)
         if _OLD_VARIABLE.fullmatch(name)
     ]
@@ -304,7 +304,7 @@ def _usage_hint(
             continue
         index += 1
 
-    return f"see {' '.join(parts)} --help"
+    return f"see {" ".join(parts)} --help"
 
 
 def run(argv: Sequence[str] | None = None) -> None:
