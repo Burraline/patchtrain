@@ -208,12 +208,12 @@ Left out: GO-D6 (which targets the benchmark scanned).
 
 | ID | Rule | Design |
 |---|---|---|
-| RP-D1 | The release workflow is proved on TestPyPI; the first upload to PyPI waits until the repository is public. | 9 |
+| RP-D1 | A release is a GitHub release only, with nothing uploaded to PyPI or any other package index (owner, 2026-12-31: "leave it off pypi"); the release workflow is proved on a release candidate tag, and the final tag waits until the owner has seen the candidate's result. Accepted by the owner 2026-12-31. | 9 |
 | RP-D2 | The version follows SemVer, written by hand in `pyproject.toml` as the one source; a release tag must match it. | 9 |
 | RP-D3 | `CHANGELOG.md` follows the "Keep a Changelog" layout, one entry per release, written from the change notes. | 9 |
-| RP-D4 | The workflow publishes through PyPI trusted publishing, so no token is stored. | 9 |
-| RP-D5 | A publish needs the owner's approval in the `pypi` environment; a pushed tag alone builds and checks but cannot publish. | 9 |
-| RP-D6 | Provenance attestations are off while the repository is private and on once it is public. | 9 |
+| RP-D4 | The workflow has no job that uploads to a package index and stores no publishing token (accepted by the owner 2026-12-31). Built details, not yet accepted: it attaches the built files, a `SHA256SUMS` file and a provenance attestation for each file to the GitHub release, and a test fails if an upload is added. | 9 |
+| RP-D5 | A pushed tag alone builds and checks but cannot release: the release job waits for the approval of the owner, the only reviewer of the `github-release` environment. The project's agents may create the version tags. Accepted by the owner 2026-12-31. Built detail, not yet accepted: the job makes only a draft, which the owner publishes by hand. | 9 |
+| RP-D6 | Provenance attestations are off while the repository is private and on once it is public (on since 2026-12-31). | 9 |
 | RP-D7 | Releases support Python 3.14 only, as a pure-Python wheel. | 9 |
 
 ## SB: the scanner benchmark

@@ -65,14 +65,16 @@ The same CVE lands in different tiers on different hosts because the context dif
 
 ## Install as a command
 
-To use `patchtrain` without a clone, install it as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it.
+To use `patchtrain` without a clone, install a release as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it. Releases are on the [Releases page](https://github.com/Burraline/patchtrain/releases); this installs 1.0.0rc1's wheel:
 
 ```
-uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain
+uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.0rc1/patchtrain-1.0.0rc1-py3-none-any.whl
 patchtrain version
 ```
 
-That puts `patchtrain` on your `PATH`. `uv tool upgrade patchtrain` updates it, and `uv tool uninstall patchtrain` removes it. A wheel built with `uv build` installs the same way, with `uv tool install --python 3.14 patchtrain-<version>-py3-none-any.whl`. `pipx install` works too, with Python 3.14. Nothing is published to PyPI yet; the release process is in [docs/releasing.md](docs/releasing.md).
+That puts `patchtrain` on your `PATH`, and `uv tool uninstall patchtrain` removes it. `uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain@v1.0.0rc1` installs the same release from its tag. To move to a later release, run the same command with its version and `--force`. `pipx install --python python3.14` takes the same wheel URL.
+
+**Patchtrain is not on PyPI.** A package named `patchtrain` there is not this project, so never install it by name (`pip install patchtrain`, `pipx install patchtrain` or `uv tool install patchtrain`). Each release has a `SHA256SUMS` file and a provenance attestation: `gh attestation verify patchtrain-<version>-py3-none-any.whl --repo Burraline/patchtrain` checks a downloaded wheel. The release process is in [docs/releasing.md](docs/releasing.md).
 
 The database is the file named by `PATCHTRAIN_DB` or `--db`, wherever you run the command. Keep it outside any repository, as above.
 

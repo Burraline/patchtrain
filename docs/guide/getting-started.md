@@ -4,6 +4,8 @@ From a clean checkout to a prioritized report on your own scan. Source: the code
 
 ## 1. Install
 
+To run a release without a clone, install its wheel from the [Releases page](https://github.com/Burraline/patchtrain/releases) as the [README](../../README.md#install-as-a-command) shows. Patchtrain is not on PyPI, and a package named `patchtrain` there is not this project, so never install it by name. The steps below use a clone, which the demo needs.
+
 [uv](https://docs.astral.sh/uv/) installs Python 3.14 and the locked dependencies.
 
 ```

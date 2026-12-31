@@ -241,6 +241,8 @@ def test_golden_report_matches_the_committed_file(env):
     result = _run(env, "report", "--format", "json")
     assert result.exit_code == 0
     expected = json.loads((_FIXTURES / "expected" / "report.json").read_text())
+    # The installed version, so a release's version change needs no edit.
+    expected["core_version"] = patchtrain.__version__
     assert json.loads(result.stdout) == expected
 
 
