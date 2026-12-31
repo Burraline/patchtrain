@@ -32,7 +32,9 @@ def _paths(tmp_path):
 
 
 def _run(path, *args):
-    return _RUNNER.invoke(cli.app, ["--db", str(path), *args])
+    return _RUNNER.invoke(
+        cli.app, ["--db", str(path), *args], prog_name="patchtrain"
+    )
 
 
 def _evaluate(paths, *extra):
@@ -350,6 +352,7 @@ def test_an_unsafe_owner_is_refused(paths, owner):
     assert result.exit_code == 2
     assert result.stderr == (
         "error: --owner must be plain text of at most 128 characters\n"
+        "hint: see patchtrain export --help\n"
     )
 
 
@@ -470,6 +473,7 @@ def test_a_team_with_no_folder_and_no_output_is_refused(paths):
     result = _export(paths, "--owner", "unassigned", "--teams", str(teams))
     assert result.stderr == (
         "error: give --output (no team folder is configured)\n"
+        "hint: see patchtrain export --help\n"
     )
 
 

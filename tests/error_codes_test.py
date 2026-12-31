@@ -275,9 +275,13 @@ def test_a_value_a_command_checks_itself_exits_2(tmp_path):
     ran = CliRunner().invoke(
         cli.app,
         ["--db", str(_db(tmp_path)), "snapshots", "prune", "--keep", "0"],
+        prog_name="patchtrain",
     )
     assert (ran.exit_code, ran.stdout) == (2, "")
-    assert ran.stderr == "error: --keep must be between 1 and 1000\n"
+    assert ran.stderr == (
+        "error: --keep must be between 1 and 1000\n"
+        "hint: see patchtrain snapshots prune --help\n"
+    )
 
 
 def test_a_checked_value_with_json_gives_error_1(tmp_path):
@@ -297,6 +301,28 @@ def test_a_checked_value_with_json_gives_error_1(tmp_path):
     document = json.loads(ran.stdout)
     assert document["schema"] == "error/1"
     assert document["error"]["code"] == "USAGE_ERROR"
+
+
+def test_a_checked_value_with_json_gives_the_help_hint(tmp_path):
+    ran = CliRunner().invoke(
+        cli.app,
+        [
+            "--db",
+            str(_db(tmp_path)),
+            "coverage-review",
+            "--stale-days",
+            "0",
+            "--format",
+            "json",
+        ],
+        prog_name="patchtrain",
+    )
+    document = json.loads(ran.stdout)
+    assert ran.exit_code == 2
+    assert document["error"]["hint"] == "see patchtrain coverage-review --help"
+    assert ran.stderr.splitlines()[-1] == (
+        "hint: see patchtrain coverage-review --help"
+    )
 
 
 def test_error_1_allows_only_the_usage_and_internal_codes():

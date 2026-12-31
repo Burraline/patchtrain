@@ -59,7 +59,9 @@ def _write(tmp_path, name, content, binary=False):
 
 def _run(tmp_path, *args):
     return _RUNNER.invoke(
-        cli.app, ["--db", str(tmp_path / "vr.duckdb"), "ingest", *args]
+        cli.app,
+        ["--db", str(tmp_path / "vr.duckdb"), "ingest", *args],
+        prog_name="patchtrain",
     )
 
 
@@ -399,6 +401,7 @@ def test_cli_a_mapping_with_the_nessus_adapter_is_refused(tmp_path):
     assert result.stderr == (
         "error: --mapping applies to the generic adapter only; it cannot be "
         "used with --scanner nessus\n"
+        "hint: see patchtrain ingest --help\n"
     )
 
 
