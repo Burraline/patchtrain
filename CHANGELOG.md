@@ -2,7 +2,7 @@
 
 All notable changes to Patchtrain are recorded here. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each entry is written from the change notes merged since the last release (release process: `docs/releasing.md`).
 
-## [1.0.0] - unreleased
+## [1.0.0] - 2026-12-31
 
 The first release. Patchtrain is a command-line tool that turns scanner output into a prioritized list of what to fix, who fixes it, by when, and which version to move to. It runs on one machine with one DuckDB file. The full rules are in `docs/design.md`.
 
@@ -68,7 +68,7 @@ Patchtrain is not on PyPI. Install it from the release's wheel or its tag, as th
     - a Renovate config;
     - a brief.
   - `close`, `unmerge`, `exception add`, `exception revoke` and `snapshots prune` can print a `change/1` document of what changed, who changed it and why. `sync-feeds` can print `feeds/1`.
-  - Every JSON document follows one output standard, `patchtrain-output/1`, set out in the [JSON output](https://github.com/Burraline/patchtrain/blob/main/docs/guide/output.md) guide. There is a schema for each document, shipped in the package, plus error codes, warnings a program can read, and times in whole seconds ending in `Z`.
+  - Every JSON document follows one output standard, `patchtrain-output/1`, set out in the [JSON output](https://github.com/Burraline/patchtrain/blob/v1.0.0/docs/guide/output.md) guide. There is a schema for each document, shipped in the package, plus error codes, warnings a program can read, and times in whole seconds ending in `Z`.
   - With `--format json`, a failure prints the `error/1` document on standard output. A wrong command line exits 2 and gives the hint `see patchtrain <command> --help`.
 - **Settings schemas:** the package ships a JSON Schema for each settings file: fleet rules, teams, domains, and a generic CSV column mapping (`src/patchtrain/schemas/settings-*.schema.json`).
 - **Licences:** the package ships `patchtrain/NOTICE.md`, with the MIT licence of the Node.js Security Working Group's data. `report` credits each feed the run used. `THIRD_PARTY_FEEDS.md` records each feed's terms.
@@ -82,6 +82,6 @@ The project was called ShisaGate before 1.0, and it is now **Patchtrain**, by Bu
 
 There are no old-name aliases. The schemas still accept `shisagate-output/1` for older files. Each command warns about any `SHISAGATE_` variable still set, without printing its value, and about a `shisagate.duckdb` left at the default path. The getting-started guide's "Moving from ShisaGate" section lists the steps.
 
-The JSON documents of pre-release builds changed before 1.0. The `upgrade-plan/2` schema stays for older plan files, and the [JSON output](https://github.com/Burraline/patchtrain/blob/main/docs/guide/output.md) guide describes each document as 1.0 writes it.
+The JSON documents of pre-release builds changed before 1.0. The `upgrade-plan/2` schema stays for older plan files, and the [JSON output](https://github.com/Burraline/patchtrain/blob/v1.0.0/docs/guide/output.md) guide describes each document as 1.0 writes it.
 
 [1.0.0]: https://github.com/Burraline/patchtrain/releases/tag/v1.0.0

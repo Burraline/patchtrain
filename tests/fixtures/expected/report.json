@@ -1,7 +1,7 @@
 {
   "schema": "report/1",
   "standard": "patchtrain-output/1",
-  "core_version": "1.0.0rc2",
+  "core_version": "1.0.0",
   "generated_at": "2099-01-02T03:04:05Z",
   "status": "ok",
   "warnings": [
