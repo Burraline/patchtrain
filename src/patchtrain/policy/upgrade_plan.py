@@ -544,6 +544,7 @@ def openrewrite(plan: Mapping[str, Any]) -> Emitted:
     recipes = []
     skipped = 0
     in_stages: list[str] = []
+    by_line: list[str] = []
     for item in plan["assets"]:
         steps, left_out = _maven_steps(item)
         skipped += left_out
@@ -568,14 +569,15 @@ def openrewrite(plan: Mapping[str, Any]) -> Emitted:
                 "recipeList": steps,
             }
         )
-        staged, left = _stage_recipes(item, base, where)
+        staged, left, per_line = _stage_recipes(item, base, where)
         documents.extend(staged)
         in_stages.extend(left)
+        by_line.extend(per_line)
     text = yaml.safe_dump_all(documents, sort_keys=False, allow_unicode=False)
     if documents:
         text = (
             "".join(f"# {line}\n" for line in credit_lines(plan))
-            + _left_out_comment([i for i, _ in recipes], in_stages)
+            + _left_out_comment([i for i, _ in recipes], in_stages + by_line)
             + text
         )
     reasons = [
@@ -619,15 +621,17 @@ def _recommended(item: Mapping[str, Any]) -> dict[str, str]:
 
 def _stage_recipes(
     item: Mapping[str, Any], base: str, where: str
-) -> tuple[list[dict[str, Any]], list[str]]:
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     """One recipe per stage that moves Maven dependency versions (V4-D60).
 
-    A step names no installed version and runs over the whole build, so it
-    is safe only when every installed line of the artifact is moved to the
-    one version or is already there (V4-D61). An artifact that a stage moves
-    to more than one version, or moves on some of its lines and leaves
-    another on a different version, is left out of that stage's recipe and
-    named in the file's header.
+    A plain step names no installed version and runs over the whole build,
+    so it is used when every installed line of the artifact is moved to the
+    one version or is already there. An artifact that a stage moves to more
+    than one version, or moves on some of its lines and leaves another, gets
+    one guarded recipe per line instead (V4-D61): it runs only where that
+    line's version is in use, so each module stays on its own line. When a
+    line cannot be guarded, the artifact is left out of the stage's recipe
+    and named in the file's header, as before.
 
     Args:
         item: One asset's plan.
@@ -635,23 +639,37 @@ def _stage_recipes(
         where: The asset in the display name, or empty.
 
     Returns:
-        The stage recipes, and a header line for each artifact left out.
+        The stage recipes with their line recipes, a header line for each
+        artifact left out, and one for each artifact moved line by line.
     """
     lines = _installed_lines(item)
     found = []
     left_out: list[str] = []
+    per_line: list[str] = []
     for stage in item.get("stages", ()):
         if stage["kind"] not in _STAGE_KINDS:
             continue
         moves = _moves(stage, lines)
-        steps = []
+        steps: list[Any] = []
+        guarded: list[dict[str, Any]] = []
         number = str(_stage_number(item, stage))
+        name = f"{base}.Stage{number}"
         for package, (froms, tos) in moves.items():
+            group, _, artifact = package.partition(":")
             if len(tos) == 1 and lines[package] <= froms | set(tos):
-                group, _, artifact = package.partition(":")
                 steps.append(_step_recipe(group, artifact, tos[0]))
                 continue
-            left_out.append(_left_out_line(number, package, tos, len(tos) > 1))
+            pairs = _line_moves(stage, package)
+            if pairs is None:
+                left_out.append(
+                    _left_out_line(number, package, tos, len(tos) > 1)
+                )
+                continue
+            for old, new in pairs:
+                line = f"{name}.Line{len(guarded) // 2 + 1}"
+                guarded.extend(_line_recipes(line, group, artifact, old, new))
+                steps.extend([line, f"{line}Managed"])
+            per_line.append(_per_line_line(number, package, pairs))
         for step in stage["steps"]:
             if step["package"] in lines:
                 lines[step["package"]] = {
@@ -663,13 +681,100 @@ def _stage_recipes(
             found.append(
                 {
                     "type": "specs.openrewrite.org/v1beta/recipe",
-                    "name": f"{base}.Stage{number}",
+                    "name": name,
                     "displayName": f"Patchtrain stage {number}{where}",
                     "description": f"{title}. {gate}",
                     "recipeList": steps,
                 }
             )
-    return found, left_out
+            found.extend(guarded)
+    return found, left_out, per_line
+
+
+def _line_moves(
+    stage: Mapping[str, Any], package: str
+) -> list[tuple[str, str]] | None:
+    """Each line a stage moves an artifact on: (version now, version to).
+
+    None when a line cannot be guarded: a version is not known, a line has
+    two targets, or one line's target is another line's version, which a
+    later guard in the same run would move again.
+    """
+    pairs: dict[str, str] = {}
+    for step in stage["steps"]:
+        if step["package"] != package or not step.get("to"):
+            continue
+        old, new = step.get("from") or "", step["to"]
+        if not old or pairs.setdefault(old, new) != new:
+            return None
+    if set(pairs.values()) & set(pairs):
+        return None
+    return sorted(pairs.items())
+
+
+def _line_recipes(
+    name: str, group: str, artifact: str, old: str, new: str
+) -> list[dict[str, Any]]:
+    """The two guarded recipes that move one line of an artifact (V4-D61).
+
+    The first runs on a module whose dependency resolves to `old` and moves
+    the version where that module declares it; the second runs on a
+    `pom.xml` whose `dependencyManagement` sets `old`, as a parent does.
+    Neither touches a module on another version.
+    """
+    step = _step_recipe(group, artifact, new)
+    where = f"{_plain(group)}:{_plain(artifact)} {_plain(old)}"
+    return [
+        {
+            "type": "specs.openrewrite.org/v1beta/recipe",
+            "name": name,
+            "displayName": f"Patchtrain line step: {where}",
+            "description": (
+                f"Moves {where} to {_plain(new)} where it is in use."
+            ),
+            "preconditions": [
+                {
+                    "org.openrewrite.java.dependencies.DependencyInsight": {
+                        "groupIdPattern": group,
+                        "artifactIdPattern": artifact,
+                        "version": old,
+                    }
+                }
+            ],
+            "recipeList": [step],
+        },
+        {
+            "type": "specs.openrewrite.org/v1beta/recipe",
+            "name": f"{name}Managed",
+            "displayName": f"Patchtrain line step: {where}, managed",
+            "description": (
+                f"Moves {where} to {_plain(new)} where dependencyManagement"
+                " sets it."
+            ),
+            "preconditions": [
+                {
+                    "org.openrewrite.maven.search.FindManagedDependency": {
+                        "groupId": group,
+                        "artifactId": artifact,
+                        "version": old,
+                    }
+                }
+            ],
+            "recipeList": [step],
+        },
+    ]
+
+
+def _per_line_line(
+    number: str, package: str, pairs: Sequence[tuple[str, str]]
+) -> str:
+    """The header line for an artifact a stage moves line by line (V4-D61)."""
+    moves = ", ".join(f"{_plain(a)} to {_plain(b)}" for a, b in pairs)
+    return (
+        f"# Line by line in stage {number}: {_plain(package)} {moves} (a"
+        " version set outside this build, as by an imported BOM, is not"
+        " changed; check each module after the run)"
+    )
 
 
 def _installed_lines(item: Mapping[str, Any]) -> dict[str, set[str]]:

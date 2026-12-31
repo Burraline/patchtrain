@@ -1,7 +1,8 @@
-"""Tests for the OpenRewrite stage recipes (spec v0.4 V4-D60)."""
+"""Tests for the OpenRewrite stage recipes (spec v0.4 V4-D60, V4-D61)."""
 
 # pylint: disable=missing-function-docstring,protected-access
 
+import pytest
 import yaml
 from upgrade_stages_test import _asset
 from upgrade_stages_test import _family
@@ -26,13 +27,24 @@ def _plan(*assets):
 
 
 def _recipes(made):
-    return list(yaml.safe_load_all(made.text))
+    return [
+        r for r in yaml.safe_load_all(made.text) if ".Line" not in r["name"]
+    ]
+
+
+def _line_recipes(made):
+    return {
+        r["name"]: r
+        for r in yaml.safe_load_all(made.text)
+        if ".Line" in r["name"]
+    }
 
 
 def _stage_steps(recipe):
     return sorted(
         (v["artifactId"], v["newVersion"])
         for entry in recipe["recipeList"]
+        if isinstance(entry, dict)
         for v in entry.values()
     )
 
@@ -81,8 +93,9 @@ def test_the_main_recipe_keeps_its_name_and_the_final_targets():
     assert main["name"] == "patchtrain.UpgradePlan"
     assert ("spring-boot", "4.0.6") in _stage_steps(main)
     assert made.count == 2
-    # spring-core has two installed lines at stage 2 (V4-D61).
-    assert made.skipped == 1
+    # spring-core's two installed lines at stage 2 move line by line
+    # (V4-D61), so nothing is left out.
+    assert made.skipped == 0
 
 
 def test_the_header_names_what_the_recipes_leave_out():
@@ -132,31 +145,93 @@ def test_a_plan_with_no_stages_is_written_as_before():
     assert "Run the stage recipes" in made.text
 
 
-def test_an_artifact_with_two_versions_in_a_stage_is_left_out_of_it():
+def test_an_artifact_with_two_lines_in_a_stage_moves_line_by_line():
     made = upgrade_plan.openrewrite(_plan(_asset(_family(), [_JAVA8])))
 
     _, latest, interim, target = _recipes(made)
 
-    # Stage 2 moves spring-core 5.3.39 to 5.3.40 and 6.2.3 to 6.2.19.
+    # Stage 2 moves spring-core 5.3.39 to 5.3.40 and 6.2.3 to 6.2.19: no
+    # plain step, which would move both lines to one version.
     assert "spring-core" not in [a for a, _ in _stage_steps(latest)]
     assert ("spring-boot", "2.7.18") in _stage_steps(latest)
-    # One version in stages 3 and 4, so they keep their steps.
+    assert [e for e in latest["recipeList"] if isinstance(e, str)] == [
+        "patchtrain.UpgradePlan.Stage2.Line1",
+        "patchtrain.UpgradePlan.Stage2.Line1Managed",
+        "patchtrain.UpgradePlan.Stage2.Line2",
+        "patchtrain.UpgradePlan.Stage2.Line2Managed",
+    ]
+    # One version in stages 3 and 4, so they keep their plain steps.
     assert ("spring-core", "6.2.19") in _stage_steps(interim)
     assert ("spring-core", "7.0.9") in _stage_steps(target)
 
 
-def test_the_header_names_the_artifact_with_its_versions():
+def test_each_line_recipe_runs_only_where_its_version_is():
     made = upgrade_plan.openrewrite(_plan(_asset(_family(), [_JAVA8])))
 
-    header = [
-        x for x in made.text.splitlines() if x.startswith("# Left out of")
+    lines = _line_recipes(made)
+    step = {
+        "org.openrewrite.java.dependencies.UpgradeDependencyVersion": {
+            "groupId": "org.springframework",
+            "artifactId": "spring-core",
+            "newVersion": "5.3.40",
+        }
+    }
+
+    assert lines["patchtrain.UpgradePlan.Stage2.Line1"] == {
+        "type": "specs.openrewrite.org/v1beta/recipe",
+        "name": "patchtrain.UpgradePlan.Stage2.Line1",
+        "displayName": "Patchtrain line step: org.springframework:spring-core"
+        " 5.3.39",
+        "description": "Moves org.springframework:spring-core 5.3.39 to"
+        " 5.3.40 where it is in use.",
+        "preconditions": [
+            {
+                "org.openrewrite.java.dependencies.DependencyInsight": {
+                    "groupIdPattern": "org.springframework",
+                    "artifactIdPattern": "spring-core",
+                    "version": "5.3.39",
+                }
+            }
+        ],
+        "recipeList": [step],
+    }
+    managed = lines["patchtrain.UpgradePlan.Stage2.Line1Managed"]
+    assert managed["preconditions"] == [
+        {
+            "org.openrewrite.maven.search.FindManagedDependency": {
+                "groupId": "org.springframework",
+                "artifactId": "spring-core",
+                "version": "5.3.39",
+            }
+        }
+    ]
+    assert managed["recipeList"] == [step]
+    assert [
+        (
+            r["preconditions"][0][next(iter(r["preconditions"][0]))]["version"],
+            r["recipeList"][0][next(iter(r["recipeList"][0]))]["newVersion"],
+        )
+        for r in lines.values()
+    ] == [
+        ("5.3.39", "5.3.40"),
+        ("5.3.39", "5.3.40"),
+        ("6.2.3", "6.2.19"),
+        ("6.2.3", "6.2.19"),
     ]
 
+
+def test_the_header_names_the_artifact_moved_line_by_line():
+    made = upgrade_plan.openrewrite(_plan(_asset(_family(), [_JAVA8])))
+
+    header = [x for x in made.text.splitlines() if x.startswith("# Line")]
+
     assert header == [
-        "# Left out of stage 2: org.springframework:spring-core 5.3.40, 6.2.19"
-        " (more than one installed line; change each module to its own)"
+        "# Line by line in stage 2: org.springframework:spring-core 5.3.39 to"
+        " 5.3.40, 6.2.3 to 6.2.19 (a version set outside this build, as by an"
+        " imported BOM, is not changed; check each module after the run)"
     ]
-    assert "installed lines the stage does not move" in made.skipped_reason
+    assert not [x for x in made.text.splitlines() if "Left out of" in x]
+    assert made.skipped_reason == ""
 
 
 def test_a_package_with_several_targets_has_one_step_in_its_stage():
@@ -190,20 +265,70 @@ def _core_package(artifact):
     return [old, new]
 
 
-def test_an_artifact_with_a_line_the_stage_does_not_move_is_left_out():
+def test_an_artifact_with_a_line_the_stage_does_not_move_moves_its_line():
     made = upgrade_plan.openrewrite(_plan(_lines_asset()))
 
     docs = _recipes(made)
     stage2 = next(d for d in docs if d["name"].endswith("Stage2"))
+    lines = _line_recipes(made)
 
+    # Only the 6.2.3 line moves; the 5.3.39 line matches no guard.
     assert "spring-context" not in [a for a, _ in _stage_steps(stage2)]
-    assert any(
-        line.startswith(
-            "# Left out of stage 2: org.springframework:spring-context"
-        )
-        and "another installed line is not moved in this stage" in line
-        for line in made.text.splitlines()
-    )
+    context = [
+        r["preconditions"][0][next(iter(r["preconditions"][0]))]["version"]
+        for r in lines.values()
+        if "spring-context" in r["displayName"]
+    ]
+    assert context == ["6.2.3", "6.2.3"]
+    assert (
+        "# Line by line in stage 2: org.springframework:spring-context 6.2.3"
+        " to 6.2.19 (a version set outside this build, as by an imported"
+        " BOM, is not changed; check each module after the run)"
+    ) in made.text.splitlines()
+
+
+def _stage_with(moves):
+    """One independent stage moving g:a, as (from, to) pairs."""
+    item = _asset([_package("g:a", "1.0", moves[0][1])])
+    item["asset"] = {"id": "repo:1", "name": "app1"}
+    item["stages"] = [
+        {
+            "id": "independent",
+            "kind": "independent",
+            "title": "Move the rest",
+            "steps": [
+                {"package": "g:a", "from": old, "to": new} for old, new in moves
+            ],
+            "breaks": [],
+            "notes": [],
+            "gate": upgrade_stages.GATE,
+            "hint_code": None,
+        }
+    ]
+    item["accepted_suggestions"] = []
+    return {"run": {"run_id": "run-d61"}, "assets": [item]}
+
+
+@pytest.mark.parametrize(
+    ("moves", "why"),
+    [
+        # An installed version that was not read cannot be guarded.
+        ([("1.0", "1.1"), (None, "2.1")], "more than one installed line"),
+        # 1.0 moves to 2.0, which another guard would move on to 3.0 in the
+        # same run.
+        ([("1.0", "2.0"), ("2.0", "3.0")], "more than one installed line"),
+    ],
+)
+def test_a_line_that_cannot_be_guarded_keeps_the_artifact_left_out(moves, why):
+    made = upgrade_plan.openrewrite(_stage_with(moves))
+
+    assert not _line_recipes(made)
+    targets = ", ".join(t for _, t in moves)
+    assert [x for x in made.text.splitlines() if "of stage" in x] == [
+        f"# Left out of stage 1: g:a {targets} ({why};"
+        " change each module to its own)"
+    ]
+    assert made.skipped == 1
 
 
 def test_it_comes_back_once_every_line_moves_or_is_already_there():
