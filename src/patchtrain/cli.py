@@ -7,8 +7,8 @@ import datetime
 import enum
 import getpass
 import json
-import pathlib
 import os
+import pathlib
 import re
 import sys
 import time
@@ -274,6 +274,39 @@ def _print_error(
     )
 
 
+def _usage_hint(
+    error: click_exceptions.UsageError,
+    command: Any,
+    args: Sequence[str],
+) -> str:
+    """Formats the help hint for a `UsageError`."""
+    if error.ctx is not None and error.ctx.command_path:
+        return f"see {error.ctx.command_path} --help"
+
+    parts = ["patchtrain"]
+    current = command
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        if arg == "--":
+            break
+        if (
+            isinstance(current, typer.core.TyperGroup)
+            and arg in current.commands
+        ):
+            parts.append(arg)
+            current = current.commands[arg]
+            index += 1
+            continue
+        name, equals, _ = arg.partition("=")
+        if not equals and _takes_value(current, name):
+            index += 2
+            continue
+        index += 1
+
+    return f"see {" ".join(parts)} --help"
+
+
 def run(argv: Sequence[str] | None = None) -> None:
     """Runs the command line; this is the `patchtrain` entry point.
 
@@ -297,8 +330,7 @@ def run(argv: Sequence[str] | None = None) -> None:
                 _USAGE_DOCUMENT,
                 errors.USAGE_ERROR,
                 error.format_message(),
-                f"see {error.ctx.command_path if error.ctx else "patchtrain"}"
-                " --help",
+                _usage_hint(error, command, args),
             )
         error.show()
         sys.exit(2)
@@ -399,6 +431,14 @@ def _fail(error: errors.UserError) -> typer.Exit:
     """
     usage = isinstance(error, errors.UsageError)
     ctx = click_globals.get_current_context(silent=True)
+    hint = error.hint
+    if usage and not hint:
+        command_path = (
+            ctx.command_path
+            if ctx is not None and ctx.command_path
+            else "patchtrain"
+        )
+        hint = f"see {command_path} --help"
     if ctx is not None and (
         report_service.ReportFormat.JSON in ctx.params.values()
         # plan writes JSON to standard output when it has no --output.
@@ -410,10 +450,10 @@ def _fail(error: errors.UserError) -> typer.Exit:
         schema = (
             _USAGE_DOCUMENT if usage else _DOCUMENTS.get(name, _USAGE_DOCUMENT)
         )
-        _print_error(schema, error.code, str(error), error.hint)
+        _print_error(schema, error.code, str(error), hint)
     typer.echo(f"error: {error}", err=True)
-    if error.hint:
-        typer.echo(f"hint: {error.hint}", err=True)
+    if hint:
+        typer.echo(f"hint: {hint}", err=True)
     return typer.Exit(code=2 if usage else 1)
 
 

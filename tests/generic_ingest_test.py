@@ -195,7 +195,9 @@ def test_nessus_scan_ids_do_not_change(env):
 
 def _run(tmp_path, *args):
     return _runner.invoke(
-        cli.app, ["--db", str(tmp_path / "vr.duckdb"), "ingest", *args]
+        cli.app,
+        ["--db", str(tmp_path / "vr.duckdb"), "ingest", *args],
+        prog_name="patchtrain",
     )
 
 
@@ -248,6 +250,7 @@ def test_cli_errors_exit_one_with_a_message(env):
     assert result.stderr == (
         "error: --mapping applies to the generic adapter only; it cannot be "
         "used with --scanner nessus\n"
+        "hint: see patchtrain ingest --help\n"
     )
 
 

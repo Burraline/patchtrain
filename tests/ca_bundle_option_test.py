@@ -48,7 +48,10 @@ def _calls(monkeypatch):
 
 def _go(tmp_path, *args, env=None):
     return _runner.invoke(
-        cli.app, ["--db", str(tmp_path / "vr.duckdb"), *args], env=env
+        cli.app,
+        ["--db", str(tmp_path / "vr.duckdb"), *args],
+        env=env,
+        prog_name="patchtrain",
     )
 
 
@@ -110,7 +113,8 @@ def test_an_empty_option_is_refused_with_its_own_message(
     assert result.exit_code == 2
     assert result.stderr.strip().splitlines() == [
         "error: --ca-bundle is empty; give a CA bundle file, or leave the"
-        " option out to use PATCHTRAIN_CA_BUNDLE or the system store"
+        " option out to use PATCHTRAIN_CA_BUNDLE or the system store",
+        "hint: see patchtrain sync-feeds --help",
     ]
     assert calls == {"fetcher": [], "downloader": [], "gzip_fetcher": []}
     assert not (tmp_path / "vr.duckdb").exists()  # Stopped before any work.
@@ -128,7 +132,8 @@ def test_a_padded_option_is_refused_with_its_own_message(
     assert result.exit_code == 2
     assert result.stderr.strip().splitlines() == [
         "error: --ca-bundle starts or ends with a space, or has a character"
-        " that does not print; check the file name"
+        " that does not print; check the file name",
+        "hint: see patchtrain sync-feeds --help",
     ]
     assert calls == {"fetcher": [], "downloader": [], "gzip_fetcher": []}
     assert not (tmp_path / "vr.duckdb").exists()
