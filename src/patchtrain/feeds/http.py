@@ -283,10 +283,79 @@ def etag_path(partial: pathlib.Path) -> pathlib.Path:
     return partial.with_name(f"{partial.name}.etag")
 
 
-def _drop_partial(partial: pathlib.Path) -> None:
-    """Deletes a partial download and its ETag, if they are there."""
+def done_path(partial: pathlib.Path) -> pathlib.Path:
+    """Where a finished download is marked, beside the file.
+
+    The mark is written once every byte has arrived, and holds the
+    response's `Last-Modified` (or nothing). Until the caller has checked
+    and stored the file and calls `drop_partial`, the file, its ETag and
+    the mark stay, so a stop in between loses nothing.
+
+    Args:
+        partial: The file the download is written to.
+
+    Returns:
+        `<name>.done` in the same folder.
+    """
+    return partial.with_name(f"{partial.name}.done")
+
+
+def partial_names(name: str) -> tuple[str, str]:
+    """The names kept beside a partial download called `name`.
+
+    Args:
+        name: The partial file's name.
+
+    Returns:
+        The names of its ETag and of its finished mark.
+    """
+    held = pathlib.Path(name)
+    return etag_path(held).name, done_path(held).name
+
+
+def drop_partial(partial: pathlib.Path) -> None:
+    """Deletes a download, its ETag and its finished mark, if there.
+
+    The caller deletes a finished download this way once it has stored the
+    file, or found it bad, so a bad file is never offered again.
+
+    Args:
+        partial: The file the download is written to.
+    """
+    done_path(partial).unlink(missing_ok=True)
     partial.unlink(missing_ok=True)
     etag_path(partial).unlink(missing_ok=True)
+
+
+def _completed(partial: pathlib.Path, max_bytes: int) -> Conditional | None:
+    """A finished download that was not yet stored, read again.
+
+    Args:
+        partial: The file the download is written to.
+        max_bytes: Largest file accepted.
+
+    Returns:
+        The file and its validators when it is marked finished, has a
+        strong ETag and is within `max_bytes`; else None, after deleting a
+        mark that does not hold.
+    """
+    mark = done_path(partial)
+    if not mark.exists():
+        return None
+    try:
+        modified = _validator(mark.read_text(encoding="ascii"))
+        etag = _strong(etag_path(partial).read_text(encoding="ascii"))
+        body = (
+            partial.read_bytes()
+            if partial.stat().st_size <= max_bytes
+            else None
+        )
+    except (OSError, UnicodeError):
+        etag = body = None
+    if etag is None or body is None:
+        drop_partial(partial)
+        return None
+    return Conditional(body, Validators(etag, modified))
 
 
 def _strong(value: str | None) -> str | None:
@@ -318,7 +387,7 @@ def _resume_point(partial: pathlib.Path, max_bytes: int) -> tuple[int, str]:
     etag = _strong(held)
     if size and size <= max_bytes and etag is not None:
         return size, etag
-    _drop_partial(partial)
+    drop_partial(partial)
     return 0, ""
 
 
@@ -414,21 +483,19 @@ def fetch_if_changed(
     416, drops the held bytes and asks once more from zero, in the same
     call. A file the server sent with no strong ETag is started over. The
     file is returned only once every byte the server announced has
-    arrived, and the partial file is deleted then, and on a 304, so a
-    finished download leaves nothing behind.
+    arrived, then kept and marked until `drop_partial` (see `done_path`):
+    a marked file is returned again with no request. A 304 deletes it.
 
     Args:
         url: An `https://` address.
-        partial: The file the download is written to (mode 0600), in a
-            private folder (`snapshots.download_path`).
+        partial: The file to write (mode 0600), in a private folder.
         max_bytes: Largest file accepted, counting what is already there.
         validators: The values stored with the last download, or None to
             ask unconditionally.
         ca_bundle: A CA bundle file to trust instead of the system store,
             or None.
         timeout: Seconds to wait for the server on each read.
-        deadline_seconds: Seconds the whole download may take; the partial
-            file is kept for the next call.
+        deadline_seconds: Seconds the whole download may take; the file stays.
         clock: Returns seconds; tests pass a fake.
 
     Returns:
@@ -444,6 +511,8 @@ def fetch_if_changed(
         raise errors.FetchError("feed URLs must use HTTPS")
     asked = validators or Validators()
     etag, modified = _validator(asked.etag), _validator(asked.last_modified)
+    if (finished := _completed(partial, max_bytes)) is not None:
+        return finished
     offset, held = _resume_point(partial, max_bytes)
     request = urllib.request.Request(
         url, headers=_resume_headers(etag, modified, offset, held)
@@ -464,7 +533,7 @@ def fetch_if_changed(
         restart = True  # A 206 of a changed file; the held bytes are gone.
     except urllib.error.HTTPError as error:
         if error.code == _NOT_MODIFIED and (etag or modified):
-            _drop_partial(partial)
+            drop_partial(partial)
             return _not_modified(error, etag, modified)
         if error.code != _RANGE_NOT_SATISFIABLE or not offset:
             raise _http_failed(error) from error
@@ -473,7 +542,7 @@ def fetch_if_changed(
         raise _request_failed(error) from error
     if restart:
         # Start over once, from zero: with no bytes held, neither happens.
-        _drop_partial(partial)
+        drop_partial(partial)
         return fetch_if_changed(
             url,
             partial,
@@ -484,7 +553,7 @@ def fetch_if_changed(
             deadline_seconds=deadline_seconds,
             clock=clock,
         )
-    return Conditional(_finished(partial, expected, max_bytes), sent)
+    return Conditional(_finished(partial, expected, max_bytes, sent), sent)
 
 
 class _StartOver(errors.FetchError):
@@ -562,10 +631,10 @@ def _receive(
             response.status, content_range, offset, held, sent.etag
         )
     except errors.FetchError:
-        _drop_partial(partial)
+        drop_partial(partial)
         raise
     if not resumed:
-        _drop_partial(partial)
+        drop_partial(partial)
         _keep_etag(partial, _strong(sent.etag))
     expected = _expected_size(
         content_range, response.headers.get("Content-Length"), resumed
@@ -613,14 +682,22 @@ def _continues(
 
 
 def _finished(
-    partial: pathlib.Path, expected: int | None, max_bytes: int
+    partial: pathlib.Path,
+    expected: int | None,
+    max_bytes: int,
+    sent: Validators,
 ) -> bytes:
-    """Reads a completed download and deletes it and its ETag.
+    """Reads a completed download and marks it finished.
+
+    The file and its ETag are kept, with the mark (`done_path`), until the
+    caller calls `drop_partial`.
 
     Args:
         partial: The file the download was written to.
         expected: The size the server announced, or None.
         max_bytes: Largest file accepted.
+        sent: The validators the server sent; `Last-Modified` goes in the
+            mark.
 
     Returns:
         The file's bytes.
@@ -632,7 +709,7 @@ def _finished(
     size = partial.stat().st_size
     if expected is not None and size != expected:
         if size > expected:
-            _drop_partial(partial)
+            drop_partial(partial)
         raise errors.FetchError(
             f"the download ended early ({size} of {expected} bytes); "
             "the next sync continues it"
@@ -640,9 +717,14 @@ def _finished(
             else "the download is longer than the server said"
         )
     body = partial.read_bytes()
-    _drop_partial(partial)
     if len(body) > max_bytes:
+        drop_partial(partial)
         raise errors.FetchError(f"response exceeds {max_bytes} bytes")
+    if sent.etag is not None and not sent.etag.startswith("W/"):
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW
+        descriptor = os.open(done_path(partial), flags, _FILE_MODE)
+        with os.fdopen(descriptor, "w", encoding="ascii") as handle:
+            handle.write(sent.last_modified or "")
     return body
 
 

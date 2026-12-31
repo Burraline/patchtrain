@@ -3,4 +3,4 @@
   the whole file again, as long as the file has not changed upstream. This
   covers the six language ecosystems and OSV's Debian file. The partial
   file waits in the feed's private `download` folder and is deleted once
-  the download finishes. There is no new option (OS-D39).
+  the file is stored. There is no new option (OS-D39).
