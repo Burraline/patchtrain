@@ -904,7 +904,8 @@ class _Server:
         self.data, self.etag = data, etag
         self.asked, self.sent = [], 0
 
-    def __call__(self, url, max_bytes, validators):
+    def __call__(self, url, max_bytes, validators, partial):
+        assert partial.name == "all.zip"
         assert url == osv.SOURCES[_PYPI].url
         assert max_bytes == osv.SOURCES[_PYPI].max_zip_bytes
         self.asked.append(validators)
@@ -958,7 +959,8 @@ def test_a_server_with_no_validators_is_asked_in_full_each_time(con, directory):
     data = _good(3)
     calls = []
 
-    def plain(url, max_bytes, validators):  # pylint: disable=unused-argument
+    def plain(url, max_bytes, validators, partial):
+        del url, max_bytes, partial
         calls.append(validators)
         return http.Conditional(data, http.Validators())
 

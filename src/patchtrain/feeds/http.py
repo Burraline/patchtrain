@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
-from typing import IO
+from typing import IO, Any
 
 import truststore
 
@@ -72,9 +72,11 @@ class Conditional:
     validators: Validators
 
 
-ConditionalFetcher = Callable[[str, int, Validators | None], Conditional]
-"""A function from (URL, byte limit, the stored validators or None) to a
-`Conditional`. Tests pass a fake."""
+ConditionalFetcher = Callable[
+    [str, int, Validators | None, pathlib.Path], Conditional
+]
+"""A function from (URL, byte limit, the stored validators or None, the file
+a partial download is kept in) to a `Conditional`. Tests pass a fake."""
 
 _NOT_MODIFIED = 304
 _MAX_VALIDATOR = 200
@@ -269,57 +271,193 @@ def _validator(value: object) -> str | None:
     return None
 
 
+def etag_path(partial: pathlib.Path) -> pathlib.Path:
+    """Where the ETag of a partial download is kept, beside the file.
+
+    Args:
+        partial: The file the download is written to.
+
+    Returns:
+        `<name>.etag` in the same folder.
+    """
+    return partial.with_name(f"{partial.name}.etag")
+
+
+def _drop_partial(partial: pathlib.Path) -> None:
+    """Deletes a partial download and its ETag, if they are there."""
+    partial.unlink(missing_ok=True)
+    etag_path(partial).unlink(missing_ok=True)
+
+
+def _strong(value: str | None) -> str | None:
+    """A strong ETag fit to resume with (`If-Range`), else None."""
+    etag = _validator(value)
+    if etag is None or etag.startswith("W/"):
+        return None
+    return etag
+
+
+def _resume_point(partial: pathlib.Path, max_bytes: int) -> tuple[int, str]:
+    """What a partial download holds: its size and the ETag it was sent with.
+
+    A partial file with no usable ETag beside it, or larger than
+    `max_bytes`, cannot be continued safely, so it is deleted.
+
+    Args:
+        partial: The file the download is written to.
+        max_bytes: Largest file accepted.
+
+    Returns:
+        The bytes already there and their ETag, or `(0, "")` to start over.
+    """
+    try:
+        size = partial.stat().st_size
+        held = etag_path(partial).read_text(encoding="ascii")
+    except (OSError, UnicodeError):
+        size, held = 0, ""
+    etag = _strong(held)
+    if size and size <= max_bytes and etag is not None:
+        return size, etag
+    _drop_partial(partial)
+    return 0, ""
+
+
+def _keep_etag(partial: pathlib.Path, etag: str | None) -> None:
+    """Records the ETag a new download was sent with, before its bytes.
+
+    Without a strong ETag nothing is recorded, so an interrupted download
+    of that file is started over.
+
+    Args:
+        partial: The file the download is written to.
+        etag: The response's strong ETag, or None.
+    """
+    if etag is None:
+        return
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW
+    descriptor = os.open(etag_path(partial), flags, _FILE_MODE)
+    with os.fdopen(descriptor, "w", encoding="ascii") as handle:
+        handle.write(etag)
+
+
+def _expected_size(
+    content_range: str | None, content_length: str | None, resumed: bool
+) -> int | None:
+    """The whole file's size a response promises, or None if it gives none.
+
+    Args:
+        content_range: The `Content-Range` header, or None.
+        content_length: The `Content-Length` header, or None.
+        resumed: True for a 206 that continues the held bytes.
+
+    Returns:
+        The total from `Content-Range` when resumed, else the
+        `Content-Length`, or None when the header is missing or malformed.
+    """
+    if resumed:
+        total = (content_range or "").rpartition("/")[2]
+        return int(total) if total.isdigit() else None
+    length = content_length or ""
+    return int(length) if length.isdigit() else None
+
+
+def _resume_headers(
+    etag: str | None, modified: str | None, offset: int, held: str
+) -> dict[str, str]:
+    """The headers of a conditional request that may continue a download.
+
+    Args:
+        etag: The stored ETag to send as `If-None-Match`, or None.
+        modified: The stored `Last-Modified` to send back, or None.
+        offset: The bytes already held (0 for none).
+        held: Their ETag, sent as `If-Range`.
+
+    Returns:
+        The request headers.
+    """
+    headers = {"User-Agent": USER_AGENT}
+    if etag is not None:
+        headers["If-None-Match"] = etag
+    if modified is not None:
+        headers["If-Modified-Since"] = modified
+    if offset:
+        headers["Range"] = f"bytes={offset}-"
+        headers["If-Range"] = held
+    return headers
+
+
 def fetch_if_changed(
     url: str,
+    partial: pathlib.Path,
     *,
     max_bytes: int,
     validators: Validators | None,
     ca_bundle: str | os.PathLike[str] | None = None,
     timeout: float = DEFAULT_TIMEOUT_SECONDS,
+    deadline_seconds: float = DOWNLOAD_DEADLINE_SECONDS,
+    clock: Callable[[], float] = time.monotonic,
 ) -> Conditional:
-    """Downloads `url` unless it is unchanged since `validators`.
+    """Downloads `url` unless it is unchanged, continuing a partial download.
 
     Sends `If-None-Match` and `If-Modified-Since` from the stored values,
     and returns no body on 304 Not Modified. A validator that is not
     printable ASCII of at most 200 characters is never sent or kept.
 
+    The bytes are written to `partial` as they arrive, and the response's
+    ETag to `etag_path(partial)` before them. An interrupted download
+    (a dropped connection, a timeout, the deadline, Ctrl-C) leaves both, and
+    the next call asks only for the rest, with `Range` and `If-Range`: the
+    server sends the rest only if the file still has that ETag, and the
+    whole new file otherwise. A file the server sent with no strong ETag is
+    started over. The file is returned only once every byte the server
+    announced has arrived, and the partial file is deleted then, and on a
+    304, so a finished download leaves nothing behind.
+
     Args:
         url: An `https://` address.
-        max_bytes: Largest response accepted.
+        partial: The file the download is written to (mode 0600), in a
+            private folder (`snapshots.download_path`).
+        max_bytes: Largest file accepted, counting what is already there.
         validators: The values stored with the last download, or None to
             ask unconditionally.
         ca_bundle: A CA bundle file to trust instead of the system store,
             or None.
-        timeout: Seconds to wait for the server.
+        timeout: Seconds to wait for the server on each read.
+        deadline_seconds: Seconds the whole download may take; the partial
+            file is kept for the next call.
+        clock: Returns seconds; tests pass a fake.
 
     Returns:
         The body (None on 304) and the validators the server sent.
 
     Raises:
         NotFoundError: The server answered 404.
-        FetchError: The URL is not HTTPS, the request failed, or the
-            response was too large.
+        FetchError: The URL is not HTTPS, the request failed or ended
+            early, ran past the deadline, the server sent a range that does
+            not continue the file, or the file is larger than `max_bytes`.
     """
     if not url.lower().startswith("https://"):
         raise errors.FetchError("feed URLs must use HTTPS")
-    headers = {"User-Agent": USER_AGENT}
     asked = validators or Validators()
-    if (etag := _validator(asked.etag)) is not None:
-        headers["If-None-Match"] = etag
-    if (modified := _validator(asked.last_modified)) is not None:
-        headers["If-Modified-Since"] = modified
-    request = urllib.request.Request(url, headers=headers)
+    etag, modified = _validator(asked.etag), _validator(asked.last_modified)
+    offset, held = _resume_point(partial, max_bytes)
+    request = urllib.request.Request(
+        url, headers=_resume_headers(etag, modified, offset, held)
+    )
     opener = _build_opener(ca_bundle)
+    ends_at = clock() + deadline_seconds
     try:
         with opener.open(request, timeout=timeout) as response:
-            body = _read_limited(response, max_bytes)
-            sent = Validators(
-                _validator(response.headers.get("ETag")),
-                _validator(response.headers.get("Last-Modified")),
+            sent, expected = _receive(
+                response,
+                partial,
+                (offset, held),
+                max_bytes,
+                lambda: clock() > ends_at,
             )
-            return Conditional(body, sent)
     except urllib.error.HTTPError as error:
         if error.code == _NOT_MODIFIED and (etag or modified):
+            _drop_partial(partial)
             return Conditional(
                 None,
                 Validators(
@@ -327,11 +465,138 @@ def fetch_if_changed(
                     _validator(error.headers.get("Last-Modified")) or modified,
                 ),
             )
+        if error.code == _RANGE_NOT_SATISFIABLE and offset:
+            # Nothing past the held bytes: start over once, from zero.
+            _drop_partial(partial)
+            return fetch_if_changed(
+                url,
+                partial,
+                max_bytes=max_bytes,
+                validators=validators,
+                ca_bundle=ca_bundle,
+                timeout=timeout,
+                deadline_seconds=deadline_seconds,
+                clock=clock,
+            )
         if error.code == _NOT_FOUND:
             raise errors.NotFoundError("no file at that address") from error
         raise errors.FetchError(f"request failed: HTTP {error.code}") from error
     except (urllib.error.URLError, OSError, ValueError) as error:
         raise _request_failed(error) from error
+    return Conditional(_finished(partial, expected, max_bytes), sent)
+
+
+def _receive(
+    response: Any,
+    partial: pathlib.Path,
+    holding: tuple[int, str],
+    max_bytes: int,
+    late: Callable[[], bool],
+) -> tuple[Validators, int | None]:
+    """Writes a response to the partial file, appending when it continues it.
+
+    Args:
+        response: The open response (status and headers).
+        partial: The file the download is written to.
+        holding: The bytes already held and the ETag they were sent with.
+        max_bytes: Largest file accepted.
+        late: True once the download is past its deadline.
+
+    Returns:
+        The validators the server sent, and the whole file's announced size
+        (None when it gave none).
+
+    Raises:
+        FetchError: A 206 that does not continue the file (which is then
+            deleted), a file over `max_bytes`, or the deadline passed.
+    """
+    offset, held = holding
+    sent = Validators(
+        _validator(response.headers.get("ETag")),
+        _validator(response.headers.get("Last-Modified")),
+    )
+    content_range = response.headers.get("Content-Range")
+    try:
+        resumed = _continues(
+            response.status, content_range, offset, held, sent.etag
+        )
+    except errors.FetchError:
+        _drop_partial(partial)
+        raise
+    if not resumed:
+        _drop_partial(partial)
+        _keep_etag(partial, _strong(sent.etag))
+    expected = _expected_size(
+        content_range, response.headers.get("Content-Length"), resumed
+    )
+    _write_stream(response, partial, offset, resumed, max_bytes, late)
+    return sent, expected
+
+
+def _continues(
+    status: int | None,
+    content_range: str | None,
+    offset: int,
+    held: str,
+    etag: str | None,
+) -> bool:
+    """Whether a response is the rest of the partial file.
+
+    Args:
+        status: The response's HTTP status.
+        content_range: Its `Content-Range` header, or None.
+        offset: The bytes already held (0 for none).
+        held: The ETag they were sent with.
+        etag: The ETag of this response.
+
+    Returns:
+        True for a 206 that starts at `offset` and has the held ETag; False
+        for any other status, which sends the whole file.
+
+    Raises:
+        FetchError: A 206 that does not continue the file; the caller
+            deletes the partial file, so the next call starts over.
+    """
+    if status != _PARTIAL_CONTENT:
+        return False
+    start = _content_range_start(content_range)
+    if offset and start == offset and etag == held:
+        return True
+    raise errors.FetchError("server sent an unexpected range")
+
+
+def _finished(
+    partial: pathlib.Path, expected: int | None, max_bytes: int
+) -> bytes:
+    """Reads a completed download and deletes it and its ETag.
+
+    Args:
+        partial: The file the download was written to.
+        expected: The size the server announced, or None.
+        max_bytes: Largest file accepted.
+
+    Returns:
+        The file's bytes.
+
+    Raises:
+        FetchError: The file is shorter or longer than the server said. A
+            short file is kept, so the next call continues it.
+    """
+    size = partial.stat().st_size
+    if expected is not None and size != expected:
+        if size > expected:
+            _drop_partial(partial)
+        raise errors.FetchError(
+            f"the download ended early ({size} of {expected} bytes); "
+            "the next sync continues it"
+            if size < expected
+            else "the download is longer than the server said"
+        )
+    body = partial.read_bytes()
+    _drop_partial(partial)
+    if len(body) > max_bytes:
+        raise errors.FetchError(f"response exceeds {max_bytes} bytes")
+    return body
 
 
 def conditional_fetcher_for(
@@ -344,15 +609,23 @@ def conditional_fetcher_for(
             operating system's store.
 
     Returns:
-        A function from (URL, byte limit, stored validators) to the answer.
+        A function from (URL, byte limit, stored validators, partial file)
+        to the answer.
     """
 
     def fetcher(
-        url: str, max_bytes: int, validators: Validators | None
+        url: str,
+        max_bytes: int,
+        validators: Validators | None,
+        partial: pathlib.Path,
     ) -> Conditional:
-        """Fetches `url` unless it is unchanged."""
+        """Fetches `url` unless it is unchanged, continuing `partial`."""
         return fetch_if_changed(
-            url, max_bytes=max_bytes, validators=validators, ca_bundle=ca_bundle
+            url,
+            partial,
+            max_bytes=max_bytes,
+            validators=validators,
+            ca_bundle=ca_bundle,
         )
 
     return fetcher

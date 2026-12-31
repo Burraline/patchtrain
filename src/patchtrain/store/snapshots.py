@@ -631,12 +631,17 @@ def discard_staged(directory: pathlib.Path, feed_name: enums.FeedName) -> None:
 
 
 def download_path(
-    directory: pathlib.Path, feed_name: enums.FeedName, name: str
+    directory: pathlib.Path,
+    feed_name: enums.FeedName,
+    name: str,
+    *,
+    keep: Collection[str] = (),
 ) -> pathlib.Path:
     """Where a large download for `feed_name` is kept while it is fetched.
 
     The folder is private. A partial file here is continued by the next
-    download. Files of other names (older archives) are deleted, so
+    download. Files of other names (older archives) are deleted, except
+    those in `keep` (such as the partial file's ETag), so
     abandoned partial downloads do not pile up, unless that folder or the
     feed's own folder is a symbolic link; they are listed and deleted
     through a handle on the real folder. `name` must come from a validated
@@ -650,6 +655,7 @@ def download_path(
         directory: Root directory for snapshot files.
         feed_name: Which feed.
         name: The download's file name.
+        keep: Other file names in the folder to leave alone.
 
     Returns:
         The path to download to.
@@ -661,6 +667,7 @@ def download_path(
     _private_dir(directory, feed_name)
     target = directory / feed_name.value / "download"
     target = target / pathlib.Path(name).name
+    kept = {target.name, *(pathlib.Path(other).name for other in keep)}
     try:
         with _folder(directory, feed_name) as feed_held:
             if feed_held is None:
@@ -675,7 +682,7 @@ def download_path(
             os.fchmod(held, _DIR_MODE)
             with os.scandir(held) as entries:
                 for entry in entries:
-                    if entry.name != target.name and entry.is_file(
+                    if entry.name not in kept and entry.is_file(
                         follow_symlinks=False
                     ):
                         os.unlink(entry.name, dir_fd=held)

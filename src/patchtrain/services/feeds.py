@@ -8,6 +8,7 @@ import functools
 import logging
 import os
 import pathlib
+import tempfile
 import time
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from typing import Any, Final
@@ -3205,6 +3206,11 @@ def _sync_osv(
         results.append(_log(FeedSyncResult(feed, snapshot, changed, count)))
 
 
+_OSV_PARTIAL: Final = "all.zip"
+"""The name an OSV download has while it arrives, in the feed's `download`
+folder."""
+
+
 def _osv_fetch(
     con: duckdb.DuckDBPyConnection,
     directory: pathlib.Path,
@@ -3216,7 +3222,9 @@ def _osv_fetch(
 
     With a conditional downloader and validators stored for the newest
     snapshot, the server is asked for the file only if it changed; on 304
-    Not Modified that snapshot is reused.
+    Not Modified that snapshot is reused. The conditional downloader writes
+    to the feed's private `download` folder, so a download that is
+    interrupted is continued by the next sync rather than started again.
 
     Args:
         con: An open connection.
@@ -3237,10 +3245,78 @@ def _osv_fetch(
     source = osv.SOURCES[feed]
     if conditional is None:
         return fetch(source.url, source.max_zip_bytes), None
+    with _osv_partial(directory, feed) as partial:
+        return _osv_ask(con, directory, feed, conditional, partial)
+
+
+@contextlib.contextmanager
+def _osv_partial(
+    directory: pathlib.Path, feed: enums.FeedName
+) -> Iterator[pathlib.Path]:
+    """Gives the file an OSV download is written to while it arrives.
+
+    It is in the feed's private `download` folder, where an interrupted
+    download waits for the next sync. When that folder or the feed's own
+    folder is a symbolic link, nothing is written through it: the download
+    goes to a temporary folder that is removed afterwards, so it works as
+    before but is not continued.
+
+    Args:
+        directory: Where snapshot files live.
+        feed: The OSV feed.
+
+    Yields:
+        The path to download to.
+    """
+    try:
+        partial = snapshots.download_path(
+            directory,
+            feed,
+            _OSV_PARTIAL,
+            keep=(http.etag_path(pathlib.Path(_OSV_PARTIAL)).name,),
+        )
+    except snapshots.LinkedFolderError as error:
+        _LOGGER.warning(
+            "%s: %s; an interrupted download is started again",
+            feed.value,
+            error,
+        )
+    else:
+        yield partial
+        return
+    with tempfile.TemporaryDirectory() as spare:
+        yield pathlib.Path(spare) / _OSV_PARTIAL
+
+
+def _osv_ask(
+    con: duckdb.DuckDBPyConnection,
+    directory: pathlib.Path,
+    feed: enums.FeedName,
+    conditional: http.ConditionalFetcher,
+    partial: pathlib.Path,
+) -> FeedSyncResult | tuple[bytes, http.Validators]:
+    """Asks for an OSV archive only if it changed (see `_osv_fetch`).
+
+    Args:
+        con: An open connection.
+        directory: Where snapshot files live.
+        feed: The OSV feed.
+        conditional: The conditional downloader.
+        partial: The file the download is written to while it arrives.
+
+    Returns:
+        The reused snapshot's result, or the downloaded archive and the
+        validators to store with it.
+
+    Raises:
+        FeedError: The download failed, or the stored file fails its hash
+            check or validation.
+    """
+    source = osv.SOURCES[feed]
     held = snapshots.latest_snapshot(con, feed)
     stored = None if held is None else snapshots.validators(con, held)
     asked = None if stored is None else http.Validators(*stored)
-    answer = conditional(source.url, source.max_zip_bytes, asked)
+    answer = conditional(source.url, source.max_zip_bytes, asked, partial)
     if answer.body is not None:
         return answer.body, answer.validators
     if held is None or asked is None:
@@ -3256,7 +3332,7 @@ def _osv_fetch(
             feed.value,
             error,
         )
-        again = conditional(source.url, source.max_zip_bytes, None)
+        again = conditional(source.url, source.max_zip_bytes, None, partial)
         if again.body is None:
             raise feed_errors.FeedError("the server sent no body") from error
         return again.body, again.validators
