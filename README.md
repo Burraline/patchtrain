@@ -31,10 +31,10 @@ scanner output ──> ingest ──> evaluate ──> report / actions / export
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). It installs Python 3.14 and the locked dependencies.
+You need [uv](https://docs.astral.sh/uv/). It installs Python 3.14 and the locked dependencies. This clones the latest release, 1.0.0; `main` is where development happens, so it is usually ahead of the latest release and calls itself a development version (such as `1.1.0.dev0`).
 
 ```
-git clone https://github.com/Burraline/patchtrain.git
+git clone --branch v1.0.0 https://github.com/Burraline/patchtrain.git
 cd patchtrain
 uv sync --all-extras
 
@@ -65,7 +65,7 @@ The same CVE lands in different tiers on different hosts because the context dif
 
 ## Install as a command
 
-To use `patchtrain` without a clone, install a release as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it. Releases are on the [Releases page](https://github.com/Burraline/patchtrain/releases); this installs 1.0.0's wheel:
+To use `patchtrain` without a clone, install a release as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it. The [latest release](https://github.com/Burraline/patchtrain/releases/latest) is 1.0.0, and every release is on the [Releases page](https://github.com/Burraline/patchtrain/releases). This installs 1.0.0's wheel:
 
 ```
 uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.0/patchtrain-1.0.0-py3-none-any.whl
@@ -94,7 +94,7 @@ The database is the file named by `PATCHTRAIN_DB` or `--db`, wherever you run th
 
 ## Status
 
-Patchtrain is a command-line tool, and every command above is built. The first release will be 1.0.0, and nothing is published yet. What is built and what is not is in [design section 9](docs/design.md#9-scope). A web UI and server are a separate project, `patchtrain-server`, which is not public yet (decision 0026). Work is tracked in this repository's GitHub Issues.
+Patchtrain is a command-line tool, and every command above is built. The latest release is 1.0.0 ([changelog](CHANGELOG.md)). `main` is ahead of it and is not a release. What is built and what is not is in [design section 9](docs/design.md#9-scope). A web UI and server are a separate project, `patchtrain-server`, which is not public yet (decision 0026). Work is tracked in this repository's GitHub Issues.
 
 ## Develop
 

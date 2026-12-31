@@ -1,6 +1,6 @@
 # Releasing Patchtrain
 
-The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release is 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26 and 2026-12-31.
+The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release is 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26 and 2026-12-31 (twice).
 
 ## Rules
 
@@ -61,7 +61,8 @@ The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted 
    - Read the notes.
    - Then the owner presses **Publish release** on the Releases page. A draft that is wrong can be deleted instead; its tag stays, so the next attempt takes the next number.
 
-   Once the candidate is published and its install by URL works, open a PR that sets the final version and dates the changelog entry. Tag its merge commit the same way (`v1.0.0`).
+   Once the candidate is published and its install by URL works, open a PR that sets the final version, dates the changelog entry, and moves the README's and the getting-started guide's install and clone steps to the new release. Tag its merge commit the same way (`v1.0.0`). Those steps name only a published final release, never a candidate or `main`.
+5. **Back to development.** Once the final release is published, open a PR that sets `main` to the next development version (`1.1.0.dev0` after `1.0.1`) and runs `uv lock`.
 
 ## Installing a release
 
