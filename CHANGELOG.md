@@ -2,6 +2,10 @@
 
 All notable changes to Patchtrain are recorded here. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each entry is written from the change notes merged since the last release (release process: `docs/releasing.md`).
 
+## [1.1.0] - unreleased
+
+The changes merged since 1.0.0 are in `changes.d` until the release; `main` carries the development version `1.1.0.dev0` (`docs/releasing.md`).
+
 ## [1.0.0] - 2026-12-31
 
 The first release. Patchtrain is a command-line tool that turns scanner output into a prioritized list of what to fix, who fixes it, by when, and which version to move to. It runs on one machine with one DuckDB file. The full rules are in `docs/design.md`.
