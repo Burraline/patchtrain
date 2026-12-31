@@ -406,12 +406,16 @@ def fetch_if_changed(
     The bytes are written to `partial` as they arrive, and the response's
     ETag to `etag_path(partial)` before them. An interrupted download
     (a dropped connection, a timeout, the deadline, Ctrl-C) leaves both, and
-    the next call asks only for the rest, with `Range` and `If-Range`: the
-    server sends the rest only if the file still has that ETag, and the
-    whole new file otherwise. A file the server sent with no strong ETag is
-    started over. The file is returned only once every byte the server
-    announced has arrived, and the partial file is deleted then, and on a
-    304, so a finished download leaves nothing behind.
+    the next call asks only for the rest, with `Range` and `If-Range`. RFC
+    9110 has the server send the whole new file when the ETag no longer
+    matches, but some (Google Cloud Storage, which serves OSV) ignore
+    `If-Range` and send the asked-for range of the new file. So a 206 is
+    kept only when its ETag is the held one; one with another ETag, like a
+    416, drops the held bytes and asks once more from zero, in the same
+    call. A file the server sent with no strong ETag is started over. The
+    file is returned only once every byte the server announced has
+    arrived, and the partial file is deleted then, and on a 304, so a
+    finished download leaves nothing behind.
 
     Args:
         url: An `https://` address.
@@ -446,6 +450,7 @@ def fetch_if_changed(
     )
     opener = _build_opener(ca_bundle)
     ends_at = clock() + deadline_seconds
+    restart = False
     try:
         with opener.open(request, timeout=timeout) as response:
             sent, expected = _receive(
@@ -455,35 +460,71 @@ def fetch_if_changed(
                 max_bytes,
                 lambda: clock() > ends_at,
             )
+    except _StartOver:
+        restart = True  # A 206 of a changed file; the held bytes are gone.
     except urllib.error.HTTPError as error:
         if error.code == _NOT_MODIFIED and (etag or modified):
             _drop_partial(partial)
-            return Conditional(
-                None,
-                Validators(
-                    _validator(error.headers.get("ETag")) or etag,
-                    _validator(error.headers.get("Last-Modified")) or modified,
-                ),
-            )
-        if error.code == _RANGE_NOT_SATISFIABLE and offset:
-            # Nothing past the held bytes: start over once, from zero.
-            _drop_partial(partial)
-            return fetch_if_changed(
-                url,
-                partial,
-                max_bytes=max_bytes,
-                validators=validators,
-                ca_bundle=ca_bundle,
-                timeout=timeout,
-                deadline_seconds=deadline_seconds,
-                clock=clock,
-            )
-        if error.code == _NOT_FOUND:
-            raise errors.NotFoundError("no file at that address") from error
-        raise errors.FetchError(f"request failed: HTTP {error.code}") from error
+            return _not_modified(error, etag, modified)
+        if error.code != _RANGE_NOT_SATISFIABLE or not offset:
+            raise _http_failed(error) from error
+        restart = True  # Nothing past the held bytes.
     except (urllib.error.URLError, OSError, ValueError) as error:
         raise _request_failed(error) from error
+    if restart:
+        # Start over once, from zero: with no bytes held, neither happens.
+        _drop_partial(partial)
+        return fetch_if_changed(
+            url,
+            partial,
+            max_bytes=max_bytes,
+            validators=validators,
+            ca_bundle=ca_bundle,
+            timeout=timeout,
+            deadline_seconds=deadline_seconds,
+            clock=clock,
+        )
     return Conditional(_finished(partial, expected, max_bytes), sent)
+
+
+class _StartOver(errors.FetchError):
+    """A 206 of a changed file: the held bytes cannot be continued."""
+
+
+def _not_modified(
+    error: urllib.error.HTTPError, etag: str | None, modified: str | None
+) -> Conditional:
+    """The answer to a 304: no body, and the validators to keep.
+
+    Args:
+        error: The 304 response.
+        etag: The ETag asked with, or None.
+        modified: The `Last-Modified` asked with, or None.
+
+    Returns:
+        No body, with the validators the server sent, else those asked with.
+    """
+    return Conditional(
+        None,
+        Validators(
+            _validator(error.headers.get("ETag")) or etag,
+            _validator(error.headers.get("Last-Modified")) or modified,
+        ),
+    )
+
+
+def _http_failed(error: urllib.error.HTTPError) -> errors.FetchError:
+    """The error for an HTTP status that ends a download.
+
+    Args:
+        error: The response.
+
+    Returns:
+        `NotFoundError` for 404, else a `FetchError` naming the status.
+    """
+    if error.code == _NOT_FOUND:
+        return errors.NotFoundError("no file at that address")
+    return errors.FetchError(f"request failed: HTTP {error.code}")
 
 
 def _receive(
@@ -554,14 +595,20 @@ def _continues(
         for any other status, which sends the whole file.
 
     Raises:
-        FetchError: A 206 that does not continue the file; the caller
-            deletes the partial file, so the next call starts over.
+        _StartOver: A 206 at `offset` with another ETag: the file changed,
+            and the caller asks again from zero.
+        FetchError: Any other 206 that does not continue the file; the
+            caller deletes the partial file, so the next call starts over.
     """
     if status != _PARTIAL_CONTENT:
         return False
     start = _content_range_start(content_range)
-    if offset and start == offset and etag == held:
-        return True
+    if offset and start == offset:
+        if etag == held:
+            return True
+        # The asked-for range of a file that changed since: a server that
+        # ignores If-Range (Google Cloud Storage) answers so.
+        raise _StartOver("the file changed since the download began")
     raise errors.FetchError("server sent an unexpected range")
 
 
@@ -769,7 +816,12 @@ def _write_stream(
 ) -> None:
     """Writes a response to `destination`, appending when `resumed`."""
     total = offset if resumed else 0
-    flags = os.O_WRONLY | os.O_CREAT | (os.O_APPEND if resumed else os.O_TRUNC)
+    flags = (
+        os.O_WRONLY
+        | os.O_CREAT
+        | os.O_NOFOLLOW
+        | (os.O_APPEND if resumed else os.O_TRUNC)
+    )
     descriptor = os.open(destination, flags, _FILE_MODE)
     with os.fdopen(descriptor, "ab" if resumed else "wb") as handle:
         while chunk := response.read(_CHUNK):

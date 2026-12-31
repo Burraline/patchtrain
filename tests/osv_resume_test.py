@@ -183,7 +183,7 @@ def test_a_new_file_interrupted_keeps_only_its_own_bytes_and_etag(
     "response",
     [
         _rest(5),  # starts at the wrong byte
-        _rest(12, etag='"other"'),  # another file's bytes
+        _rest(5, etag='"other"'),  # wrong byte, another file
         _Response(b"xyz", 206, {"ETag": _ETAG}),  # no Content-Range
     ],
 )
@@ -195,6 +195,40 @@ def test_a_range_that_does_not_continue_the_file_is_refused(
     with pytest.raises(errors.FetchError, match="unexpected range"):
         _fetch(partial)
     assert _files(partial) == []
+
+
+def test_a_206_of_a_changed_file_starts_over_in_the_same_call(
+    tmp_path, monkeypatch
+):
+    # Google Cloud Storage ignores If-Range: for a file that changed, it
+    # sends the asked-for range of the new file, with the new ETag.
+    new = b"NEW-FILE-CONTENTS-LONGER"
+    opener = _Opener(_rest(12, new, '"v2"'), _whole(new, '"v2"'))
+    _use(monkeypatch, opener)
+    partial = _partial(tmp_path, _BODY[:12])
+    answer = _fetch(partial, http.Validators('"v0"', None))
+    assert answer == http.Conditional(new, http.Validators('"v2"', None))
+    first, second = opener.requests[0], opener.requests[1]
+    assert len(opener.requests) == 2
+    assert first.get_header("Range") == "bytes=12-"
+    assert first.get_header("If-range") == _ETAG
+    assert not second.has_header("Range")
+    assert not second.has_header("If-range")
+    assert second.get_header("If-none-match") == '"v0"'
+    assert _files(partial) == []
+
+
+def test_a_restart_after_a_changed_file_keeps_only_the_new_bytes(
+    tmp_path, monkeypatch
+):
+    new = b"NEW-FILE-CONTENTS-LONGER"
+    opener = _Opener(_rest(12, new, '"v2"'), _whole(new, '"v2"', fail_after=7))
+    _use(monkeypatch, opener)
+    partial = _partial(tmp_path, _BODY[:12])
+    with pytest.raises(errors.FetchError):
+        _fetch(partial)
+    assert partial.read_bytes() == new[:7]
+    assert http.etag_path(partial).read_text(encoding="ascii") == '"v2"'
 
 
 def test_a_server_that_ignores_the_range_starts_over(tmp_path, monkeypatch):
@@ -381,6 +415,23 @@ def test_a_sync_stopped_mid_download_is_finished_by_the_next(
     assert (result.changed, result.record_count) == (True, 3)
     assert snapshots.validators(con, result.snapshot) == (_ETAG, None)
     assert not list(folder.iterdir())
+
+
+def test_a_sync_whose_file_changed_mid_download_finishes_in_one_go(
+    con, tmp_path, monkeypatch, osv_zip
+):
+    directory = tmp_path / "snapshots"
+    held = snapshots.download_path(directory, _PYPI, "all.zip")
+    held.write_bytes(b"old file's first bytes")
+    http.etag_path(held).write_text('"old"', encoding="ascii")
+    opener = _Opener(_rest(22, osv_zip, '"new"'), _whole(osv_zip, '"new"'))
+    _use(monkeypatch, opener)
+    results = _sync(con, directory)
+    (result,) = [r for r in results if r.feed == _PYPI]
+    assert (result.changed, result.record_count) == (True, 3)
+    assert snapshots.validators(con, result.snapshot) == ('"new"', None)
+    assert not opener.requests[1].has_header("Range")
+    assert not list(held.parent.iterdir())
 
 
 def test_a_linked_feed_folder_downloads_without_resuming(
