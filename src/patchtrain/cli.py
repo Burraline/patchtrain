@@ -2754,8 +2754,22 @@ def report(
         "--dry-run",
         help="Evaluate in memory and report that, without storing a run.",
     ),
+    limit: int | None = typer.Option(
+        None,
+        min=1,
+        max=report_service.MAX_PAGE_LIMIT,
+        help="JSON only: print at most this many findings, one part of the"
+        " report; page.next_after gives the next part's --after.",
+    ),
+    after: str | None = typer.Option(
+        None,
+        metavar="FINDING_ID",
+        help="With --limit: start after this finding, the last of the"
+        " part before.",
+    ),
 ) -> None:
     """Prints the prioritized report for the latest run."""
+    page = _report_page(report_format, dry_run, limit, after)
     path = _settings(ctx).db
     try:
         with database.connection(path, readonly=True) as con:
@@ -2765,9 +2779,33 @@ def report(
                 )
             else:
                 data = report_service.stored_report(con)
+        text = report_service.render(data, report_format, tier, _now(), page)
     except errors.UserError as error:
         raise _fail(error) from error
-    typer.echo(report_service.render(data, report_format, tier, _now()))
+    typer.echo(text)
+
+
+def _report_page(
+    report_format: report_service.ReportFormat,
+    dry_run: bool,
+    limit: int | None,
+    after: str | None,
+) -> report_service.Page | None:
+    """The part `report` asked for, or None for the whole report (OS-D37)."""
+    if limit is None and after is None:
+        return None
+    if limit is None:
+        problem = "--after needs --limit"
+    elif report_format != report_service.ReportFormat.JSON:
+        problem = "--limit and --after apply to --format json only"
+    elif dry_run:
+        problem = (
+            "--limit and --after read the stored run; a dry run evaluates"
+            " again on each call, so its parts would not add up"
+        )
+    else:
+        return report_service.Page(limit, after)
+    raise _fail(errors.UserError(problem, code="OPTION_NOT_APPLICABLE"))
 
 
 @app.command()

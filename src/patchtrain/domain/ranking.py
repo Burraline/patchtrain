@@ -27,12 +27,15 @@ def tier_sort_key(tier: enums.PriorityTier) -> int:
 
 def report_sort_key(
     row: records.ReportRow,
-) -> tuple[int, float, float, str, str, str]:
+) -> tuple[int, float, float, str, str, str, str]:
     """Sort key for report rows.
 
     Order: tier rank, then SLA due date (earliest first, none last), then EPSS
-    high to low (no score last), then advisory, asset, and package key so
-    output is stable, even for two findings of one advisory on one asset.
+    high to low (no score last), then advisory, asset, and package key, then
+    finding ID. The finding ID makes the order total: two findings of one
+    package that differ only in arch or slot still have one order, whatever
+    order the rows were read in, so the parts of a paged report add up
+    (OS-D37).
 
     Args:
         row: A report row.
@@ -49,4 +52,5 @@ def report_sort_key(
         row.advisory_id,
         row.asset_id,
         row.package_key,
+        str(row.finding_id),
     )

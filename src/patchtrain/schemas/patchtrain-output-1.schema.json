@@ -297,6 +297,7 @@
         "OUT_OF_SCOPE",
         "OWNER_NOT_ACCEPTED",
         "PLAN_INPUTS_MISSING",
+        "PAGE_START_NOT_FOUND",
         "PATH_REFUSED",
         "ROWS_REFUSED",
         "RULES_DIFFER_FROM_RUN",

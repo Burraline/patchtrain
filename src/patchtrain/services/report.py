@@ -670,6 +670,7 @@ def _json(
     data: ReportData,
     rows: list[records.ReportRow],
     now: datetime.datetime | None = None,
+    page: dict[str, Any] | None = None,
 ) -> str:
     document = output.start(
         "report/1", _run_json(data), _warnings(data), now
@@ -749,6 +750,7 @@ def _json(
             }
             for asset, text, ended in data.runtimes
         ],
+        "page": page,
     }
     return json.dumps(document, indent=2)
 
@@ -784,11 +786,32 @@ def run_document(
     )
 
 
+MAX_PAGE_LIMIT: Final = 20_000
+"""The most findings one part of `report/1` holds (OS-D37), under the 64 MB
+a reader such as the server takes: a finding prints as about 2.2 KB, so a
+full part is about 44 MB. A reader may ask for fewer."""
+
+
+@dataclasses.dataclass(frozen=True)
+class Page:
+    """One part of the report (OS-D37).
+
+    Attributes:
+        limit: The most findings the part holds, 1 to `MAX_PAGE_LIMIT`.
+        after: The finding ID the part starts after, or None for the first
+            part.
+    """
+
+    limit: int
+    after: str | None = None
+
+
 def render(
     data: ReportData,
     report_format: ReportFormat,
     tier: enums.PriorityTier | None = None,
     now: datetime.datetime | None = None,
+    page: Page | None = None,
 ) -> str:
     """Renders the report as text.
 
@@ -798,14 +821,55 @@ def render(
         tier: If set, only rows of this tier are shown.
         now: When `report/1` is generated, cut to the second; the current
             time when None.
+        page: If set, only that part of the findings, in the report's
+            order, with a `page` object saying where the next part starts
+            (JSON only, OS-D37).
 
     Returns:
         The report text.
+
+    Raises:
+        UserError: The page's `after` names no finding of the report
+            (`PAGE_START_NOT_FOUND`).
     """
     rows = [r for r in data.rows if tier is None or r.priority_tier == tier]
     if report_format == ReportFormat.JSON:
-        return _json(data, rows, now.replace(microsecond=0) if now else None)
+        part, page_json = _page(rows, page)
+        return _json(
+            data,
+            part,
+            now.replace(microsecond=0) if now else None,
+            page_json,
+        )
     return _table(data, rows)
+
+
+def _page(
+    rows: list[records.ReportRow], page: Page | None
+) -> tuple[list[records.ReportRow], dict[str, Any] | None]:
+    """The rows of one part, and its `page` object (OS-D37)."""
+    if page is None:
+        return rows, None
+    start = 0
+    if page.after is not None:
+        ids = [str(row.finding_id) for row in rows]
+        if page.after not in ids:
+            raise errors.UserError(
+                f"--after {clean_text(page.after, 64)} names no finding of"
+                " this report; the run may have changed since the last"
+                " part",
+                code="PAGE_START_NOT_FOUND",
+                hint="read the parts again from the first, without --after",
+            )
+        start = ids.index(page.after) + 1
+    part = rows[start : start + page.limit]
+    more = start + page.limit < len(rows)
+    return part, {
+        "limit": page.limit,
+        "after": page.after,
+        "next_after": str(part[-1].finding_id) if more else None,
+        "total_findings": len(rows),
+    }
 
 
 DEFAULT_LONG_SLA_DAYS = source_facts.LONG_SLA_DAYS

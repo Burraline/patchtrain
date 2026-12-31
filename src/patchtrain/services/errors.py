@@ -82,6 +82,10 @@ CODES: Final[dict[str, str]] = {
     "does not accept the domain.",
     "PLAN_INPUTS_MISSING": "Warning: the plan could not use some inputs, "
     "so targets may be missing or too low.",
+    "PAGE_START_NOT_FOUND": (
+        "report --after names no finding of the latest run, which may have"
+        " changed since the last part; read the parts again from the first."
+    ),
     "PATH_REFUSED": "A path is a symbolic link, not a regular file or folder, "
     "or does not exist.",
     "ROWS_REFUSED": "Warning: rows or results of a scan file were refused.",
