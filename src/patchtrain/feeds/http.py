@@ -472,19 +472,13 @@ def fetch_if_changed(
     and returns no body on 304 Not Modified. A validator that is not
     printable ASCII of at most 200 characters is never sent or kept.
 
-    The bytes are written to `partial` as they arrive, and the response's
-    ETag to `etag_path(partial)` before them. An interrupted download
-    (a dropped connection, a timeout, the deadline, Ctrl-C) leaves both, and
-    the next call asks only for the rest, with `Range` and `If-Range`. RFC
-    9110 has the server send the whole new file when the ETag no longer
-    matches, but some (Google Cloud Storage, which serves OSV) ignore
-    `If-Range` and send the asked-for range of the new file. So a 206 is
-    kept only when its ETag is the held one; one with another ETag, like a
-    416, drops the held bytes and asks once more from zero, in the same
-    call. A file the server sent with no strong ETag is started over. The
-    file is returned only once every byte the server announced has
-    arrived, then kept and marked until `drop_partial` (see `done_path`):
-    a marked file is returned again with no request. A 304 deletes it.
+    The bytes go to `partial` as they arrive, after the response's ETag
+    (`etag_path`). An interrupted download leaves both, and the next call
+    asks for the rest (`Range`, `If-Range`). Google Cloud Storage ignores
+    `If-Range`, so a 206 is kept only with the held ETag; another ETag,
+    like a 416, starts over once from zero. A finished file is marked
+    (`done_path`) and kept until `drop_partial`; the next call asks with
+    its ETag, and reuses it on a 304. A 304 deletes an unfinished one.
 
     Args:
         url: An `https://` address.
@@ -511,9 +505,11 @@ def fetch_if_changed(
         raise errors.FetchError("feed URLs must use HTTPS")
     asked = validators or Validators()
     etag, modified = _validator(asked.etag), _validator(asked.last_modified)
+    offset, held = 0, ""
     if (finished := _completed(partial, max_bytes)) is not None:
-        return finished
-    offset, held = _resume_point(partial, max_bytes)
+        etag, modified = finished.validators.etag, None  # Still current?
+    else:
+        offset, held = _resume_point(partial, max_bytes)
     request = urllib.request.Request(
         url, headers=_resume_headers(etag, modified, offset, held)
     )
@@ -533,6 +529,8 @@ def fetch_if_changed(
         restart = True  # A 206 of a changed file; the held bytes are gone.
     except urllib.error.HTTPError as error:
         if error.code == _NOT_MODIFIED and (etag or modified):
+            if finished is not None:
+                return finished  # Unchanged: kept for the caller to store.
             drop_partial(partial)
             return _not_modified(error, etag, modified)
         if error.code != _RANGE_NOT_SATISFIABLE or not offset:
