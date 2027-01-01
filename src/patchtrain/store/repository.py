@@ -1094,16 +1094,16 @@ ORDER BY f.asset_id, f.advisory_id, f.package_key
 """
 
 
-def has_findings(con: duckdb.DuckDBPyConnection) -> bool:
-    """Tells whether any finding has ever been stored, fixed or not.
+def has_scans(con: duckdb.DuckDBPyConnection) -> bool:
+    """Tells whether any scan has ever been stored, clean or not.
 
     Args:
         con: An open connection.
 
     Returns:
-        True when at least one finding row exists.
+        True when at least one scan row exists.
     """
-    row = con.execute("SELECT count(*) FROM findings").fetchone()
+    row = con.execute("SELECT count(*) FROM scans").fetchone()
     return bool(row and row[0])
 
 

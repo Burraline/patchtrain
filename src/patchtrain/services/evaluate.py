@@ -3389,9 +3389,9 @@ def evaluate(
         FleetRulesError: The fleet rules file is missing or invalid.
         TeamsError: An owner in the fleet rules is not a registered team.
         MissingSnapshotError: A KEV or EPSS snapshot does not exist.
-        NothingToEvaluateError: No finding has ever been stored. When every
-            stored finding is fixed, the run is written with no decisions
-            (V1B-D39).
+        NothingToEvaluateError: No scan has ever been stored. When every
+            stored scan is clean or every stored finding is fixed, the run
+            is written with no decisions (V1B-D39).
     """
     loaded = loaded_rules or (
         fleet_rules.load(fleet_rules_path) if fleet_rules_path else None
@@ -3406,8 +3406,8 @@ def evaluate(
     stored = repository.latest_findings(con)
     asset_os = repository.asset_os(con)
     feeds = _load_run_feeds(con, snapshot_dir, stored, asset_os)
-    if not stored and not repository.has_findings(con):
-        raise NothingToEvaluateError("no findings stored; ingest a scan first")
+    if not stored and not repository.has_scans(con):
+        raise NothingToEvaluateError("no scan stored; ingest a scan first")
     read = (rules, registered, loaded_domains, apply_vex)
     inputs = _read_inputs(con, stored, feeds, asset_os, *read)
     inputs, statuses = _with_java(con, snapshot_dir, stored, inputs, rules, now)

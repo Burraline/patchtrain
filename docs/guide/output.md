@@ -94,7 +94,7 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `LOCKFILE_NOT_GIVEN` | Plan hint: the asset has no dependency graph; ingest a lockfile or CycloneDX SBOM (--lockfile), then evaluate again. |
 | `MODULE_LOCKFILES_NOT_GIVEN` | Plan hint: a release train is split and only the scan's graph is stored; ingest one lockfile or SBOM per module (--lockfile), then evaluate again. |
 | `NOTHING_TO_PLAN` | The run has no finding to plan. |
-| `NO_FINDINGS` | No finding has been stored; ingest a scan first. |
+| `NO_FINDINGS` | No scan has been stored; ingest a scan first. |
 | `NO_FLEET_RULES` | Warning: the run used no fleet rules, so every asset's exposure, environment and owner is unknown. |
 | `NO_RUN` | No evaluation run has been stored; run evaluate first. |
 | `OPTION_NOT_APPLICABLE` | An option given does not apply to the file or scan read. |

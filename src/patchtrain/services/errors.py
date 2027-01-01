@@ -66,7 +66,7 @@ CODES: Final[dict[str, str]] = {
         " evaluate again."
     ),
     "NOTHING_TO_PLAN": "The run has no finding to plan.",
-    "NO_FINDINGS": "No finding has been stored; ingest a scan first.",
+    "NO_FINDINGS": "No scan has been stored; ingest a scan first.",
     "NO_FLEET_RULES": "Warning: the run used no fleet rules, so every "
     "asset's exposure, environment and owner is unknown.",
     "NO_RUN": "No evaluation run has been stored; run evaluate first.",
