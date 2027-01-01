@@ -1189,11 +1189,47 @@ def with_package_targets(
             )
     return _with_successors(
         stored,
-        result,
+        _with_likely_unaffected(result),
         successors,
         retired,
         _relocations(feeds) if feeds else None,
     )
+
+
+_LIKELY = enums.LifecycleReason.OSV_PAST_KNOWN_END.value
+
+
+def _with_likely_unaffected(
+    decisions: Sequence[records.DecisionRecord],
+) -> list[records.DecisionRecord]:
+    """Gives a likely-not-affected finding with no target its reason.
+
+    A finding past GitHub's last known affected version (V4-D80) has no
+    fix, so no package target; the plan and brief then show its target
+    reason, which must say why (owner, 2027-01-01: "Always include the
+    why").
+
+    Args:
+        decisions: The decisions, after the package targets.
+
+    Returns:
+        The decisions; each one with no target and no target reason whose
+        rationale holds the likely-not-affected reason gets that part of
+        its rationale, with GitHub's range, as its target reason.
+    """
+    return [
+        (
+            dataclasses.replace(
+                d,
+                package_target_reason=d.rationale[d.rationale.index(_LIKELY) :],
+            )
+            if d.package_target is None
+            and d.package_target_reason is None
+            and _LIKELY in d.rationale
+            else d
+        )
+        for d in decisions
+    ]
 
 
 def _relocations(

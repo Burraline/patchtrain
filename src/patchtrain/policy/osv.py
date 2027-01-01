@@ -251,6 +251,7 @@ class Outcome(enum.Enum):
     """What the OSV data says about the installed version."""
 
     NOT_IN_RANGE = "not_in_range"
+    PAST_KNOWN_END = "past_known_end"
     NO_RANGE = "no_range"
     FIX_SAME_MAJOR = "fix_same_major"
     FIX_LATER_MAJOR = "fix_later_major"
@@ -1023,6 +1024,81 @@ def _ids(advisories: Sequence[Advisory]) -> str:
     return text
 
 
+def _unheld(
+    version: str,
+    advisories: Sequence[Advisory],
+    ordered: Sequence[Advisory],
+    compare: Callable[[str, str], int],
+) -> Assessment:
+    """Answers for a version that no advisory's range holds.
+
+    Args:
+        version: The installed version, prepared.
+        advisories: The matching advisories, for their IDs.
+        ordered: The same advisories from `_with_ordered_events`.
+        compare: The comparator from `_order`.
+
+    Returns:
+        `PAST_KNOWN_END` when only a known end keeps the version out
+        (V4-D80), `NO_RANGE` when an advisory has nothing to check, else
+        `NOT_IN_RANGE`.
+
+    Raises:
+        InvalidVersionError: A version cannot be read.
+    """
+    past = _past_known_end(version, advisories, ordered, compare)
+    if past:
+        return Assessment(Outcome.PAST_KNOWN_END, evidence=past)
+    if not all(_checkable(advisory) for advisory in ordered):
+        return Assessment(Outcome.NO_RANGE, evidence=_ids(advisories))
+    return Assessment(Outcome.NOT_IN_RANGE, evidence=_outside(advisories))
+
+
+def _past_known_end(
+    version: str,
+    advisories: Sequence[Advisory],
+    ordered: Sequence[Advisory],
+    compare: Callable[[str, str], int],
+) -> str:
+    """Says whether only a known end keeps a version out of every range.
+
+    `_ordered_range` leaves a known end as a range's last event, so the
+    range as the file wrote it is the range without that event.
+
+    Args:
+        version: The installed version, prepared.
+        advisories: The matching advisories, for their IDs.
+        ordered: The same advisories from `_with_ordered_events`.
+        compare: The comparator from `_order`.
+
+    Returns:
+        The evidence, such as `GHSA-a (range: introduced 1.0.0-RC1, no
+        fix; last known affected < 1.3.0)`, when a range without its known
+        end holds the version; else empty.
+
+    Raises:
+        InvalidVersionError: A version cannot be read.
+    """
+    opened = [
+        dataclasses.replace(
+            advisory,
+            ranges=tuple(
+                Range(r.events[:-1]) if r.known_end else r
+                for r in advisory.ranges
+            ),
+        )
+        for advisory in ordered
+    ]
+    held = _affected(version, opened, compare)
+    if held is None:
+        return ""
+    holder = next(a for a in ordered if a.osv_id == held[0].osv_id)
+    ends = sorted({r.known_end for r in holder.ranges if r.known_end})
+    joined = ", ".join(ends)
+    bounds = f"{held[1]}, no fix; last known affected {joined}"
+    return _evidence(advisories, held[0], bounds)
+
+
 def _outside(advisories: Sequence[Advisory]) -> str:
     """Names the advisories read when none holds the installed version.
 
@@ -1465,7 +1541,8 @@ def assess(
 
     Returns:
         `NOT_IN_RANGE` when no advisory holds the installed version and
-        each has a version range or listed versions to check; `NO_RANGE`
+        each has a version range or listed versions to check;
+        `PAST_KNOWN_END` when only a known end keeps it out (V4-D80); `NO_RANGE`
         when none holds it but one has nothing to check (only a `GIT`
         range, a range with no events, or a range with no `introduced`
         event), so "not affected" would be a guess.
@@ -1493,11 +1570,7 @@ def assess(
         ordered = _with_ordered_events(advisories, rules, compare)
         held = _affected(current, ordered, compare)
         if held is None:
-            if not all(_checkable(advisory) for advisory in ordered):
-                return Assessment(Outcome.NO_RANGE, evidence=_ids(advisories))
-            return Assessment(
-                Outcome.NOT_IN_RANGE, evidence=_outside(advisories)
-            )
+            return _unheld(current, advisories, ordered, compare)
         evidence = _evidence(advisories, held[0], held[1])
         safe, finals = _fixes_above(current, ordered, rules, compare)
         targets: list[str] = []

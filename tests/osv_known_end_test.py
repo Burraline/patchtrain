@@ -6,6 +6,9 @@ holding the vulnerable code but never got a fix: the range is
 version would look affected. Synthetic advisories only.
 """
 
+import dataclasses
+import uuid
+
 import pytest
 
 from patchtrain.domain import enums
@@ -14,6 +17,7 @@ from patchtrain.domain import records
 from patchtrain.policy import ceiling
 from patchtrain.policy import lifecycle
 from patchtrain.policy import osv
+from patchtrain.services import evaluate
 
 _ID = "GHSA-2099-aaaa-0040"
 _CVE = "CVE-2099-0040"
@@ -109,8 +113,18 @@ def test_a_missing_or_unreadable_field_changes_nothing(known):
     assert found == (osv_record.Range("SEMVER", (("introduced", "1.0.0"),)),)
 
 
-def _classify(installed, versions=None):
-    advisory = osv_record.read(_document([{"introduced": "1.0.0-RC1"}]), "Go")
+def _classify(
+    installed,
+    versions=None,
+    *,
+    document=None,
+    ecosystem=_E.GO,
+    name="Go",
+    scanner_fixes=None,
+):
+    advisory = osv_record.read(
+        document or _document([{"introduced": "1.0.0-RC1"}]), name
+    )
     assert advisory is not None
     data = lifecycle.Osv(
         tuple(
@@ -133,25 +147,78 @@ def _classify(installed, versions=None):
         ),
     )
     facts = lifecycle.Facts(
-        ecosystem=_E.GO,
+        ecosystem=ecosystem,
         cve_id=_CVE,
         package=_PKG,
         arch="",
         installed=installed,
         os=records.AssetOs(),
         advisory_id=_CVE,
+        scanner_fixes=scanner_fixes,
     )
     return lifecycle.classify(
         facts, lifecycle.RedHat(), {}, "2099-01-02", osv_data=data
     )
 
 
-def test_a_version_past_the_known_end_is_outside_the_range_and_says_why():
+_PAST = (
+    f"{_ID} (range: introduced 1.0.0-RC1, no fix; last known affected"
+    " < 1.3.0)"
+)
+
+
+def test_a_version_past_the_known_end_stays_visible_as_likely_not_affected():
     result = _classify("v1.47.0")
 
-    assert result.state == _S.SCANNER_FALSE_POSITIVE
-    assert result.reason == _R.OSV_NOT_IN_RANGE
-    assert result.evidence == f"{_ID} (last known affected < 1.3.0)"
+    assert result.state == _S.UNKNOWN
+    assert result.reason == _R.OSV_PAST_KNOWN_END
+    assert result.evidence == _PAST
+
+
+def test_past_the_known_end_the_scanners_fix_is_the_target_with_the_range():
+    result = _classify("v1.47.0", scanner_fixes="1.48.0")
+
+    assert result.state == _S.PATCH_AVAILABLE
+    assert result.reason == _R.SCANNER_FIX_AVAILABLE
+    assert result.fixed_version == "v1.48.0"
+    assert result.evidence == _PAST
+    assert result.scanner_note == (
+        "scanner fixed versions v1.48.0, in place of: "
+        + _R.OSV_PAST_KNOWN_END.value
+    )
+
+
+def test_a_wrong_known_end_never_hides_the_last_release():
+    # Shaped like GHSA-ghq7-85hp-fh76: GitHub writes `< 10.0.3.503` for a
+    # Jenkins plugin, the vendor says 10.0.3.503 and earlier are affected,
+    # and no release fixes it. The last release must stay visible.
+    document = {
+        "id": _ID,
+        "aliases": [_CVE],
+        "modified": "2099-01-01T00:00:00Z",
+        "affected": [
+            {
+                "package": {"ecosystem": "Maven", "name": "org.example:plugin"},
+                "ranges": [
+                    {"type": "ECOSYSTEM", "events": [{"introduced": "0"}]}
+                ],
+                "database_specific": {
+                    "last_known_affected_version_range": "< 10.0.3.503"
+                },
+            }
+        ],
+    }
+
+    result = _classify(
+        "10.0.3.503", document=document, ecosystem=_E.MAVEN, name="Maven"
+    )
+
+    assert result.state == _S.UNKNOWN
+    assert result.reason == _R.OSV_PAST_KNOWN_END
+    assert result.evidence == (
+        f"{_ID} (range: introduced 0, no fix; last known affected"
+        " < 10.0.3.503)"
+    )
 
 
 def test_a_version_before_the_known_end_is_affected_with_no_advised_fix():
@@ -209,3 +276,59 @@ def test_an_unreadable_end_after_introduced_zero_is_dropped():
     assessed = osv.assess(_E.CARGO, "0.4.0", [advisory])
     assert assessed.outcome == osv.Outcome.NO_FIX
     assert assessed.evidence == f"{_ID} (range: introduced 0)"
+
+
+with_likely_unaffected = evaluate._with_likely_unaffected  # pylint: disable=protected-access
+
+
+def _past_end_decision(rationale, **changes):
+    decision = records.DecisionRecord(
+        decision_id="d1",
+        run_id="run-1",
+        finding_id=uuid.UUID(int=1),
+        evaluated_env=enums.Environment.UNKNOWN,
+        evaluated_exposure=enums.Exposure.UNKNOWN,
+        evaluated_owner="unknown",
+        evaluated_kev=False,
+        evaluated_epss=None,
+        evaluated_cvss=None,
+        decided_on_unknown_context=True,
+        asset_eol_warning=False,
+        lifecycle_state=_S.UNKNOWN,
+        priority_tier=enums.PriorityTier.TRACK,
+        priority_rule=11,
+        primary_queue=enums.PrimaryQueue.TRIAGE_REVIEW,
+        requires_compensating_control=False,
+        remediation_key="k",
+        rationale=rationale,
+        evaluated_installed_version="v1.47.0",
+    )
+    return dataclasses.replace(decision, **changes)
+
+
+def test_a_likely_unaffected_package_with_no_target_gives_why_in_the_plan():
+    why = f"{_R.OSV_PAST_KNOWN_END.value}; OSV {_PAST}"
+
+    (found,) = with_likely_unaffected(
+        [_past_end_decision(f"rule 11 -> TRACK; {why}")]
+    )
+
+    assert found.package_target_reason == why
+
+
+@pytest.mark.parametrize(
+    "rationale, changes",
+    [
+        ("rule 11 -> TRACK; no fixed version is known", {}),
+        (f"rule 11; {_R.OSV_PAST_KNOWN_END.value}", {"package_target": "v2"}),
+        (
+            f"rule 11; {_R.OSV_PAST_KNOWN_END.value}",
+            {"package_target_reason": "set elsewhere"},
+        ),
+    ],
+    ids=["other reason", "has a target", "has a reason"],
+)
+def test_other_decisions_keep_their_target_reason(rationale, changes):
+    decision = _past_end_decision(rationale, **changes)
+
+    assert with_likely_unaffected([decision]) == [decision]
