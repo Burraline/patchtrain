@@ -448,7 +448,7 @@
                 }
               },
               "fixed_version": {
-                "description": "The vendor's fixed version of a system package when core knows one, such as a Red Hat, Amazon Linux, Debian, Ubuntu or Alpine fix; null otherwise, and always null for an application package (pypi, npm, maven, go, cargo, rubygems), whose target is package_target. When the reason says only Ubuntu Pro (ESM) publishes a fix, it is a version only Ubuntu Pro gives. Optional: a report from an older core has no such field.",
+                "description": "The vendor's fixed version of a system package when core knows one, such as a Red Hat, Amazon Linux, Debian, Ubuntu or Alpine fix; null otherwise, and always null for any package that is not an rpm, deb or apk one, such as a language package or a Composer or NuGet product, whose target is package_target. When the reason says only Ubuntu Pro (ESM) publishes a fix, it is a version only Ubuntu Pro gives. Optional: a report from an older core has no such field.",
                 "type": [
                   "string",
                   "null"

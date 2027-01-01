@@ -115,8 +115,12 @@ def test_a_fix_only_ubuntu_pro_publishes_is_given():
     assert report.fixed_version(row) == "3.0.2-0ubuntu1.18+esm1"
 
 
-@pytest.mark.parametrize("ecosystem", sorted(report._LANGUAGE_ECOSYSTEMS))  # pylint: disable=protected-access
-def test_an_application_package_never_has_one(ecosystem):
+@pytest.mark.parametrize(
+    "ecosystem",
+    [e for e in enums.PackageEcosystem if e.value not in {"rpm", "deb", "apk"}]
+    + [None],
+)
+def test_only_an_rpm_deb_or_apk_package_has_one(ecosystem):
     row = _stored(
         lifecycle.Result(
             _S.PATCH_AVAILABLE, _R.FIX_AVAILABLE, fixed_version="10.0.5.0"
@@ -127,12 +131,13 @@ def test_an_application_package_never_has_one(ecosystem):
     assert report.fixed_version(row) is None
 
 
-def test_a_package_of_no_ecosystem_keeps_its_fix():
+def test_a_composer_product_with_a_scanner_fix_has_none():
     row = _stored(
         lifecycle.Result(
-            _S.PATCH_AVAILABLE, _R.FIX_AVAILABLE, fixed_version="2.36-9"
+            _S.PATCH_AVAILABLE, _R.SCANNER_FIX_AVAILABLE, fixed_version="7.4.5"
         ),
-        None,
+        enums.PackageEcosystem.PRODUCT,
     )
 
-    assert report.fixed_version(row) == "2.36-9"
+    assert report.lifecycle_reason(row).endswith("(fix 7.4.5)")
+    assert report.fixed_version(row) is None
