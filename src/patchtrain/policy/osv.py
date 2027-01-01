@@ -23,6 +23,7 @@ import enum
 import functools
 import re
 from collections.abc import Callable, Mapping, Sequence
+from typing import Final
 
 from patchtrain.domain import enums
 from patchtrain.domain import records
@@ -257,6 +258,35 @@ class Outcome(enum.Enum):
     FIX_LATER_MAJOR = "fix_later_major"
     NO_FIX = "no_fix"
     UNUSABLE = "unusable"
+
+
+KNOWN_END_TEXT: Final = "last known affected"
+"""How the evidence names a range's known end (V4-D80)."""
+
+_PAST_END = re.compile(
+    r"(?P<ids>[\w.:-]+(?:, [\w.:-]+)*)"
+    r" \((?:range of (?P<holder>[\w.:-]+)|range): [^()]*?,"
+    r" no fix; " + KNOWN_END_TEXT + r" (?P<end>[^()]+)\)"
+)
+
+
+def past_known_end(evidence: str) -> tuple[str, str] | None:
+    """Reads the advisory and known end from `PAST_KNOWN_END` evidence.
+
+    Args:
+        evidence: The evidence `assess` gave, such as `GHSA-a (range:
+            introduced 1.0.0, no fix; last known affected < 1.3.0)`, or
+            with several advisories `GHSA-a, PYSEC-b (range of GHSA-a:
+            ...)`.
+
+    Returns:
+        The advisory whose range ends there and the known end, such as
+        `("GHSA-a", "< 1.3.0")`, or None for other evidence.
+    """
+    found = _PAST_END.search(evidence)
+    if found is None:
+        return None
+    return found.group("holder") or found.group("ids"), found.group("end")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1095,7 +1125,7 @@ def _past_known_end(
     holder = next(a for a in ordered if a.osv_id == held[0].osv_id)
     ends = sorted({r.known_end for r in holder.ranges if r.known_end})
     joined = ", ".join(ends)
-    bounds = f"{held[1]}, no fix; last known affected {joined}"
+    bounds = f"{held[1]}, no fix; {KNOWN_END_TEXT} {joined}"
     return _evidence(advisories, held[0], bounds)
 
 

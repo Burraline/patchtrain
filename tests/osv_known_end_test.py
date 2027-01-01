@@ -18,6 +18,7 @@ from patchtrain.policy import ceiling
 from patchtrain.policy import lifecycle
 from patchtrain.policy import osv
 from patchtrain.services import evaluate
+from patchtrain.services import report as report_service
 
 _ID = "GHSA-2099-aaaa-0040"
 _CVE = "CVE-2099-0040"
@@ -332,3 +333,80 @@ def test_other_decisions_keep_their_target_reason(rationale, changes):
     decision = _past_end_decision(rationale, **changes)
 
     assert with_likely_unaffected([decision]) == [decision]
+
+
+def test_inside_the_known_end_later_versions_are_only_likely_not_affected():
+    result = _classify("v1.2.0")
+
+    assert result.reason == _R.OSV_NO_FIX_KNOWN_END
+    assert result.reason.value == (
+        "OSV lists no fixed version above the installed version; later"
+        " versions are likely not affected, according to GitHub's last known"
+        " affected version"
+    )
+
+
+@pytest.mark.parametrize(
+    "evidence, expected",
+    [
+        (_PAST, (_ID, "< 1.3.0")),
+        (
+            "rule 11 -> TRACK; likely not affected: x; OSV GHSA-aaaa-bbbb-cccc,"
+            " PYSEC-2099-1 (range of PYSEC-2099-1: introduced 0, no fix; last"
+            " known affected <= 2.0)",
+            ("PYSEC-2099-1", "<= 2.0"),
+        ),
+        (
+            f"{_ID} (range: introduced 1.0.0-RC1, last known affected < 1.3.0)",
+            None,
+        ),
+        ("installed version is outside every OSV affected range", None),
+    ],
+    ids=["one advisory", "several advisories", "inside the end", "other"],
+)
+def test_the_advisory_and_end_are_read_from_the_evidence(evidence, expected):
+    assert osv.past_known_end(evidence) == expected
+
+
+def _report_row(state, rationale):
+    return records.ReportRow(
+        finding_id=uuid.UUID(int=1),
+        priority_tier=enums.PriorityTier.TRACK,
+        priority_rule=11,
+        advisory_id=_CVE,
+        title=None,
+        asset_id="a",
+        package_key=_PKG,
+        kev=False,
+        epss=None,
+        cvss=None,
+        lifecycle_state=state,
+        rationale=rationale,
+    )
+
+
+@pytest.mark.parametrize(
+    "state, rationale, expected",
+    [
+        (
+            _S.UNKNOWN,
+            f"rule 11 -> TRACK; {_R.OSV_PAST_KNOWN_END.value}; OSV {_PAST}",
+            {"advisory": _ID, "last_known_affected": "< 1.3.0"},
+        ),
+        (
+            _S.PATCH_AVAILABLE,
+            f"rule 11; x; OSV {_PAST}; scanner fixed versions v1.48.0, in"
+            f" place of: {_R.OSV_PAST_KNOWN_END.value}",
+            None,
+        ),
+        (_S.UNKNOWN, f"rule 11; {_R.OSV_NOT_LISTED.value}", None),
+        (_S.UNKNOWN, f"rule 11; {_R.OSV_PAST_KNOWN_END.value}", None),
+    ],
+    ids=["past the end", "scanner fix is the target", "other", "no evidence"],
+)
+def test_the_report_marks_only_a_likely_not_affected_finding(
+    state, rationale, expected
+):
+    row = _report_row(state, rationale)
+
+    assert report_service.likely_not_affected(row) == expected

@@ -427,6 +427,25 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "likely_not_affected": {
+                "description": "Set when the finding is UNKNOWN because the installed version is past GitHub's last known affected version and OSV lists no fix (V4-D80): likely not affected, not proved. Null otherwise, including when the scanner's fix became the target. Optional: a report from an older core has no such field.",
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "advisory",
+                  "last_known_affected"
+                ],
+                "properties": {
+                  "advisory": {
+                    "type": "string"
+                  },
+                  "last_known_affected": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }

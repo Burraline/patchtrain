@@ -117,7 +117,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "ACT_NOW",
@@ -200,7 +201,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "ACT_SOON",
@@ -283,7 +285,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "ACT_SOON",
@@ -366,7 +369,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "UNSCORED",
@@ -449,7 +453,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "UNSCORED",
@@ -532,7 +537,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     },
     {
       "tier": "TRACK",
@@ -615,7 +621,8 @@
       "direct_parents": [],
       "dependency": null,
       "dev_only": null,
-      "dev_parents": []
+      "dev_parents": [],
+      "likely_not_affected": null
     }
   ],
   "credits": [
