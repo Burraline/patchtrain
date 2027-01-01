@@ -31,6 +31,7 @@ import yaml
 
 from patchtrain.domain import enums
 from patchtrain.domain import records
+from patchtrain.policy import package_owners
 from patchtrain.policy import parent_bump
 from patchtrain.policy import upgrade_stages
 
@@ -70,12 +71,21 @@ _RENOVATE_PATTERN: Final = re.compile(r"^[/!]|[*?{}]")
 such as `/.*/` would match every package."""
 
 _PATTERN_REASON: Final = "their names read as patterns (/, !, *, ?, {, })"
+_OWNED_REASON: Final = (
+    "they are compiled into a program or bundled in another package, so"
+    " only a new release of that changes them (the brief gives the step)"
+)
 _MANY_TARGETS_REASON: Final = (
     "they have more than one target, and one recipe step cannot set a"
     " version per module (the brief names them)"
 )
 
 _BRIEF_FIELD: Final = 200
+_NO_LOCKFILE: Final = (
+    "No lockfile applies to the packages above that are compiled into a"
+    " program or bundled in another package: their versions are set by"
+    " whoever builds that program or package (V4-D86)."
+)
 _BRIEF_ALTERNATIVE: Final = 700
 """The cap of an alternative in the brief: shipped text that names a move
 and, for a retired project, its closest alternative."""
@@ -259,6 +269,7 @@ def missing_inputs(
     has_graph: bool,
     has_lockfile: bool = True,
     split_train: bool = False,
+    graph_ecosystems: Iterable[enums.PackageEcosystem] | None = None,
 ) -> list[dict[str, str]]:
     """Names what a plan could not use, so its gaps are not silent.
 
@@ -272,6 +283,10 @@ def missing_inputs(
             module a package is in (V4-D36).
         split_train: Whether a release train is left with more than one
             target on the asset.
+        graph_ecosystems: The ecosystems of the packages whose version a
+            lockfile could show, or None for `ecosystems`: a package
+            compiled into a program or bundled in another needs none
+            (V4-D86).
 
     Returns:
         One entry (`kind`, `name`, `fix`, `code`) per OSV feed the plan's
@@ -296,7 +311,8 @@ def missing_inputs(
                     "code": OSV_ECOSYSTEM_NOT_SYNCED,
                 }
             )
-    if not has_graph and wanted & _GRAPH_ECOSYSTEMS:
+    graphed = wanted if graph_ecosystems is None else set(graph_ecosystems)
+    if not has_graph and graphed & _GRAPH_ECOSYSTEMS:
         found.append(
             {
                 "kind": "graph",
@@ -369,6 +385,7 @@ def asset_plan(
             for line, ended in runtimes
         ],
         "packages": sorted(packages, key=lambda item: item["purl"]),
+        "owner_steps": package_owners.owner_steps(packages),
         "not_planned": not_planned,
         "missing_inputs": [dict(item) for item in missing],
     }
@@ -427,6 +444,10 @@ def _package(
     """One package entry from the rows of one package and version."""
     first = members[0]
     ordered = sorted(members, key=lambda row: row.advisory_id)
+    places = sorted({i for row in ordered for i in row.locations})[
+        : records.MAX_LOCATIONS
+    ]
+    owners, alone = package_owners.owners(places)
     return {
         "purl": purl(ecosystem, first.package_key, first.installed_version),
         "ecosystem": ecosystem.value,
@@ -440,12 +461,18 @@ def _package(
         "modules": list(
             modules.get((first.package_key, first.installed_version or ""), ())
         ),
-        "locations": [
-            location_json(item)
-            for item in sorted({i for row in ordered for i in row.locations})[
-                : records.MAX_LOCATIONS
-            ]
+        "locations": [location_json(item) for item in places],
+        "owners": [
+            {
+                "kind": owner.kind,
+                "owner": owner.name,
+                "language": owner.language,
+                "type": owner.scanner_type,
+                "path": owner.path,
+            }
+            for owner in owners
         ],
+        "changed_alone": alone,
         "checks": _checks(first, ordered),
         "set_by": _set_by(first),
         "path": [
@@ -556,7 +583,13 @@ def bump_json(bump: records.ParentBump) -> dict[str, str | None]:
 
 
 def _with_target(plan: Mapping[str, Any]) -> list[Mapping[str, Any]]:
-    return [item for item in plan["packages"] if item["target"]]
+    # A package changed only through a program or another package has no
+    # version a rule could set (V4-D82, V4-D83); the brief gives its step.
+    return [
+        item
+        for item in plan["packages"]
+        if item["target"] and item.get("changed_alone", True)
+    ]
 
 
 def _many_targets(
@@ -1051,11 +1084,25 @@ def renovate(plan: Mapping[str, Any]) -> Emitted:
     if credited := _credits(plan):
         config["description"] = credited
     config["packageRules"] = rules
+    owned = sum(
+        1
+        for item in plan["assets"]
+        for package in item["packages"]
+        if package["target"] and not package.get("changed_alone", True)
+    )
+    reasons = [
+        reason
+        for count, reason in (
+            (skipped, _PATTERN_REASON),
+            (owned, _OWNED_REASON),
+        )
+        if count
+    ]
     return Emitted(
         json.dumps(config, indent=2) + "\n",
         len(rules),
-        skipped,
-        _PATTERN_REASON if skipped else "",
+        skipped + owned,
+        "; ".join(reasons),
         differing,
     )
 
@@ -1261,6 +1308,14 @@ def _brief_lines(item: Mapping[str, Any]) -> list[str]:
     )
     for number, stage in enumerate(item.get("stages", ()), start=1):
         lines.extend(_brief_stage(number, stage))
+    for owned in item.get("owner_steps", ()):
+        step, why = package_owners.describe(owned, _plain)
+        lines.append(
+            f"Change through {package_owners.named(owned, _plain_end)}:"
+            f" {step} Why: {why}"
+        )
+    if item.get("owner_steps"):
+        lines.append(_NO_LOCKFILE)
     for package in item["packages"]:
         lines.append(_brief_package(package))
     # A plan with stages says it in the person stage.
@@ -1339,6 +1394,11 @@ def _brief_package(item: Mapping[str, Any]) -> str:
         text = f"{head}, no target: `{reason}`. Open: {advisories}."
     if item.get("modules"):
         text += " Modules: " + ", ".join(map(_plain, item["modules"])) + "."
+    if item.get("owners") and not item.get("changed_alone", True):
+        owned = ", ".join(
+            package_owners.named(o, _plain_end) for o in item["owners"]
+        )
+        text += f" Changed only through {owned}."
     if item.get("locations"):
         text += (
             " In "
