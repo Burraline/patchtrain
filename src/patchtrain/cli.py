@@ -819,7 +819,7 @@ def _ingest_vex(
     if done.refused:
         typer.echo(
             f"Warning: {done.refused} not_affected statements were left out:"
-            " they give no justification or impact statement (V4-D44).",
+            " they give no justification or impact statement.",  # V4-D44
             err=True,
         )
     if done.unmatched:
@@ -1103,29 +1103,27 @@ def _echo_notes(result: ingest_service.IngestResult) -> None:
         unscoped = domain_text.plural(result.unscoped_instances, "instance ID")
         typer.echo(
             f"{unscoped}"
-            " with no account and region; mapped by instance ID alone"
-            " (ID-D8)."
-        )
+            " with no account and region; mapped by instance ID alone."
+        )  # ID-D8
     if result.os_conflicts:
         hosts = domain_text.plural(result.os_conflicts, "host")
         typer.echo(
-            f"{hosts} had more than one OS in the file; none was kept"
-            " (DI-D5)."
-        )
+            f"{hosts} had more than one OS in the file; none was kept."
+        )  # DI-D5
     if result.image_links:
         images = domain_text.plural(result.linked_images, "container image")
         hosts = domain_text.plural(result.image_links, "host-image link")
         typer.echo(
             f"{images} named by host rows; their findings are the images'"
-            f" ({hosts}, HI-D2)."
-        )
+            f" ({hosts})."
+        )  # HI-D2
     _echo_sources(result)
     for asset, stored, typed in result.history.case_spellings:
         typer.echo(
             f"Warning: {asset} was scanned as {stored} and {typed}. The"
             " asset ID is lower-case, so they are one asset; if they are"
-            " two checkouts, their findings are merged (V4-D52)."
-        )
+            " two checkouts, their findings are merged."
+        )  # V4-D52
     if result.application_conflicts:
         assets = "asset" if result.application_conflicts == 1 else "assets"
         typer.echo(
@@ -1152,7 +1150,7 @@ def _echo_sources(result: ingest_service.IngestResult) -> None:
         refs = domain_text.plural(unused, "source repository reference")
         typer.echo(
             f"{refs} not used: not an https URL of a repository, or that"
-            " repository is not stored (V4-D54, V4-D58)."
+            " repository is not stored."
         )
 
 

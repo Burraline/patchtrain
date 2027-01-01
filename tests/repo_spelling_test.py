@@ -1,4 +1,4 @@
-"""Tests for noticing a repository path that differs only in case (V4-D52)."""
+"""Tests for noticing a repository path that differs only in case."""
 
 # pylint: disable=missing-function-docstring,protected-access
 
@@ -99,4 +99,5 @@ def test_the_command_prints_the_warning(tmp_path):
 
     assert ran.exit_code == 0, ran.output
     assert "repo:/srv/app was scanned as /Srv/App and /srv/app" in ran.output
-    assert "V4-D52" in ran.output
+    assert ran.output.endswith("their findings are merged.\n")
+    assert "V4-D" not in ran.output

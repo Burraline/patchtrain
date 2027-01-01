@@ -974,7 +974,7 @@ def _with_vex(
         return dataclasses.replace(
             result,
             vex_note=note + "; not applied: the advisory is on the KEV list,"
-            " so a person should check it (V4-D45)",
+            " so a person should check it",  # V4-D45
         )
     return lifecycle.Result(
         enums.LifecycleState.VENDOR_NOT_AFFECTED,

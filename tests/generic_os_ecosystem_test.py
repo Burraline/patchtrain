@@ -368,7 +368,6 @@ def test_the_cli_says_how_many_hosts_had_two_oses(tmp_path):
         ["--db", str(tmp_path / "t.duckdb"), "ingest", str(path)],
     )
     assert result.exit_code == 0, result.output
-    assert (
-        "1 host had more than one OS in the file; none was kept (DI-D5)."
-        in (result.output)
+    assert "1 host had more than one OS in the file; none was kept." in (
+        result.output
     )

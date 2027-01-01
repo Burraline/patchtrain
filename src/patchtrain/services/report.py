@@ -101,6 +101,33 @@ def likely_not_affected(row: records.ReportRow) -> dict[str, str] | None:
     return {"advisory": found[0], "last_known_affected": found[1]}
 
 
+_FIX_NOTE = re.compile(r" \(fix ([^()\s]{1,128})\)")
+_REASONS_LONGEST_FIRST: Final = sorted(
+    (reason.value for reason in enums.LifecycleReason), key=len, reverse=True
+)
+
+
+def fixed_version(row: records.ReportRow) -> str | None:
+    """The vendor's fixed version of a system package, if core knows one.
+
+    The lifecycle result stores it as ` (fix X)` right after its reason,
+    such as a Red Hat or Debian fix; it is read from that note, so a run
+    stored before the field existed has it too.
+
+    Args:
+        row: A report row.
+
+    Returns:
+        The fixed version, such as `0:1.2.3-4.el9`, or None.
+    """
+    reason = lifecycle_reason(row)
+    for known in _REASONS_LONGEST_FIRST:
+        if reason.startswith(known):
+            found = _FIX_NOTE.match(reason, len(known))
+            return found.group(1) if found else None
+    return None
+
+
 def _control_pattern() -> re.Pattern[str]:
     """Builds the pattern of characters that `clean_text` replaces.
 
@@ -781,6 +808,7 @@ def _json(
                 "dev_only": row.dev_only,
                 "dev_parents": list(row.dev_parents),
                 "likely_not_affected": likely_not_affected(row),
+                "fixed_version": fixed_version(row),
                 "locations": list(
                     map(upgrade_plan.location_json, row.locations)
                 ),

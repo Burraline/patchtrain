@@ -121,9 +121,10 @@ def parent_bump(
         return no(parent, installed, None, "a version could not be read")
     now = ranges.get(installed, {}).get(child)
     if now is None:
+        # V4-D33: only a chain of three is followed.
         return no(parent, installed, None, f"{parent} {installed} brings in"
                   f" {child} through other packages; only a chain of three is"
-                  " followed (V4-D33)")  # fmt: skip
+                  " followed")  # fmt: skip
     if _clears(now, child_published, goal, affected):
         return no(parent, installed, None, f"its range {now} already allows"
                   f" {child} {target}: refresh the lockfile")  # fmt: skip
@@ -368,12 +369,12 @@ def managed_by(parent_id: str, child: str) -> records.ParentBump:
     ):
         reason = (
             f"Spring Boot's BOM sets the version of {child}: change Spring"
-            " Boot, not this package (no release is named, V4-D57)"
+            " Boot, not this package (no release is named)"
         )
     else:
         reason = (
             f"{name} brings in {child}. Its version is usually set by a BOM"
             " or parent POM: change that, or the release of"
-            f" {name}; no release is named (V4-D57)"
-        )
+            f" {name}; no release is named"
+        )  # V4-D57
     return records.ParentBump(name, installed, None, reason)

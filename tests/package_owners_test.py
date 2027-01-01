@@ -303,7 +303,7 @@ def test_the_brief_gives_each_owners_step_and_why_and_no_lockfile():
     assert lines[lines.index(owned[-1]) + 1] == (
         "No lockfile applies to the packages above that are compiled into a"
         " program or bundled in another package: their versions are set by"
-        " whoever builds that program or package (V4-D86)."
+        " whoever builds that program or package."
     )
     assert (
         "- `setuptools` (pypi): 70.3.0 -> 78.1.1. Clears CVE-2099-4. Changed"
