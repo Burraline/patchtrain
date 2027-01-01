@@ -3238,6 +3238,7 @@ def _dry_rows(
                 domain_evidence=d.domain_evidence,
                 owner_source=d.owner_source,
                 first_seen_at=seen.get(str(d.finding_id)),
+                locations=by_finding[d.finding_id].locations,
                 asset_name=names.get(by_finding[d.finding_id].asset_id, ""),
                 runs_on_hosts=hosts.get(by_finding[d.finding_id].asset_id, 0),
                 built_into_images=built_into.get(

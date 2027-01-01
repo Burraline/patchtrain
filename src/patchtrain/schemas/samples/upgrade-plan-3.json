@@ -48,6 +48,7 @@
           "hint_code": null,
           "ceiling": null,
           "modules": [],
+          "locations": [],
           "checks": {
             "advisories_cleared": 2,
             "release": "registry not checked",
@@ -97,6 +98,7 @@
           "hint_code": null,
           "ceiling": null,
           "modules": [],
+          "locations": [],
           "checks": {
             "advisories_cleared": 0,
             "release": null,

@@ -127,6 +127,9 @@ _MAX_VERSION = 128
 _MAX_FIXED = 256
 _MAX_TITLE = 300
 _MAX_OS = 100
+_MAX_LOCATION = 512
+"""The longest `Target` or `PkgPath` kept (V4-D81); a longer one is
+dropped, not cut, so a kept path is never a wrong one."""
 _SOURCE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9+._~-]{0,127}")
 # No `:` here: Trivy gives the epoch on its own (`SrcEpoch`), and a colon in
 # the version or release would read as a larger epoch.
@@ -286,6 +289,7 @@ class _Row:
         "cvss",
         "parents",
         "dependents",
+        "location",
     )
 
     def __init__(
@@ -304,6 +308,7 @@ class _Row:
         cvss: float | None = None,
         parents: tuple[str, ...] = (),
         dependents: tuple[str, ...] = (),
+        location: records.PackageLocation | None = None,
     ) -> None:
         self.advisory = advisory
         self.cve = cve
@@ -319,6 +324,7 @@ class _Row:
         self.cvss = cvss
         self.parents = parents
         self.dependents = dependents
+        self.location = location
 
 
 def _cvss(vulnerability: Mapping[str, Any]) -> float | None:
@@ -714,6 +720,29 @@ def _results(report: Mapping[str, Any]) -> list[Any]:
     return results
 
 
+def _location(
+    result: Mapping[str, Any], vulnerability: Mapping[str, Any]
+) -> records.PackageLocation | None:
+    """Where the scanner found a vulnerability's package (V4-D81).
+
+    Args:
+        result: The result, for its `Target` and `Type`.
+        vulnerability: The vulnerability, for its `PkgPath`.
+
+    Returns:
+        The location, or None when the result has no readable `Target`.
+        A `PkgPath` that is not readable is left out.
+    """
+    where = common.bounded_text(result.get("Target"), _MAX_LOCATION)
+    if where is None:
+        return None
+    path = common.bounded_text(vulnerability.get("PkgPath"), _MAX_LOCATION)
+    kind = result.get("Type")
+    return records.PackageLocation(
+        where, path or "", kind if kind in ECOSYSTEMS else ""
+    )
+
+
 def _read_rows(
     results: list[Any], installed: set[tuple[str, str]]
 ) -> tuple[list[_Row], int, int, int, int]:
@@ -779,6 +808,7 @@ def _read_rows(
                 refused += 1
                 continue
             row.source = _vulnerability_source(vulnerability, sources)
+            row.location = _location(result, vulnerability)
             row.parents = trivy_graph.direct_parents(
                 graph, vulnerability.get("PkgID")
             )
@@ -831,8 +861,19 @@ def _findings(
             source_version=row.source[1] if row.source else None,
             direct_parents=row.parents,
             dependents=row.dependents,
+            locations=(row.location,) if row.location else (),
         )
         kept = findings.setdefault(finding.natural_key, finding)
+        if not set(finding.locations) <= set(kept.locations):
+            # The same package in two targets: keep where both were found.
+            kept = findings[finding.natural_key] = dataclasses.replace(
+                kept,
+                locations=tuple(
+                    sorted({*kept.locations, *finding.locations})[
+                        : records.MAX_LOCATIONS
+                    ]
+                ),
+            )
         if kept.dependents != finding.dependents:
             # The same package in two targets: keep the dependents of both.
             kept = findings[finding.natural_key] = dataclasses.replace(

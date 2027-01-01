@@ -118,7 +118,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "ACT_NOW",
@@ -202,7 +203,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "ACT_SOON",
@@ -286,7 +288,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "ACT_SOON",
@@ -370,7 +373,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "UNSCORED",
@@ -454,7 +458,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "UNSCORED",
@@ -538,7 +543,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     },
     {
       "tier": "TRACK",
@@ -622,7 +628,8 @@
       "dependency": null,
       "dev_only": null,
       "dev_parents": [],
-      "likely_not_affected": null
+      "likely_not_affected": null,
+      "locations": []
     }
   ],
   "credits": [

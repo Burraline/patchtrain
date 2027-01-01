@@ -72,6 +72,7 @@ def test_a_new_database_is_one_schema_file_with_its_marker(tmp_path):
         (4, "run assets"),
         (5, "owner source"),
         (6, "feed attempts"),
+        (7, "package locations"),
     ]
     assert marker == [(2,)]
     # 31, schema_migrations and the marker.

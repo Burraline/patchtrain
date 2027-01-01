@@ -15,6 +15,7 @@ from patchtrain.domain import records
 from patchtrain.domain import trace
 from patchtrain.store import bulk
 from patchtrain.store import links
+from patchtrain.store import locations
 from patchtrain.store import timeutil
 
 
@@ -495,7 +496,7 @@ def _stored_rows(
         " d.package_target_reason, f.direct_parents, f.package_ecosystem,"
         " d.upgrade_path, d.parent_bumps, d.target_evidence,"
         " f.dependency, f.dev_only, f.dev_parents, d.remediation_domain,"
-        " d.domain_evidence, d.owner_source"
+        " d.domain_evidence, d.owner_source, f.locations"
         " FROM decisions d JOIN findings f ON f.finding_id = d.finding_id"
         " WHERE d.run_id = ?",
         [run_id],
@@ -547,6 +548,7 @@ def _stored_rows(
             domain_evidence=row[34] or "",
             owner_source=enums.OwnerSource(row[35]) if row[35] else None,
             first_seen_at=seen.get(str(row[0])),
+            locations=locations.from_json(row[36]),
             asset_name=names.get(row[7], ""),
             runs_on_hosts=hosts.get(row[7], 0),
             built_into_images=built_into.get(row[7], 0),

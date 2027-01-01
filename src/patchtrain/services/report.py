@@ -693,6 +693,18 @@ def _warnings(data: ReportData) -> list[output.Notice]:
     return []
 
 
+def _path_json(path: Sequence[records.PathStep]) -> list[dict[str, str]]:
+    """A finding's upgrade path as `report/1` gives it (V4-D6)."""
+    return [
+        {
+            "line": step.line,
+            "newest": step.newest,
+            "still_vulnerable": step.still_vulnerable,
+        }
+        for step in path
+    ]
+
+
 def _json(
     data: ReportData,
     rows: list[records.ReportRow],
@@ -763,19 +775,15 @@ def _json(
                 "parent_bumps": [
                     upgrade_plan.bump_json(bump) for bump in row.parent_bumps
                 ],
-                "upgrade_path": [
-                    {
-                        "line": step.line,
-                        "newest": step.newest,
-                        "still_vulnerable": step.still_vulnerable,
-                    }
-                    for step in row.upgrade_path
-                ],
+                "upgrade_path": _path_json(row.upgrade_path),
                 "direct_parents": list(row.direct_parents),
                 "dependency": row.dependency,
                 "dev_only": row.dev_only,
                 "dev_parents": list(row.dev_parents),
                 "likely_not_affected": likely_not_affected(row),
+                "locations": list(
+                    map(upgrade_plan.location_json, row.locations)
+                ),
             }
             for row in rows
         ],
