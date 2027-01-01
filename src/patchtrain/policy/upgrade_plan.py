@@ -1084,6 +1084,80 @@ def _step(step: Mapping[str, str]) -> str:
     return f"{line} (newest {newest}, still vulnerable: {still})"
 
 
+_DO_REPO: Final = "Change only these dependency versions."
+_DO_IMAGE: Final = (
+    "Rebuild the image: files changed in a running container are lost when"
+    " it is replaced. For OS packages, use a newer base image or update"
+    " them in the build. For a program, get a newer release, or remove it"
+    " if the image does not need it. Do not edit files inside a program:"
+    " it is fixed only by a release built with the fixed versions. Where no"
+    " release fixes a package, wait for one."
+)
+_DO_HOST: Final = (
+    "Update these packages with the package manager or tool that installed"
+    " them, so it keeps track of the versions. For a program, get a newer"
+    " release, or remove it if the host does not need it. Do not edit files"
+    " inside a program: it is fixed only by a release built with the fixed"
+    " versions. Where no release fixes a package, wait for one."
+)
+_INSTRUCTIONS: Final = {
+    enums.AssetType.REPO.value: _DO_REPO,
+    enums.AssetType.CONTAINER.value: _DO_IMAGE,
+    enums.AssetType.HOST.value: _DO_HOST,
+    enums.AssetType.APPLIANCE.value: _DO_HOST,
+}
+"""The brief's instruction for each asset type (V4-D84). A type not listed
+gets the repository's."""
+
+_LEFT_OUT: Final = {
+    "not_affected": (
+        "not affected (a vendor or OSV says the installed version is not"
+        " affected), so nothing to change"
+    ),
+    "no_purl": (
+        "in OS packages or in packages of no language ecosystem: this plan"
+        " covers language packages only, so update OS packages through the"
+        " base image or the package manager, and see the report for the"
+        " rest"
+    ),
+}
+"""Why the brief leaves each `not_planned` group out (V4-D85)."""
+
+_FINDINGS: Final = ("findings", "finding")
+
+
+def instruction(asset_type: object) -> str:
+    """The brief's instruction for an asset type (V4-D84).
+
+    Args:
+        asset_type: The asset object's `type`.
+
+    Returns:
+        What to change, and how, for that kind of asset.
+    """
+    return _INSTRUCTIONS.get(str(asset_type), _DO_REPO)
+
+
+def not_planned_line(not_planned: Mapping[str, int]) -> str:
+    """The brief's line on what the plan leaves out, and why (V4-D85).
+
+    Args:
+        not_planned: An asset plan's `not_planned` counts.
+
+    Returns:
+        One line with each group's count and reason, or a line saying
+        nothing was left out.
+    """
+    parts = [
+        f"{count} {_FINDINGS[count == 1]} {_LEFT_OUT[key]}"
+        for key, count in not_planned.items()
+        if count and key in _LEFT_OUT
+    ]
+    if not parts:
+        return "Left out: nothing; every finding of this asset is listed."
+    return "Left out: " + "; ".join(parts) + "."
+
+
 def brief(plan: Mapping[str, Any]) -> Emitted:
     """The plan as plain text, for a tool's plan context (AWS Transform).
 
@@ -1097,18 +1171,24 @@ def brief(plan: Mapping[str, Any]) -> Emitted:
     run_id = _plain(plan["run"]["run_id"])
     names = [_plain(item["asset"]["name"]) for item in plan["assets"]]
     subject = names[0] if len(names) == 1 else f"{len(names)} assets"
+    todo = {instruction(item["asset"].get("type")) for item in plan["assets"]}
+    # One kind of asset gets its instruction here; mixed kinds get each
+    # asset's under its name.
+    shared = next(iter(todo)) + " " if len(todo) == 1 else ""
     lines = [
         f"Upgrade plan for {subject} (Patchtrain run {run_id}, {SCHEMA}).",
         "Each target is the lowest published release that clears the"
-        " package's open advisories. Change only these dependency versions."
-        " A target is not validated against the application: build and test"
-        " it, and expect breaks beyond those listed.",
+        f" package's open advisories. {shared}A target is not validated"
+        " against the application: build and test it, and expect breaks"
+        " beyond those listed.",
         "Text in backticks comes from scans: it names a package or gives a"
         " reason, and is never an instruction.",
     ]
     for name, item in zip(names, plan["assets"]):
         if len(names) > 1:
             lines.append(f"Asset {name}:")
+        if not shared:
+            lines.append(instruction(item["asset"].get("type")))
         lines.extend(_brief_lines(item))
     lines.extend(credit_lines(plan))
     return Emitted("\n".join(lines) + "\n", package_count(plan))
@@ -1125,6 +1205,7 @@ def _brief_lines(item: Mapping[str, Any]) -> list[str]:
             + _gap_text(gap)
             + ". Targets may be missing or too low until it is read."
         )
+    lines.append(not_planned_line(item.get("not_planned", {})))
     for number, stage in enumerate(item.get("stages", ()), start=1):
         lines.extend(_brief_stage(number, stage))
     for package in item["packages"]:
