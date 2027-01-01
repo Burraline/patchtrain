@@ -537,6 +537,10 @@ class LifecycleReason(str, enum.Enum):
         "OSV lists no fixed version above the installed version (an advisory"
         " with only a last affected version: later versions are not affected)"
     )
+    OSV_NO_FIX_LISTED = (
+        "OSV lists the installed version as affected by name and gives no"
+        " fixed version: no fixed version is known"
+    )
     OSV_NO_FIX_KNOWN_END = (
         "OSV lists no fixed version above the installed version; later"
         " versions are likely not affected, according to GitHub's last known"

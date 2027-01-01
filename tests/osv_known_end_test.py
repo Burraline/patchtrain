@@ -410,3 +410,19 @@ def test_the_report_marks_only_a_likely_not_affected_finding(
     row = _report_row(state, rationale)
 
     assert report_service.likely_not_affected(row) == expected
+
+
+def test_a_version_listed_by_name_with_no_fix_is_not_called_the_last():
+    document = _document([{"introduced": "9.0.0"}], known=None)
+    document["affected"][0]["versions"] = ["v1.2.0"]
+
+    result = _classify("v1.2.0", document=document)
+
+    assert (result.state, result.reason) == (
+        _S.UPSTREAM_UNPATCHED,
+        _R.OSV_NO_FIX_LISTED,
+    )
+    assert result.reason.value == (
+        "OSV lists the installed version as affected by name and gives no"
+        " fixed version: no fixed version is known"
+    )

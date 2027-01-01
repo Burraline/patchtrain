@@ -263,6 +263,9 @@ class Outcome(enum.Enum):
 KNOWN_END_TEXT: Final = "last known affected"
 """How the evidence names a range's known end (V4-D80)."""
 
+LISTED_TEXT: Final = "listed as affected"
+"""How the evidence names a version an advisory lists by name."""
+
 _PAST_END = re.compile(
     r"(?P<ids>[\w.:-]+(?:, [\w.:-]+)*)"
     r" \((?:range of (?P<holder>[\w.:-]+)|range): [^()]*?,"
@@ -985,7 +988,7 @@ def _affected(
             or (_readable(listed, compare) and compare(listed, version) == 0)
             for listed in advisory.versions
         ):
-            return advisory, "listed as affected"
+            return advisory, LISTED_TEXT
     return None
 
 

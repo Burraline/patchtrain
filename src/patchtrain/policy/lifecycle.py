@@ -1834,6 +1834,9 @@ def _classify_osv(facts: Facts, data: Osv) -> Result:
     elif reason == _R.OSV_NO_FIX and osv.KNOWN_END_TEXT in found.evidence:
         # The range ends only at GitHub's estimate (V4-D80).
         reason = _R.OSV_NO_FIX_KNOWN_END
+    elif reason == _R.OSV_NO_FIX and osv.LISTED_TEXT in found.evidence:
+        # Listed by name: nothing says later versions are not affected.
+        reason = _R.OSV_NO_FIX_LISTED
     evidence = found.evidence
     if matched_by is not None:
         evidence += f", {advisory_id} matched by package and {matched_by}"
