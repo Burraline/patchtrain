@@ -2293,7 +2293,7 @@ def _evaluate_and_report(
     counts = report_service.tier_counts(result.rows)
     summary = ", ".join(f"{t.value} {n}" for t, n in counts.items())
     if not result.rows:
-        summary = "Every stored finding is fixed; the run holds no decisions."
+        summary = "No open finding is stored; the run holds no decisions."
     typer.echo(
         f"Run {result.run.run_id}: {len(result.rows)} findings. {summary}"
     )

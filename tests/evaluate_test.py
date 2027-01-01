@@ -390,7 +390,7 @@ def test_nothing_ingested_says_to_ingest(env):
     feed_service.sync_feeds(con, directory, now=_T0, fetcher=_Fetcher())
     with pytest.raises(
         evaluate_service.NothingToEvaluateError,
-        match="^no findings stored; ingest a scan first$",
+        match="^no scan stored; ingest a scan first$",
     ):
         evaluate_service.evaluate(con, directory, now=_NOW)
 

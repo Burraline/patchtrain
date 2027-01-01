@@ -93,8 +93,8 @@ A warning's meaning starts with "Warning:". A later version may add codes, so a 
 | `INTERNAL_ERROR` | An unexpected failure; the traceback is on standard error. It is printed as `error/1`, with exit code 1. |
 | `LOCKFILE_NOT_GIVEN` | Plan hint: the asset has no dependency graph; ingest a lockfile or CycloneDX SBOM (--lockfile), then evaluate again. |
 | `MODULE_LOCKFILES_NOT_GIVEN` | Plan hint: a release train is split and only the scan's graph is stored; ingest one lockfile or SBOM per module (--lockfile), then evaluate again. |
-| `NOTHING_TO_PLAN` | The run has no finding to plan. |
-| `NO_FINDINGS` | No finding has been stored; ingest a scan first. |
+| `NOTHING_TO_PLAN` | No longer given: since 1.1.0 a run with no finding gives a plan with no assets. A --asset with no finding in the run gives ASSET_NOT_IN_RUN. |
+| `NO_FINDINGS` | No scan has been stored; ingest a scan first. |
 | `NO_FLEET_RULES` | Warning: the run used no fleet rules, so every asset's exposure, environment and owner is unknown. |
 | `NO_RUN` | No evaluation run has been stored; run evaluate first. |
 | `OPTION_NOT_APPLICABLE` | An option given does not apply to the file or scan read. |

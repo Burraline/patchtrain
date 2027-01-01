@@ -65,8 +65,12 @@ CODES: Final[dict[str, str]] = {
         " stored; ingest one lockfile or SBOM per module (--lockfile), then"
         " evaluate again."
     ),
-    "NOTHING_TO_PLAN": "The run has no finding to plan.",
-    "NO_FINDINGS": "No finding has been stored; ingest a scan first.",
+    "NOTHING_TO_PLAN": (
+        "No longer given: since 1.1.0 a run with no finding gives a plan"
+        " with no assets. A --asset with no finding in the run gives"
+        " ASSET_NOT_IN_RUN."
+    ),
+    "NO_FINDINGS": "No scan has been stored; ingest a scan first.",
     "NO_FLEET_RULES": "Warning: the run used no fleet rules, so every "
     "asset's exposure, environment and owner is unknown.",
     "NO_RUN": "No evaluation run has been stored; run evaluate first.",
