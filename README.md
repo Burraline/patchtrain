@@ -31,10 +31,10 @@ scanner output ──> ingest ──> evaluate ──> report / actions / export
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). It installs Python 3.14 and the locked dependencies. This clones the latest release, 1.0.0; `main` is where development happens, so it is usually ahead of the latest release and calls itself a development version (such as `1.1.0.dev0`).
+You need [uv](https://docs.astral.sh/uv/). It installs Python 3.14 and the locked dependencies. This clones the latest release, 1.0.1; `main` is where development happens, so it is usually ahead of the latest release and calls itself a development version (such as `1.1.0.dev0`).
 
 ```
-git clone --branch v1.0.0 https://github.com/Burraline/patchtrain.git
+git clone --branch v1.0.1 https://github.com/Burraline/patchtrain.git
 cd patchtrain
 uv sync --all-extras
 
@@ -65,14 +65,14 @@ The same CVE lands in different tiers on different hosts because the context dif
 
 ## Install as a command
 
-To use `patchtrain` without a clone, install a release as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it. The [latest release](https://github.com/Burraline/patchtrain/releases/latest) is 1.0.0, and every release is on the [Releases page](https://github.com/Burraline/patchtrain/releases). This installs 1.0.0's wheel:
+To use `patchtrain` without a clone, install a release as a tool. You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.14 when the machine lacks it. The [latest release](https://github.com/Burraline/patchtrain/releases/latest) is 1.0.1, and every release is on the [Releases page](https://github.com/Burraline/patchtrain/releases). This installs 1.0.1's wheel:
 
 ```
-uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.0/patchtrain-1.0.0-py3-none-any.whl
+uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.1/patchtrain-1.0.1-py3-none-any.whl
 patchtrain version
 ```
 
-That puts `patchtrain` on your `PATH`, and `uv tool uninstall patchtrain` removes it. `uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain@v1.0.0` installs the same release from its tag. To move to a later release, run the same command with its version and `--force`. `pipx install --python python3.14` takes the same wheel URL.
+That puts `patchtrain` on your `PATH`, and `uv tool uninstall patchtrain` removes it. `uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain@v1.0.1` installs the same release from its tag. To move to a later release, run the same command with its version and `--force`. `pipx install --python python3.14` takes the same wheel URL.
 
 **Patchtrain is not on PyPI.** A package named `patchtrain` there is not this project, so never install it by name (`pip install patchtrain`, `pipx install patchtrain` or `uv tool install patchtrain`). Each release has a `SHA256SUMS` file and a provenance attestation: `gh attestation verify patchtrain-<version>-py3-none-any.whl --repo Burraline/patchtrain` checks a downloaded wheel. The release process is in [docs/releasing.md](docs/releasing.md).
 
@@ -94,7 +94,7 @@ The database is the file named by `PATCHTRAIN_DB` or `--db`, wherever you run th
 
 ## Status
 
-Patchtrain is a command-line tool, and every command above is built. The latest release is 1.0.0 ([changelog](CHANGELOG.md)). `main` is ahead of it and is not a release. What is built and what is not is in [design section 9](docs/design.md#9-scope). A web UI and server are a separate project, `patchtrain-server`, which is not public yet (decision 0026). Work is tracked in this repository's GitHub Issues.
+Patchtrain is a command-line tool, and every command above is built. The latest release is 1.0.1 ([changelog](CHANGELOG.md)). `main` is ahead of it and is not a release. What is built and what is not is in [design section 9](docs/design.md#9-scope). A web UI and server are a separate project, `patchtrain-server`, which is not public yet (decision 0026). Work is tracked in this repository's GitHub Issues.
 
 ## Develop
 

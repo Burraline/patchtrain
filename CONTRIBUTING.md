@@ -73,7 +73,11 @@ no database. Parser tests use committed, synthetic fixtures.
 7. **Change note.** If the change alters what a user sees, add
    `changes.d/<topic>.md` (see its README) instead of editing
    `CHANGELOG.md`, so parallel pull requests do not conflict.
-8. **Merge** with a squash, and delete the branch.
+8. **Merge** with a squash, and delete the branch. The squash keeps the
+   pull request number in the subject (`(#271)`), which the "Next release"
+   issue links to. That issue lists every merge since the latest release and
+   updates itself. `main` is ahead of the latest release and carries a
+   development version; releasing is in `docs/releasing.md`.
 
 ## Specs, design and decisions
 

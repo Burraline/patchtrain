@@ -1,0 +1,57 @@
+# Keeps one open issue, "Next release", listing what has merged into main
+# since the latest final release tag (docs/releasing.md). It replaces a
+# running draft release, which, if published by mistake, would create its
+# tag with no files and lock that version number for good.
+#
+# The token can read the code and write issues, and nothing else: this
+# workflow cannot tag, release, upload or push. tools/next_release.py
+# reads only the local git history. Commit subjects reach the issue
+# through a file, never through an expression in a `run` step.
+#
+# Actions are pinned to full commit SHAs (the tag is in the comment), as in
+# ci.yml; Dependabot keeps them current.
+name: next-release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Only the newest list matters, so a newer push cancels an older run.
+concurrency:
+  group: next-release
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Write the list
+        env:
+          REPO: ${{ github.repository }}
+        run: python -I tools/next_release.py --repo "$REPO" > "$RUNNER_TEMP/next-release.md"
+      - name: Update the issue, or open it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh issue list --state open --author "app/github-actions" \
+            --search 'in:title "Next release"' --json number,title \
+            --jq '[.[] | select(.title == "Next release")][0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/next-release.md"
+          else
+            gh issue create --title "Next release" --body-file "$RUNNER_TEMP/next-release.md"
+          fi

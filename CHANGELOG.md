@@ -2,6 +2,10 @@
 
 All notable changes to Patchtrain are recorded here. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each entry is written from the change notes merged since the last release (release process: `docs/releasing.md`).
 
+## [1.1.0] - unreleased
+
+The changes merged since 1.0.1 are in `changes.d` until the release, and the "Next release" issue lists them. `main` carries the development version `1.1.0.dev0` (`docs/releasing.md`).
+
 ## [1.0.1] - 2026-12-31
 
 A patch release: `sync-feeds` no longer downloads a large OSV file again from the start after an interruption. Nothing else changes, and there is nothing to do but install it.
