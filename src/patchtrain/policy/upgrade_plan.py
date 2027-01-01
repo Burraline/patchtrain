@@ -440,6 +440,12 @@ def _package(
         "modules": list(
             modules.get((first.package_key, first.installed_version or ""), ())
         ),
+        "locations": [
+            location_json(item)
+            for item in sorted({i for row in ordered for i in row.locations})[
+                : records.MAX_LOCATIONS
+            ]
+        ],
         "checks": _checks(first, ordered),
         "set_by": _set_by(first),
         "path": [
@@ -470,6 +476,23 @@ def _package(
             {parent for row in ordered for parent in row.direct_parents}
         ),
         "parent_bumps": [bump_json(bump) for bump in first.parent_bumps],
+    }
+
+
+def location_json(location: records.PackageLocation) -> dict[str, str]:
+    """A package location as `report/1` and `upgrade-plan/3` give it.
+
+    Args:
+        location: Where the scanner found the package (V4-D81).
+
+    Returns:
+        `target`, `path` and `type` (the scanner's type of what it read,
+        such as `gobinary`); `path` and `type` are empty when not given.
+    """
+    return {
+        "target": location.target,
+        "path": location.path,
+        "type": location.kind,
     }
 
 
@@ -1286,6 +1309,15 @@ def _brief_package(item: Mapping[str, Any]) -> str:
         text = f"{head}, no target: `{reason}`. Open: {advisories}."
     if item.get("modules"):
         text += " Modules: " + ", ".join(map(_plain, item["modules"])) + "."
+    if item.get("locations"):
+        text += (
+            " In "
+            + ", ".join(
+                "`" + _plain(place["path"] or place["target"]) + "`"
+                for place in item["locations"]
+            )
+            + "."
+        )
     if item.get("path"):
         steps = ", ".join(_step(step) for step in item["path"])
         text += f" Lines crossed: {steps}."

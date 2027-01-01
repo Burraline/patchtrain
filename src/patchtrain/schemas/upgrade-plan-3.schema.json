@@ -106,6 +106,30 @@
           },
           "description": "The modules (the folders of the --lockfile documents) that list this package at this version, or empty (V4-D51)."
         },
+        "locations": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "target",
+              "path",
+              "type"
+            ],
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Where the scanner found the package (V4-D81): Trivy's result Target, the package's own PkgPath, and the result's Type (such as gobinary); path and type are empty when not given. Empty for a scanner that does not say, or a finding stored before it was recorded."
+        },
         "ceiling": {
           "type": [
             "string",

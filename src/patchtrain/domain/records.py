@@ -219,6 +219,9 @@ class FindingRecord:
             dependencies or peers, as the scanner names them (such as
             `vite-plugin-svelte@2.4.0`), sorted and capped; empty without a
             dependency graph. Not part of the natural key.
+        locations: Where the scanner found the package (V4-D81), sorted,
+            at most `MAX_LOCATIONS`; empty when the report does not say.
+            Not part of the natural key.
     """
 
     asset_id: str
@@ -243,6 +246,7 @@ class FindingRecord:
     parent_fixed_ver: str | None = None
     direct_parents: tuple[str, ...] = ()
     dependents: tuple[str, ...] = ()
+    locations: tuple[PackageLocation, ...] = ()
 
     def __post_init__(self) -> None:
         _require_text("asset_id", self.asset_id)
@@ -683,6 +687,31 @@ class ExceptionRecord:
     revoked_at: datetime.datetime | None = None
 
 
+MAX_LOCATIONS: Final = 8
+"""The most places kept for one finding (V4-D81)."""
+
+
+@dataclasses.dataclass(frozen=True, order=True)
+class PackageLocation:
+    """Where a scanner found a package (V4-D81).
+
+    Attributes:
+        target: What the scanner read, as its report names it: Trivy's
+            result `Target`, such as `usr/local/bin/trivy` for a program
+            or `Python` for the packages of a language.
+        path: The package's own file or folder, Trivy's `PkgPath`, such
+            as `usr/lib/python3/site-packages/pip/_vendor/setuptools`;
+            empty when the report gives none.
+        kind: What the scanner read there, Trivy's result `Type`, such as
+            `gobinary` for a compiled Go program or `python-pkg`; empty
+            when not given.
+    """
+
+    target: str
+    path: str = ""
+    kind: str = ""
+
+
 @dataclasses.dataclass(frozen=True)
 class PathStep:
     """One release line a package target crosses (V4-D6).
@@ -945,6 +974,8 @@ class ReportRow:
             decision stored before it was recorded.
         first_seen_at: When a stored scan first reported the finding
             open (OS-D16), or None when no scan did.
+        locations: Where the scanner found the package (V4-D81), or
+            empty.
     """
 
     finding_id: uuid.UUID
@@ -996,6 +1027,7 @@ class ReportRow:
     domain_evidence: str = ""
     owner_source: enums.OwnerSource | None = None
     first_seen_at: datetime.datetime | None = None
+    locations: tuple[PackageLocation, ...] = ()
 
 
 @dataclasses.dataclass(frozen=True)

@@ -776,6 +776,9 @@ def _json(
                 "dev_only": row.dev_only,
                 "dev_parents": list(row.dev_parents),
                 "likely_not_affected": likely_not_affected(row),
+                "locations": [
+                    upgrade_plan.location_json(item) for item in row.locations
+                ],
             }
             for row in rows
         ],

@@ -18,6 +18,7 @@ from patchtrain.store import bulk
 from patchtrain.store import clock_links
 from patchtrain.store import filtered
 from patchtrain.store import links
+from patchtrain.store import locations
 from patchtrain.store import merges
 from patchtrain.store import slot_links
 from patchtrain.store import source_facts
@@ -387,7 +388,8 @@ def _upsert_findings(
         " package_key, package_name, arch, package_slot, installed_version,"
         " scanner_fixed_ver, is_running_kernel, cvss_score, raw_plugin_id,"
         " title, package_ecosystem, source_component, source_version,"
-        " parent_component, parent_fixed_ver, direct_parents, dependents)"
+        " parent_component, parent_fixed_ver, direct_parents, dependents,"
+        " locations)"
         " VALUES",
         [
             [
@@ -412,6 +414,7 @@ def _upsert_findings(
                 f.parent_fixed_ver,
                 " ".join(f.direct_parents) or None,
                 " ".join(f.dependents) or None,
+                locations.to_json(f.locations),
             ]
             for fid, f in keyed
         ],
@@ -433,7 +436,9 @@ def _upsert_findings(
         # And for the direct parents (V4-D24).
         " direct_parents = excluded.direct_parents,"
         # And for the npm dependents.
-        " dependents = excluded.dependents",
+        " dependents = excluded.dependents,"
+        # And for where the package was found (V4-D81).
+        " locations = excluded.locations",
     )
 
 
@@ -1079,7 +1084,7 @@ SELECT f.finding_id, n.scan_id, f.asset_id, f.advisory_id, f.cve_id,
        f.parent_component, f.parent_fixed_ver,
        (SELECT max(x.observed_at) FROM finding_history x
         WHERE x.finding_id = f.finding_id AND x.status = ?) AS reopened_at,
-       f.dependents, f.direct_parents
+       f.dependents, f.direct_parents, f.locations
 FROM findings f
 JOIN last_row h ON h.finding_id = f.finding_id
 JOIN newest n ON n.asset_id = f.asset_id AND n.scan_id = h.scan_id
@@ -1154,6 +1159,7 @@ def latest_findings(
                 parent_fixed_ver=row[19],
                 dependents=tuple((row[21] or "").split()),
                 direct_parents=tuple((row[22] or "").split()),
+                locations=locations.from_json(row[23]),
             ),
             reopened_at=timeutil.from_db(row[20]) if row[20] else None,
         )
