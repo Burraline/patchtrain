@@ -125,10 +125,8 @@ def build(
         The `upgrade-plan/3` document, its assets in ID order.
 
     Raises:
-        UserError: No run is stored, or a given
-            asset has no finding in the run or its name fits several. A
-            run with no findings and no asset given gives a plan with no
-            assets.
+        UserError: No run is stored, the run has no findings, or a given
+            asset has no finding in the run or its name fits several.
     """
     run = runs.latest_run(con)
     if run is None:
@@ -140,6 +138,11 @@ def build(
         chosen = {_one_asset(rows, asset, run.run_id) for asset in assets}
     else:
         chosen = {row.asset_id for row in rows}
+        if not chosen:
+            raise errors.UserError(
+                f"run {run.run_id} has no findings to plan",
+                code="NOTHING_TO_PLAN",
+            )
     by_asset: dict[str, list[records.ReportRow]] = {a: [] for a in chosen}
     for row in rows:
         if row.asset_id in by_asset:
