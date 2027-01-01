@@ -102,6 +102,18 @@ def likely_not_affected(row: records.ReportRow) -> dict[str, str] | None:
 
 
 _FIX_NOTE = re.compile(r" \(fix ([^()\s]{1,128})\)")
+_LANGUAGE_ECOSYSTEMS: Final = frozenset(
+    {
+        enums.PackageEcosystem.PYPI,
+        enums.PackageEcosystem.NPM,
+        enums.PackageEcosystem.MAVEN,
+        enums.PackageEcosystem.GO,
+        enums.PackageEcosystem.CARGO,
+        enums.PackageEcosystem.RUBYGEMS,
+    }
+)
+"""Application packages, whose target is `package_target`, not
+`fixed_version`."""
 _REASONS_LONGEST_FIRST: Final = sorted(
     (reason.value for reason in enums.LifecycleReason), key=len, reverse=True
 )
@@ -112,14 +124,18 @@ def fixed_version(row: records.ReportRow) -> str | None:
 
     The lifecycle result stores it as ` (fix X)` right after its reason,
     such as a Red Hat or Debian fix; it is read from that note, so a run
-    stored before the field existed has it too.
+    stored before the field existed has it too. For `UBUNTU_FIX_IN_PRO`
+    it is a version only Ubuntu Pro publishes.
 
     Args:
         row: A report row.
 
     Returns:
-        The fixed version, such as `0:1.2.3-4.el9`, or None.
+        The fixed version, such as `0:1.2.3-4.el9`, or None, always for
+        an application package (its target is `package_target`).
     """
+    if row.package_ecosystem in _LANGUAGE_ECOSYSTEMS:
+        return None
     reason = lifecycle_reason(row)
     for known in _REASONS_LONGEST_FIRST:
         if reason.startswith(known):
