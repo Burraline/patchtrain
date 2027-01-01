@@ -139,7 +139,8 @@
               "kind",
               "owner",
               "language",
-              "type"
+              "type",
+              "path"
             ],
             "properties": {
               "kind": {
@@ -159,6 +160,10 @@
               "type": {
                 "type": "string",
                 "description": "The scanner's type of the program, such as gobinary; empty for a bundled package."
+              },
+              "path": {
+                "type": "string",
+                "description": "Where the owner is: the program's path, or the bundling package's folder (such as usr/lib/python3/site-packages/pip). Two copies in different folders are two owners."
               }
             }
           }
@@ -413,6 +418,7 @@
               "kind",
               "owner",
               "type",
+              "path",
               "packages",
               "step",
               "why"
@@ -429,6 +435,10 @@
               },
               "type": {
                 "type": "string"
+              },
+              "path": {
+                "type": "string",
+                "description": "As the owners entry's path."
               },
               "packages": {
                 "type": "array",

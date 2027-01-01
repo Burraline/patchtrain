@@ -28,7 +28,9 @@ _RUN = records.EvaluationRun(
 )
 _PIP = "usr/lib/python3/site-packages/pip/_vendor/setuptools-70.3.0.dist-info"
 _NPM = "usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json"
-_SCOPED = "app/node_modules/@scope/tool/node_modules/qs/package.json"
+_PIP_DIR = "usr/lib/python3/site-packages/pip"
+_SCOPED = "usr/lib/node_modules/@scope/tool/node_modules/qs/package.json"
+_APP_NESTED = "app/node_modules/make-dir/node_modules/semver/package.json"
 
 
 @pytest.mark.parametrize(
@@ -36,19 +38,49 @@ _SCOPED = "app/node_modules/@scope/tool/node_modules/qs/package.json"
     [
         (
             _L("usr/local/bin/tool", "", "gobinary"),
-            _O("program", "usr/local/bin/tool", "Go", "gobinary"),
+            _O(
+                "program",
+                "usr/local/bin/tool",
+                "Go",
+                "gobinary",
+                "usr/local/bin/tool",
+            ),
         ),
         (
             _L("usr/local/bin/rg", "", "rustbinary"),
-            _O("program", "usr/local/bin/rg", "Rust", "rustbinary"),
+            _O(
+                "program",
+                "usr/local/bin/rg",
+                "Rust",
+                "rustbinary",
+                "usr/local/bin/rg",
+            ),
         ),
-        (_L("Python", _PIP, "python-pkg"), _O("bundled", "pip")),
-        (_L("Node.js", _NPM, "node-pkg"), _O("bundled", "npm")),
-        (_L("Node.js", _SCOPED, "node-pkg"), _O("bundled", "@scope/tool")),
         (
-            _L("Node.js", "a/node_modules/x/node_modules/y/node_modules/z", ""),
-            _O("bundled", "x"),
+            _L("Python", _PIP, "python-pkg"),
+            _O("bundled", "pip", path=_PIP_DIR),
         ),
+        (
+            _L("Node.js", _NPM, "node-pkg"),
+            _O("bundled", "npm", path="usr/local/lib/node_modules/npm"),
+        ),
+        (
+            _L("Node.js", _SCOPED, "node-pkg"),
+            _O(
+                "bundled",
+                "@scope/tool",
+                path="usr/lib/node_modules/@scope/tool",
+            ),
+        ),
+        (
+            _L(
+                "Node.js",
+                "lib/node_modules/x/node_modules/y/node_modules/z",
+                "",
+            ),
+            _O("bundled", "x", path="lib/node_modules/x"),
+        ),
+        (_L("Node.js", _APP_NESTED, "node-pkg"), None),
         (_L("Python", "usr/lib/python3/site-packages/requests", ""), None),
         (_L("app/go.mod", "", "gomod"), None),
         (_L("Node.js", "app/node_modules/qs/package.json", "node-pkg"), None),
@@ -60,6 +92,7 @@ _SCOPED = "app/node_modules/@scope/tool/node_modules/qs/package.json"
         "npm's copy",
         "scoped owner",
         "outermost owner",
+        "nested in an app",
         "own package",
         "go module file",
         "top-level npm package",
@@ -74,8 +107,57 @@ def test_a_package_also_found_on_its_own_is_still_changed_alone():
         [_L("Python", _PIP), _L("Python", "site-packages/setuptools")]
     )
 
-    assert owners == [_O("bundled", "pip")]
+    assert owners == [_O("bundled", "pip", path=_PIP_DIR)]
     assert alone is True
+
+
+def test_two_copies_of_one_owner_in_different_folders_stay_apart():
+    venv = "opt/venv/lib/python3.12/site-packages/pip/_vendor/setuptools"
+    rows = [
+        _row(
+            "setuptools",
+            _E.PYPI,
+            (
+                _L("Python", _PIP, "python-pkg"),
+                _L("Python", venv, "python-pkg"),
+            ),
+            "78.1.1",
+            "70.3.0",
+            "CVE-2099-4",
+        )
+    ]
+
+    steps = _plan(rows)["assets"][0]["owner_steps"]
+
+    assert [(s["owner"], s["path"]) for s in steps] == [
+        ("pip", "opt/venv/lib/python3.12/site-packages/pip"),
+        ("pip", _PIP_DIR),
+    ]
+    assert steps[1]["step"] == (
+        f"Upgrade `pip` at `{_PIP_DIR}` to a release that bundles"
+        " `setuptools` 78.1.1 or later. Which release of `pip` does is not"
+        " known to Patchtrain, so none is named."
+    )
+
+
+def test_a_package_nested_in_an_apps_node_modules_keeps_its_own_target():
+    rows = [
+        _row(
+            "semver",
+            _E.NPM,
+            (_L("Node.js", _APP_NESTED, "node-pkg"),),
+            "5.7.3",
+            "5.7.1",
+            "CVE-2099-6",
+        )
+    ]
+
+    (asset,) = _plan(rows)["assets"]
+
+    assert asset["owner_steps"] == []
+    assert [
+        (p["name"], p["target"], p["changed_alone"]) for p in asset["packages"]
+    ] == [("semver", "5.7.3", True)]
 
 
 def test_a_package_with_no_known_place_is_changed_alone():
@@ -140,6 +222,7 @@ def test_a_program_gets_one_step_naming_each_version_it_must_hold():
         "kind": "program",
         "owner": "usr/local/bin/tool",
         "type": "gobinary",
+        "path": "usr/local/bin/tool",
         "packages": [
             {
                 "name": "golang.org/x/net",
@@ -169,9 +252,9 @@ def test_a_program_gets_one_step_naming_each_version_it_must_hold():
     }
     assert bundled["owner"] == "pip"
     assert bundled["step"] == (
-        "Upgrade `pip` to a release that bundles `setuptools` 78.1.1 or"
-        " later. Which release of `pip` does is not known to Patchtrain, so"
-        " none is named."
+        f"Upgrade `pip` at `{_PIP_DIR}` to a release that bundles"
+        " `setuptools` 78.1.1 or later. Which release of `pip` does is not"
+        " known to Patchtrain, so none is named."
     )
     assert bundled["why"] == (
         "`pip` carries its own copy of these packages, so upgrading them on"
@@ -191,7 +274,7 @@ def test_the_brief_gives_each_owners_step_and_why_and_no_lockfile():
 
     owned = [line for line in lines if line.startswith("Change through")]
     assert [line.split(":", 1)[0] for line in owned] == [
-        "Change through `pip`",
+        f"Change through `pip` at `{_PIP_DIR}`",
         "Change through `usr/local/bin/tool`",
     ]
     assert owned[0].endswith(
@@ -205,7 +288,7 @@ def test_the_brief_gives_each_owners_step_and_why_and_no_lockfile():
     )
     assert (
         "- `setuptools` (pypi): 70.3.0 -> 78.1.1. Clears CVE-2099-4. Changed"
-        f" only through `pip`. In `{_PIP}`." in lines
+        f" only through `pip` at `{_PIP_DIR}`. In `{_PIP}`." in lines
     )
 
 

@@ -31,11 +31,14 @@ _VENDORED: Final = re.compile(
 `site-packages/pip/_vendor/`."""
 
 _NESTED: Final = re.compile(
-    r"(?:^|/)node_modules/((?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+)"
+    r"(?:^|/)lib/node_modules/((?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+)"
     r"/node_modules/"
 )
-"""An npm package inside another's own `node_modules`, such as npm's
-`cross-spawn` under `node_modules/npm/node_modules/`."""
+"""An npm package inside the own `node_modules` of a package installed
+globally, such as npm's `cross-spawn` under
+`lib/node_modules/npm/node_modules/`. A package nested in an
+application's `node_modules` is not bundled: npm nests it when versions
+conflict, and the application's lockfile or overrides change it."""
 
 
 @dataclasses.dataclass(frozen=True, order=True)
@@ -47,12 +50,17 @@ class Owner:
         name: The program's path, or the bundling package's name.
         language: For a program, `Go` or `Rust`; else empty.
         scanner_type: The scanner's type of what it read (`gobinary`).
+        path: Where the owner is: the program's path, or the bundling
+            package's folder, such as `usr/lib/python3/site-packages/pip`.
+            Two copies of one package in different folders are two
+            owners.
     """
 
     kind: str
     name: str
     language: str = ""
     scanner_type: str = ""
+    path: str = ""
 
 
 def owner_of(location: records.PackageLocation) -> Owner | None:
@@ -71,12 +79,16 @@ def owner_of(location: records.PackageLocation) -> Owner | None:
             location.target,
             _LANGUAGES[location.kind],
             location.kind,
+            location.target,
         )
     for pattern in (_VENDORED, _NESTED):
         found = list(pattern.finditer(location.path))
         if found:
             # The outermost folder owns the copy a person can upgrade.
-            return Owner(BUNDLED, found[0].group(1))
+            first = found[0]
+            return Owner(
+                BUNDLED, first.group(1), path=location.path[: first.end(1)]
+            )
     return None
 
 
@@ -107,6 +119,24 @@ def _needed(
     if _TOOLCHAIN.get(scanner_type) == package["name"]:
         return f"Go {minimum.removeprefix("v")} or later"
     return f"`{text(package["name"])}` {minimum} or later"
+
+
+def named(entry: Mapping[str, Any], text: Callable[[str], str] = str) -> str:
+    """How a step names its owner: a program by its path, a bundling
+    package by its name and folder, so two copies stay apart.
+
+    Args:
+        entry: One `owners` or `owner_steps` entry.
+        text: Applied to the scanned name and path.
+
+    Returns:
+        Such as `` `pip` at `usr/lib/python3/site-packages/pip` ``.
+    """
+    name = f"`{text(entry["owner"])}`"
+    path = entry.get("path", "")
+    if entry["kind"] == PROGRAM or not path:
+        return name
+    return f"{name} at `{text(path)}`"
 
 
 def describe(
@@ -141,7 +171,7 @@ def describe(
             " fixed versions does."
         )
     else:
-        step = f"Upgrade `{owner}` to a release that bundles " + (
+        step = f"Upgrade {named(entry, text)} to a release that bundles " + (
             ", ".join(fixed) if fixed else "fixed versions"
         )
         step += (
@@ -174,7 +204,8 @@ def owner_steps(packages: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
         packages: The asset's package entries, each with `owners`.
 
     Returns:
-        One entry per owner, sorted: `kind`, `owner`, `type`, `packages`
+        One entry per owner, sorted: `kind`, `owner`, `type`, `path`,
+        `packages`
         (each with `name`, `installed_version`, `minimum` and `reason`),
         `step` and `why`. A package with no target is listed with a null
         `minimum` and its target reason, and the step names it with
@@ -184,7 +215,11 @@ def owner_steps(packages: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     for package in packages:
         for item in package.get("owners", ()):
             owner = Owner(
-                item["kind"], item["owner"], item["language"], item["type"]
+                item["kind"],
+                item["owner"],
+                item["language"],
+                item["type"],
+                item.get("path", ""),
             )
             grouped.setdefault(owner, []).append(package)
     return [
@@ -204,6 +239,7 @@ def _owner_step(
         "kind": owner.kind,
         "owner": owner.name,
         "type": owner.scanner_type,
+        "path": owner.path,
         "packages": [
             {
                 "name": p["name"],

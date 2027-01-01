@@ -468,6 +468,7 @@ def _package(
                 "owner": owner.name,
                 "language": owner.language,
                 "type": owner.scanner_type,
+                "path": owner.path,
             }
             for owner in owners
         ],
@@ -1310,7 +1311,8 @@ def _brief_lines(item: Mapping[str, Any]) -> list[str]:
     for owned in item.get("owner_steps", ()):
         step, why = package_owners.describe(owned, _plain)
         lines.append(
-            f"Change through `{_plain(owned["owner"])}`: {step} Why: {why}"
+            f"Change through {package_owners.named(owned, _plain_end)}:"
+            f" {step} Why: {why}"
         )
     if item.get("owner_steps"):
         lines.append(_NO_LOCKFILE)
@@ -1393,7 +1395,9 @@ def _brief_package(item: Mapping[str, Any]) -> str:
     if item.get("modules"):
         text += " Modules: " + ", ".join(map(_plain, item["modules"])) + "."
     if item.get("owners") and not item.get("changed_alone", True):
-        owned = ", ".join(f"`{_plain(o["owner"])}`" for o in item["owners"])
+        owned = ", ".join(
+            package_owners.named(o, _plain_end) for o in item["owners"]
+        )
         text += f" Changed only through {owned}."
     if item.get("locations"):
         text += (
