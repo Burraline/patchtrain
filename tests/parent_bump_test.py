@@ -102,7 +102,7 @@ def test_a_deeper_chain_is_named_not_resolved():
         "4.17.1",
         None,
         "express 4.17.1 brings in qs through other packages; only a chain of"
-        " three is followed (V4-D33)",
+        " three is followed",
     )
 
 

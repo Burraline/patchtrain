@@ -447,6 +447,13 @@
                   }
                 }
               },
+              "fixed_version": {
+                "description": "The vendor's fixed version of a system package when core knows one, such as a Red Hat, Debian, Ubuntu or Alpine fix; null otherwise. A language package's target is package_target. Optional: a report from an older core has no such field.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "locations": {
                 "type": "array",
                 "maxItems": 8,

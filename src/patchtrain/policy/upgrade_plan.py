@@ -84,7 +84,7 @@ _BRIEF_FIELD: Final = 200
 _NO_LOCKFILE: Final = (
     "No lockfile applies to the packages above that are compiled into a"
     " program or bundled in another package: their versions are set by"
-    " whoever builds that program or package (V4-D86)."
+    " whoever builds that program or package."
 )
 _BRIEF_ALTERNATIVE: Final = 700
 """The cap of an alternative in the brief: shipped text that names a move
