@@ -153,13 +153,16 @@ def describe(
             " them on their own does not change that copy."
         )
     if open_:
+        # Each says why it has no target: no release fixes it, or an input
+        # such as the OSV data is missing.
         step += (
-            " No release is known to fix "
-            + ", ".join(
+            " No target for "
+            + "; ".join(
                 f"`{text(p["name"])}` {text(p["installed_version"] or "")}"
+                f" ({text(p["reason"] or "no target")})"
                 for p in open_
             )
-            + ": wait for one."
+            + "."
         )
     return step, why
 
@@ -174,8 +177,8 @@ def owner_steps(packages: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
         One entry per owner, sorted: `kind`, `owner`, `type`, `packages`
         (each with `name`, `installed_version`, `minimum` and `reason`),
         `step` and `why`. A package with no target is listed with a null
-        `minimum` and its target reason, and the step says no release is
-        known to fix it.
+        `minimum` and its target reason, and the step names it with
+        that reason.
     """
     grouped: dict[Owner, list[Mapping[str, Any]]] = {}
     for package in packages:

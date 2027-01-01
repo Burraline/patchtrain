@@ -161,8 +161,8 @@ def test_a_program_gets_one_step_naming_each_version_it_must_hold():
             },
         ],
         "step": "Get a release of `usr/local/bin/tool` built with"
-        " `golang.org/x/net` v0.64.0 or later, Go 1.27.5 or later. No"
-        " release is known to fix `golang.org/x/text` v0.3.0: wait for one.",
+        " `golang.org/x/net` v0.64.0 or later, Go 1.27.5 or later. No target"
+        " for `golang.org/x/text` v0.3.0 (no fixed version is known).",
         "why": "These packages are compiled into `usr/local/bin/tool`, a Go"
         " program, so changing them in the image changes nothing: only a"
         " release built with the fixed versions does.",
