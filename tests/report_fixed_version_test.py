@@ -16,7 +16,7 @@ _S = enums.LifecycleState
 _R = enums.LifecycleReason
 
 
-def _row(rationale):
+def _row(rationale, ecosystem=enums.PackageEcosystem.RPM):
     return records.ReportRow(
         finding_id=uuid.UUID(int=1),
         priority_tier=enums.PriorityTier.ACT_SOON,
@@ -29,11 +29,14 @@ def _row(rationale):
         epss=None,
         cvss=None,
         rationale=rationale,
+        package_ecosystem=ecosystem,
     )
 
 
-def _stored(result):
-    return _row(f"rule 6 -> ACT_SOON; tier ACT_SOON; {result.describe()}")
+def _stored(result, ecosystem=enums.PackageEcosystem.RPM):
+    return _row(
+        f"rule 6 -> ACT_SOON; tier ACT_SOON; {result.describe()}", ecosystem
+    )
 
 
 @pytest.mark.parametrize(
@@ -97,3 +100,44 @@ def test_the_report_gives_the_field_beside_the_reason():
         f"{_R.FIX_AVAILABLE.value} (fix 2.36-9)"
     )
     assert report.fixed_version(row) == "2.36-9"
+
+
+def test_a_fix_only_ubuntu_pro_publishes_is_given():
+    row = _stored(
+        lifecycle.Result(
+            _S.PATCH_AVAILABLE,
+            _R.UBUNTU_FIX_IN_PRO,
+            fixed_version="3.0.2-0ubuntu1.18+esm1",
+        ),
+        enums.PackageEcosystem.DEB,
+    )
+
+    assert report.fixed_version(row) == "3.0.2-0ubuntu1.18+esm1"
+
+
+@pytest.mark.parametrize(
+    "ecosystem",
+    [e for e in enums.PackageEcosystem if e.value not in {"rpm", "deb", "apk"}]
+    + [None],
+)
+def test_only_an_rpm_deb_or_apk_package_has_one(ecosystem):
+    row = _stored(
+        lifecycle.Result(
+            _S.PATCH_AVAILABLE, _R.FIX_AVAILABLE, fixed_version="10.0.5.0"
+        ),
+        ecosystem,
+    )
+
+    assert report.fixed_version(row) is None
+
+
+def test_a_composer_product_with_a_scanner_fix_has_none():
+    row = _stored(
+        lifecycle.Result(
+            _S.PATCH_AVAILABLE, _R.SCANNER_FIX_AVAILABLE, fixed_version="7.4.5"
+        ),
+        enums.PackageEcosystem.PRODUCT,
+    )
+
+    assert report.lifecycle_reason(row).endswith("(fix 7.4.5)")
+    assert report.fixed_version(row) is None
