@@ -19,6 +19,7 @@ from patchtrain.domain import records
 from patchtrain.domain import text as text_util
 from patchtrain.policy import changes
 from patchtrain.policy import decision_steps
+from patchtrain.policy import osv
 from patchtrain.policy import upgrade_plan
 from patchtrain.services import errors
 from patchtrain.services import evaluate as evaluate_service
@@ -72,6 +73,32 @@ _EXTRA_INVISIBLE = (
     0x13442,
     0x1D159,
 )
+
+
+def likely_not_affected(row: records.ReportRow) -> dict[str, str] | None:
+    """The advisory and known end of a likely-not-affected finding.
+
+    A finding past GitHub's last known affected version stays visible
+    (V4-D80), and a reader such as the server shows it from this field
+    without reading the reason's text.
+
+    Args:
+        row: A report row.
+
+    Returns:
+        `advisory` and `last_known_affected` (such as `< 1.3.0`) when the
+        finding is `UNKNOWN` for that reason, else None; so None too when
+        the scanner's fix became its target.
+    """
+    reason = enums.LifecycleReason.OSV_PAST_KNOWN_END.value
+    if row.lifecycle_state != enums.LifecycleState.UNKNOWN:
+        return None
+    if reason not in row.rationale:
+        return None
+    found = osv.past_known_end(row.rationale)
+    if found is None:
+        return None
+    return {"advisory": found[0], "last_known_affected": found[1]}
 
 
 def _control_pattern() -> re.Pattern[str]:
@@ -748,6 +775,7 @@ def _json(
                 "dependency": row.dependency,
                 "dev_only": row.dev_only,
                 "dev_parents": list(row.dev_parents),
+                "likely_not_affected": likely_not_affected(row),
             }
             for row in rows
         ],
