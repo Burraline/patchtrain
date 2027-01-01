@@ -631,7 +631,10 @@ def _osv_advisories(
             osv_policy.Advisory(
                 advisory.osv_id,
                 advisory.aliases,
-                tuple(osv_policy.Range(r.events) for r in affected.ranges),
+                tuple(
+                    osv_policy.Range(r.events, r.known_end)
+                    for r in affected.ranges
+                ),
                 affected.versions,
             )
             for advisory in advisories.values()

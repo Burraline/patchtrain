@@ -65,9 +65,13 @@ class Range:
     Attributes:
         events: `(event, version)` pairs in the file's order; the event is
             `introduced`, `fixed`, `last_affected` or `limit`.
+        known_end: The `last_known_affected_version_range` (`< 1.3.0`)
+            whose `limit` or `last_affected` event closes this range, when
+            the range had no end of its own (V4-D80), else empty.
     """
 
     events: tuple[tuple[str, str], ...]
+    known_end: str = ""
 
 
 @dataclasses.dataclass(frozen=True)
@@ -658,8 +662,7 @@ def matching_fix(
             ordered = dataclasses.replace(
                 advisory,
                 ranges=tuple(
-                    Range(tuple(_sorted(r.events, compare)))
-                    for r in advisory.ranges
+                    _ordered_range(r, compare) for r in advisory.ranges
                 ),
                 versions=tuple(rules.prepare(v) for v in advisory.versions),
             )
@@ -696,9 +699,9 @@ def advisory_span(
 
     Returns:
         The span its ranges describe: each `introduced` opens it (`0` from
-        the lowest version), a `fixed` closes it below that version and a
-        `last_affected` at it. None when the advisory lists versions one by
-        one, has no range, or a version cannot be read.
+        the lowest version), a `fixed` or `limit` closes it below that
+        version and a `last_affected` at it. None when the advisory lists
+        versions one by one, has no range, or a version cannot be read.
     """
     rules = ECOSYSTEMS[ecosystem]
     compare = _plain_compare(rules)
@@ -709,11 +712,11 @@ def advisory_span(
         for r in advisory.ranges:
             low: str | None = None
             opened = False
-            for event, at in _sorted(r.events, _order(rules)):
+            for event, at in _ordered_range(r, _order(rules)).events:
                 if event == "introduced":
                     zero = at == _ZERO or compare(at, "0.0.0") == 0
                     low, opened = (None if zero else at), True
-                elif event in ("fixed", "last_affected") and opened:
+                elif event in ("fixed", "last_affected", "limit") and opened:
                     intervals.append((low, True, at, event == "last_affected"))
                     opened = False
             if opened:
@@ -833,6 +836,39 @@ def _sorted(
     return sorted(events, key=functools.cmp_to_key(by))
 
 
+def _ordered_range(r: Range, compare: Callable[[str, str], int]) -> Range:
+    """Sorts a range's events, keeping a known end only where it fits.
+
+    A `known_end` (V4-D80) closes the range with its last event. That end
+    is dropped, and the range left open as the file wrote it, when its
+    version cannot be read or is not above every `introduced` version:
+    an end the check cannot place must not make a usable advisory
+    unusable, or empty its range.
+
+    Args:
+        r: The range, as the feed read it.
+        compare: The comparator from `_order`.
+
+    Returns:
+        The range with its events sorted by `_sorted`.
+
+    Raises:
+        InvalidVersionError: A version of the file's own events cannot be
+            read.
+    """
+    if r.known_end:
+        own = r.events[:-1]
+        try:
+            end = r.events[-1][1]
+            compare(end, end)  # Readable on its own, not only against 0.
+            if all(compare(end, at) > 0 for e, at in own if e == _OPENING):
+                return Range(tuple(_sorted(r.events, compare)), r.known_end)
+        except versions.InvalidVersionError:
+            pass
+        r = Range(own)
+    return Range(tuple(_sorted(r.events, compare)))
+
+
 def _closes(event: str, order: int) -> bool:
     """Says whether an event at or below the version ends the range.
 
@@ -909,6 +945,8 @@ def _affected(
             held = _holding(version, affected_range.events, compare)
             if held is not None:
                 start, end = held
+                if end and affected_range.known_end:
+                    end = f"last known affected {affected_range.known_end}"
                 bounds = f"introduced {start}" + (f", {end}" if end else "")
                 return advisory, bounds
         if any(
@@ -983,6 +1021,38 @@ def _ids(advisories: Sequence[Advisory]) -> str:
     if len(ids) > _MAX_EVIDENCE_IDS:
         text += f" and {len(ids) - _MAX_EVIDENCE_IDS} more"
     return text
+
+
+def _outside(advisories: Sequence[Advisory]) -> str:
+    """Names the advisories read when none holds the installed version.
+
+    Args:
+        advisories: The matching advisories.
+
+    Returns:
+        Their IDs (`_ids`), followed by each range end that came from
+        `last_known_affected_version_range` (V4-D80): `GHSA-a (last known
+        affected < 1.3.0)`, or `GHSA-a, GHSA-b (GHSA-a: last known affected
+        < 1.3.0)` with several. The reason then says the version is past
+        the last one known affected, not past a fix.
+    """
+    ids = _ids(advisories)
+    known = sorted(
+        {
+            (advisory.osv_id, r.known_end)
+            for advisory in advisories
+            for r in advisory.ranges
+            if r.known_end
+        }
+    )
+    if not known:
+        return ids
+    notes = [
+        ("" if osv_id == ids else f"{osv_id}: ") + f"last known affected {end}"
+        for osv_id, end in known[:_MAX_EVIDENCE_IDS]
+    ]
+    joined = "; ".join(notes)
+    return f"{ids} ({joined})"
 
 
 def _evidence(
@@ -1233,10 +1303,7 @@ def _with_ordered_events(
     return [
         dataclasses.replace(
             advisory,
-            ranges=tuple(
-                Range(tuple(_sorted(r.events, compare)))
-                for r in advisory.ranges
-            ),
+            ranges=tuple(_ordered_range(r, compare) for r in advisory.ranges),
             versions=tuple(rules.prepare(v) for v in advisory.versions),
         )
         for advisory in advisories
@@ -1428,7 +1495,9 @@ def assess(
         if held is None:
             if not all(_checkable(advisory) for advisory in ordered):
                 return Assessment(Outcome.NO_RANGE, evidence=_ids(advisories))
-            return Assessment(Outcome.NOT_IN_RANGE, evidence=_ids(advisories))
+            return Assessment(
+                Outcome.NOT_IN_RANGE, evidence=_outside(advisories)
+            )
         evidence = _evidence(advisories, held[0], held[1])
         safe, finals = _fixes_above(current, ordered, rules, compare)
         targets: list[str] = []
@@ -1515,10 +1584,7 @@ def _sorted_advisories(
     return [
         dataclasses.replace(
             advisory,
-            ranges=tuple(
-                Range(tuple(_sorted(r.events, compare)))
-                for r in advisory.ranges
-            ),
+            ranges=tuple(_ordered_range(r, compare) for r in advisory.ranges),
             versions=tuple(rules.prepare(v) for v in advisory.versions),
         )
         for advisory in advisories

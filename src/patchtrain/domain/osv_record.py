@@ -17,6 +17,10 @@ _MODIFIED = re.compile(
     r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?Z"
 )
 _EVENTS = frozenset({"introduced", "fixed", "last_affected", "limit"})
+_CLOSING = frozenset({"fixed", "last_affected", "limit"})
+# GitHub's `database_specific.last_known_affected_version_range`, such as
+# `< 1.3.0` or `<= 2.4.1` (V4-D80).
+_KNOWN_END = re.compile(r"(<=?) ?([^ <>=]{1,128})")
 _RANGE_TYPES = frozenset({"SEMVER", "ECOSYSTEM"})
 _MAX_ALIASES = 200
 _MAX_AFFECTED = 10_000
@@ -34,10 +38,16 @@ class Range:
         kind: `SEMVER` or `ECOSYSTEM` (a `GIT` range is not kept).
         events: `(event, version)` pairs in the file's order; the event is
             `introduced`, `fixed`, `last_affected` or `limit`.
+        known_end: The package's `last_known_affected_version_range`
+            (`< 1.3.0`) when it closed this range, else empty. A range with
+            no end of its own then ends with a `limit` event at that
+            version (`<`) or a `last_affected` one (`<=`), so a version
+            past it is not in the range (V4-D80).
     """
 
     kind: str
     events: tuple[tuple[str, str], ...]
+    known_end: str = ""
 
 
 @dataclasses.dataclass(frozen=True)
@@ -114,6 +124,46 @@ def _ranges(raw: object) -> tuple[Range, ...] | None:
     return tuple(found)
 
 
+def _known_end(raw: object) -> tuple[str, str, str] | None:
+    """Reads `last_known_affected_version_range` from `database_specific`.
+
+    Args:
+        raw: The `affected` entry's `database_specific` value.
+
+    Returns:
+        `(text, event, version)`, such as `("< 1.3.0", "limit", "1.3.0")`,
+        or None when the field is missing or not one `<` or `<=` bound.
+        A bad field is ignored, as if it were missing: the range then
+        keeps no end, as before the field was read.
+    """
+    if not isinstance(raw, dict):
+        return None
+    text = _text(raw.get("last_known_affected_version_range"))
+    found = _KNOWN_END.fullmatch(text.strip()) if text else None
+    if found is None:
+        return None
+    event = "limit" if found.group(1) == "<" else "last_affected"
+    return f"{found.group(1)} {found.group(2)}", event, found.group(2)
+
+
+def _closed(
+    ranges: tuple[Range, ...], known: tuple[str, str, str] | None
+) -> tuple[Range, ...]:
+    """Ends each range that has no end of its own at the known end."""
+    if known is None:
+        return ranges
+    text, event, version = known
+    return tuple(
+        (
+            r
+            if any(name in _CLOSING for name, _ in r.events)
+            or not any(name == "introduced" for name, _ in r.events)
+            else Range(r.kind, (*r.events, (event, version)), text)
+        )
+        for r in ranges
+    )
+
+
 def _affected(raw: object, ecosystem: str) -> tuple[Affected, ...] | None:
     """Reads the `affected` list, keeping this ecosystem's packages."""
     if raw is None:
@@ -145,6 +195,7 @@ def _affected(raw: object, ecosystem: str) -> tuple[Affected, ...] | None:
         listed = tuple(_text(v) for v in versions)
         if any(v is None for v in listed):
             return None
+        ranges = _closed(ranges, _known_end(item.get("database_specific")))
         kept.append(Affected(name, ranges, tuple(v for v in listed if v)))
     return tuple(kept)
 
