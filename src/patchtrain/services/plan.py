@@ -20,6 +20,7 @@ from typing import Any
 import duckdb
 
 from patchtrain.domain import records
+from patchtrain.policy import package_owners
 from patchtrain.policy import upgrade_plan
 from patchtrain.policy import upgrade_stages
 from patchtrain.services import errors
@@ -231,6 +232,11 @@ def _missing(
         run.feed_snapshot_ids,
         has_graph=has_lockfile or any(row.direct_parents for row in rows),
         has_lockfile=has_lockfile,
+        graph_ecosystems={
+            row.package_ecosystem
+            for row in rows
+            if row.package_ecosystem and package_owners.owners(row.locations)[1]
+        },
         split_train=any(
             warning.startswith("train ")
             for row in rows

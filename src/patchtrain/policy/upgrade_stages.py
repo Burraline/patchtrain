@@ -85,7 +85,9 @@ def stages(
         does the same kind of work.
     """
     answers = accepted or {}
-    packages = list(asset["packages"])
+    # A package changed only through a program or another package is in
+    # `owner_steps`, not a stage (V4-D82, V4-D83).
+    packages = [p for p in asset["packages"] if p.get("changed_alone", True)]
     found: list[dict[str, Any]] = []
     found.extend(_runtime_stage(asset, packages))
     families = [p for p in packages if p["target"] and _in_family(p)]

@@ -130,6 +130,43 @@
           },
           "description": "Where the scanner found the package (V4-D81): Trivy's result Target, the package's own PkgPath, and the result's Type (such as gobinary); path and type are empty when not given. Empty for a scanner that does not say, or a finding stored before it was recorded."
         },
+        "owners": {
+          "description": "What the package is changed through, from its locations (V4-D82, V4-D83): the program it is compiled into, or the package whose own copy it is. Empty when neither.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "owner",
+              "language",
+              "type"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "program",
+                  "bundled"
+                ]
+              },
+              "owner": {
+                "type": "string",
+                "description": "The program's path, or the bundling package's name."
+              },
+              "language": {
+                "type": "string",
+                "description": "Go or Rust for a program; empty for a bundled package."
+              },
+              "type": {
+                "type": "string",
+                "description": "The scanner's type of the program, such as gobinary; empty for a bundled package."
+              }
+            }
+          }
+        },
+        "changed_alone": {
+          "type": "boolean",
+          "description": "Whether changing this package's version changes it somewhere: false when every location is in a program or inside another package. Such a package is in owner_steps, not in stages or the Renovate rules."
+        },
         "ceiling": {
           "type": [
             "string",
@@ -365,6 +402,77 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/package"
+          }
+        },
+        "owner_steps": {
+          "description": "One step per program or bundling package that the asset's packages are changed through (V4-D82, V4-D83), each with its reason.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "owner",
+              "type",
+              "packages",
+              "step",
+              "why"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "program",
+                  "bundled"
+                ]
+              },
+              "owner": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "packages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "installed_version",
+                    "minimum",
+                    "reason"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "installed_version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "minimum": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The version the owner's release must hold at least; null when none fixes it."
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "step": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            }
           }
         },
         "not_planned": {

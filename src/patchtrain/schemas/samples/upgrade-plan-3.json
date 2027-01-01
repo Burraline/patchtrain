@@ -49,6 +49,8 @@
           "ceiling": null,
           "modules": [],
           "locations": [],
+          "owners": [],
+          "changed_alone": true,
           "checks": {
             "advisories_cleared": 2,
             "release": "registry not checked",
@@ -99,6 +101,8 @@
           "ceiling": null,
           "modules": [],
           "locations": [],
+          "owners": [],
+          "changed_alone": true,
           "checks": {
             "advisories_cleared": 0,
             "release": null,
@@ -121,6 +125,7 @@
           "parent_bumps": []
         }
       ],
+      "owner_steps": [],
       "not_planned": {
         "not_affected": 1,
         "no_purl": 1
