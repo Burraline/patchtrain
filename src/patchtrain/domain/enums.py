@@ -529,6 +529,10 @@ class LifecycleReason(str, enum.Enum):
         " holds the installed version: no fixed version is known"
     )
     OSV_NOT_IN_RANGE = "installed version is outside every OSV affected range"
+    OSV_PAST_KNOWN_END = (
+        "likely not affected: past GitHub's last known affected version;"
+        " confirm it, then close it with an exception"
+    )
     OSV_NO_FIX = (
         "OSV lists no fixed version above the installed version (an advisory"
         " with only a last affected version: later versions are not affected)"

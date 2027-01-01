@@ -1769,6 +1769,7 @@ _OSV_OUTCOMES: Mapping[
     osv.Outcome, tuple[enums.LifecycleState, enums.LifecycleReason]
 ] = {
     osv.Outcome.NOT_IN_RANGE: (_S.SCANNER_FALSE_POSITIVE, _R.OSV_NOT_IN_RANGE),
+    osv.Outcome.PAST_KNOWN_END: (_S.UNKNOWN, _R.OSV_PAST_KNOWN_END),
     osv.Outcome.FIX_SAME_MAJOR: (_S.PATCH_AVAILABLE, _R.OSV_FIX_AVAILABLE),
     osv.Outcome.FIX_LATER_MAJOR: (
         _S.MAJOR_UPGRADE_REQUIRED,
@@ -2173,6 +2174,7 @@ _SCANNER_MAY_DECIDE = frozenset(
         _R.NSWG_NOT_MATCHED,
         _R.OSV_NO_RANGE,
         _R.OSV_UNUSABLE,
+        _R.OSV_PAST_KNOWN_END,
         *OSV_NOT_DOWNLOADED.values(),
     }
 )
@@ -2309,6 +2311,11 @@ def _scanner_fallback(facts: Facts, data: Osv | None, result: Result) -> Result:
         asset_eol_warning=result.asset_eol_warning,
         approximate=result.approximate,
         scanner_note=note,
+        # GitHub's range stays in the reason beside the scanner's fix
+        # (V4-D80); the other reasons here have no OSV range to show.
+        evidence=(
+            result.evidence if result.reason == _R.OSV_PAST_KNOWN_END else None
+        ),
     )
     data = data or Osv()
     published = data.published if facts.ecosystem in osv.ECOSYSTEMS else None
