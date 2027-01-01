@@ -158,11 +158,14 @@ def describe(
     """
     owner = text(entry["owner"])
     scanner_type = entry["type"]
-    fixed = [
-        _needed(p, scanner_type, text)
-        for p in entry["packages"]
-        if p["minimum"]
-    ]
+    # Two installed versions of one module with one minimum name it once.
+    fixed = list(
+        dict.fromkeys(
+            _needed(p, scanner_type, text)
+            for p in entry["packages"]
+            if p["minimum"]
+        )
+    )
     open_ = [p for p in entry["packages"] if not p["minimum"]]
     if entry["kind"] == PROGRAM:
         step = f"Get a release of `{owner}` built with " + (
@@ -198,6 +201,15 @@ def describe(
             )
             + "."
         )
+    for p in entry["packages"]:
+        # A finding the minimum does not clear is named beside it, never
+        # in its place (V4-D80).
+        for note in p.get("not_cleared", ()):
+            step += (
+                f" Not cleared: {text(note["advisory"])} of"
+                f" `{text(p["name"])}` {text(p["installed_version"] or "")}"
+                f" ({text(note["reason"])})."
+            )
     return step, why
 
 
@@ -250,6 +262,7 @@ def _owner_step(
                 "installed_version": p["installed_version"],
                 "minimum": p["target"],
                 "reason": p["target_reason"],
+                "not_cleared": list(p.get("not_cleared", ())),
             }
             for p in members
         ],

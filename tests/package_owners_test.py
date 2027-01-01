@@ -248,18 +248,21 @@ def test_a_program_gets_one_step_naming_each_version_it_must_hold():
                 "installed_version": "v0.30.0",
                 "minimum": "v0.64.0",
                 "reason": None,
+                "not_cleared": [],
             },
             {
                 "name": "golang.org/x/text",
                 "installed_version": "v0.3.0",
                 "minimum": None,
                 "reason": "no fixed version is known",
+                "not_cleared": [],
             },
             {
                 "name": "stdlib",
                 "installed_version": "v1.26.0",
                 "minimum": "v1.27.5",
                 "reason": None,
+                "not_cleared": [],
             },
         ],
         "step": "Get a release of `usr/local/bin/tool` built with"
