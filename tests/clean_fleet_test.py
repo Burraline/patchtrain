@@ -161,3 +161,34 @@ def test_a_clean_first_scan_gets_an_empty_run_every_report_reads(path):
         ("context-coverage", "--assets", "--format", "json"),
     ):
         assert _go(path, *args).exit_code == 0, args
+
+
+@pytest.mark.parametrize("clean", ["first scan", "all fixed"])
+def test_plan_of_an_empty_run_exits_0_with_no_assets(path, clean):
+    if clean == "all fixed":
+        _all_fixed(path)
+    else:
+        assert _go(path, "sync-feeds").exit_code == 0
+        assert _go(path, "ingest", _CLEAN_SCAN).exit_code == 0
+    assert _go(path, "evaluate").exit_code == 0
+    out = path.parent / "plan.json"
+
+    result = _go(path, "plan", "--output", str(out), "--emit", "brief")
+
+    assert result.exit_code == 0
+    plan = json.loads(out.read_text(encoding="utf-8"))
+    assert (plan["status"], plan["error"], plan["assets"]) == ("ok", None, [])
+    assert "brief: no package has a target; no file written." in (
+        result.stdout + result.stderr
+    )
+
+
+def test_plan_of_an_asset_not_in_an_empty_run_is_an_error(path):
+    assert _go(path, "sync-feeds").exit_code == 0
+    assert _go(path, "ingest", _CLEAN_SCAN).exit_code == 0
+    assert _go(path, "evaluate").exit_code == 0
+
+    result = _go(path, "plan", "--asset", "nope.example.test")
+
+    assert result.exit_code == 1
+    assert json.loads(result.stdout)["error"]["code"] == "ASSET_NOT_IN_RUN"
