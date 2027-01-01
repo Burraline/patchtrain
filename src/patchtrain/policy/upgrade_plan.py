@@ -1091,6 +1091,15 @@ def _plain(text: object, limit: int = _BRIEF_FIELD) -> str:
     return cleaned
 
 
+def _plain_end(text: object, limit: int = _BRIEF_FIELD) -> str:
+    """A path for the brief: as `_plain`, but a long one keeps its end,
+    which names the file."""
+    cleaned = _UNPRINTABLE.sub("?", str(text))
+    if len(cleaned) > limit:
+        return "..." + cleaned[3 - limit :]
+    return cleaned
+
+
 def _bump_text(bump: Mapping[str, str | None]) -> str:
     """One parent bump for the brief."""
     parent, installed = _plain(bump["parent"]), _plain(bump["installed"])
@@ -1334,7 +1343,7 @@ def _brief_package(item: Mapping[str, Any]) -> str:
         text += (
             " In "
             + ", ".join(
-                "`" + _plain(place["path"] or place["target"]) + "`"
+                "`" + _plain_end(place["path"] or place["target"]) + "`"
                 for place in item["locations"]
             )
             + "."

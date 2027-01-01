@@ -248,6 +248,18 @@ def test_the_plan_and_brief_say_where_the_package_is():
     )
 
 
+def test_the_brief_keeps_the_end_of_a_long_path():
+    path = "a/" * 150 + "pip/_vendor/setuptools/METADATA"
+    plan = plan_doc.document(
+        _RUN, [plan_doc.asset_plan("a", "a", [_row((_L("Python", path),))])]
+    )
+
+    line = plan_doc.brief_body(plan).splitlines()[-1]
+
+    assert line.endswith(" In `..." + path[-197:] + "`.")
+    assert path[-197:].endswith("pip/_vendor/setuptools/METADATA")
+
+
 def test_a_package_with_no_place_says_nothing_of_one():
     plan = plan_doc.document(_RUN, [plan_doc.asset_plan("a", "a", [_row(())])])
 
