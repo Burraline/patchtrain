@@ -1,4 +1,4 @@
-"""A fix is kept beside a finding that is likely not affected (#74).
+"""A fix is kept beside a finding that is likely not affected.
 
 One package at one version with a fixable finding and one past GitHub's
 last known affected version (V4-D80). Synthetic data only.
