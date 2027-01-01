@@ -441,9 +441,16 @@ def _package(
     members: Sequence[records.ReportRow],
     modules: Mapping[tuple[str, str], Sequence[str]],
 ) -> dict[str, Any]:
-    """One package entry from the rows of one package and version."""
-    first = members[0]
+    """One package entry from the rows of one package and version.
+
+    The entry's target is the one the package's weighed findings share: a
+    finding left out of that weighing, such as one that is likely not
+    affected (V4-D80), has none, and never hides it. Such a finding is
+    listed under `not_cleared` with its reason.
+    """
     ordered = sorted(members, key=lambda row: row.advisory_id)
+    first = next((row for row in ordered if row.package_target), ordered[0])
+    cleared = [row for row in ordered if row.package_target]
     places = sorted({i for row in ordered for i in row.locations})[
         : records.MAX_LOCATIONS
     ]
@@ -473,7 +480,15 @@ def _package(
             for owner in owners
         ],
         "changed_alone": alone,
-        "checks": _checks(first, ordered),
+        "checks": _checks(first, cleared),
+        "not_cleared": [
+            {
+                "advisory": row.advisory_id,
+                "reason": row.package_target_reason or "no target",
+            }
+            for row in ordered
+            if first.package_target and not row.package_target
+        ],
         "set_by": _set_by(first),
         "path": [
             {
@@ -1378,6 +1393,15 @@ def _brief_stage(number: int, stage: Mapping[str, Any]) -> list[str]:
     return lines
 
 
+def _not_cleared_text(item: Mapping[str, Any]) -> str:
+    """The brief's note on a package's findings its target does not
+    clear, each with its reason, such as one likely not affected."""
+    return "".join(
+        f" Not cleared: {_plain(n["advisory"])}, `{_plain(n["reason"])}`."
+        for n in item.get("not_cleared", ())
+    )
+
+
 def _brief_package(item: Mapping[str, Any]) -> str:
     """One package line for the brief."""
     installed = _plain(item["installed_version"] or "unknown version")
@@ -1387,7 +1411,14 @@ def _brief_package(item: Mapping[str, Any]) -> str:
     advisories = "; ".join(_plain(f["advisory"]) for f in item["findings"])
     if item["target"]:
         target = _plain(item["target"])
-        text = f"{head} -> {target}. Clears {advisories}."
+        others = {n["advisory"] for n in item.get("not_cleared", ())}
+        cleared = "; ".join(
+            _plain(f["advisory"])
+            for f in item["findings"]
+            if f["advisory"] not in others
+        )
+        text = f"{head} -> {target}. Clears {cleared}."
+        text += _not_cleared_text(item)
         text += _set_by_text(item)
     else:
         reason = _plain(item["target_reason"] or "no target")

@@ -205,6 +205,25 @@
             }
           }
         },
+        "not_cleared": {
+          "description": "The package's findings that its target does not clear, each with its reason, such as one likely not affected (V4-D80). Empty when the package has no target.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "advisory",
+              "reason"
+            ],
+            "properties": {
+              "advisory": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "set_by": {
           "description": "Why the target is not lower: the advisories that affect the next lower release, or that a finding's own fix rules lower ones out, or that a release train moved it. Evidence, not a ranking. null when there is no target.",
           "type": [
@@ -472,6 +491,25 @@
                         "string",
                         "null"
                       ]
+                    },
+                    "not_cleared": {
+                      "description": "As the package's not_cleared.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "advisory",
+                          "reason"
+                        ],
+                        "properties": {
+                          "advisory": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
                     }
                   }
                 }
