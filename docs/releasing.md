@@ -1,6 +1,6 @@
 # Releasing Patchtrain
 
-The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release was 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26 and 2026-12-31 (twice).
+The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted them on 2026-12-12, on the condition that nothing is made public until the owner says so. The first release was 1.0.0 (owner, 2026-12-23: no core release before 1.0). A release is a GitHub release only: nothing is uploaded to PyPI or any other package index (owner, 2026-12-31). Written 2026-12-12; updated 2026-12-26, 2026-12-31 and 2027-01-01.
 
 ## Rules
 
@@ -61,20 +61,24 @@ The release rules are RP-D1 to RP-D7 in `docs/spec-rows.md`. The owner accepted 
    - Read the notes.
    - Then the owner presses **Publish release** on the Releases page. A draft that is wrong can be deleted instead; its tag stays, so the next attempt takes the next number.
 
-5. **After publishing.** Open a PR that moves the README's and the getting-started guide's install and clone steps to the new release, and sets `main` to the next development version (`1.1.0.dev0` after `1.0.1`) with `uv lock`. Those steps name only a published release, never `main` or a draft, so they move only once the release is public.
+5. **After publishing.** Open a PR that moves the README's, the getting-started guide's and this guide's install and clone steps to the new release, and sets `main` to the next development version (`1.1.0.dev0` after `1.0.1`) with `uv lock`, with a `## [1.1.0] - unreleased` changelog entry above the release's. Those steps name only a published release, never `main` or a draft, so they move only once the release is public.
+
+## What the next release holds
+
+An open issue titled **Next release** lists every commit merged into `main` since the latest final release tag, with its pull request and commit links. The `next-release` workflow (`.github/workflows/next-release.yml`, built from `tools/next_release.py`) rewrites it on every push to `main`, and opens it when there is none. Its token can read the code and write issues, and nothing else, so it cannot tag, release, upload or push (`tests/next_release_test.py`). The issue is not a release and is never published; a release is still made only from its tag, as above. A draft release is not used for this list: published by mistake, it would create its tag with no files, and that version number could not be used again.
 
 ## Installing a release
 
 From the release's wheel:
 
 ```bash
-uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.0/patchtrain-1.0.0-py3-none-any.whl
+uv tool install --python 3.14 https://github.com/Burraline/patchtrain/releases/download/v1.0.1/patchtrain-1.0.1-py3-none-any.whl
 ```
 
 Or from the tag:
 
 ```bash
-uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain@v1.0.0
+uv tool install --python 3.14 git+https://github.com/Burraline/patchtrain@v1.0.1
 ```
 
 To move to a later release, run the same command with the new version and `--force`.
