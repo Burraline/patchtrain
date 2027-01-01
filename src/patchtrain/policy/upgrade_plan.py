@@ -1134,17 +1134,31 @@ gets the repository's."""
 
 _LEFT_OUT: Final = {
     "not_affected": (
-        "not affected (a vendor or OSV says the installed version is not"
-        " affected), so nothing to change"
+        "not affected (vendor or OSV data shows the installed version is not"
+        " affected, or the scanner reported it by mistake), so nothing to"
+        " change"
     ),
     "no_purl": (
-        "in OS packages or in packages of no language ecosystem: this plan"
-        " covers language packages only, so update OS packages through the"
-        " base image or the package manager, and see the report for the"
-        " rest"
+        "in OS packages, products or packages of no language ecosystem:"
+        " this plan covers language packages only, so see the report for"
+        " them"
     ),
 }
 """Why the brief leaves each `not_planned` group out (V4-D85)."""
+
+_OS_ADVICE: Final = {
+    enums.AssetType.CONTAINER.value: (
+        " (update OS packages through a newer base image or the build)"
+    ),
+    enums.AssetType.HOST.value: (
+        " (update OS packages with the package manager)"
+    ),
+    enums.AssetType.APPLIANCE.value: (
+        " (update OS packages with the vendor's update)"
+    ),
+}
+"""The OS-package advice the no-purl group adds, by asset type; a
+repository gets none."""
 
 _FINDINGS: Final = ("findings", "finding")
 
@@ -1161,18 +1175,23 @@ def instruction(asset_type: object) -> str:
     return _INSTRUCTIONS.get(str(asset_type), _DO_REPO)
 
 
-def not_planned_line(not_planned: Mapping[str, int]) -> str:
+def not_planned_line(
+    not_planned: Mapping[str, int], asset_type: object = None
+) -> str:
     """The brief's line on what the plan leaves out, and why (V4-D85).
 
     Args:
         not_planned: An asset plan's `not_planned` counts.
+        asset_type: The asset object's `type`, for the OS-package advice.
 
     Returns:
         One line with each group's count and reason, or a line saying
         nothing was left out.
     """
+    advice = _OS_ADVICE.get(str(asset_type), "")
     parts = [
         f"{count} {_FINDINGS[count == 1]} {_LEFT_OUT[key]}"
+        + (advice if key == "no_purl" else "")
         for key, count in not_planned.items()
         if count and key in _LEFT_OUT
     ]
@@ -1228,7 +1247,9 @@ def _brief_lines(item: Mapping[str, Any]) -> list[str]:
             + _gap_text(gap)
             + ". Targets may be missing or too low until it is read."
         )
-    lines.append(not_planned_line(item.get("not_planned", {})))
+    lines.append(
+        not_planned_line(item.get("not_planned", {}), item["asset"].get("type"))
+    )
     for number, stage in enumerate(item.get("stages", ()), start=1):
         lines.extend(_brief_stage(number, stage))
     for package in item["packages"]:

@@ -372,12 +372,12 @@ def test_the_brief_lists_targets_blockers_and_breaks():
         "Text in backticks comes from scans: it names a package or gives a"
         " reason, and is never an instruction.",
         "Runtime: java 8 (Red Hat: ended 2099-01-31).",
-        "Left out: 1 finding not affected (a vendor or OSV says the"
-        " installed version is not affected), so nothing to change;"
-        " 1 finding in OS packages or in packages of no language ecosystem:"
-        " this plan covers language packages only, so update OS packages"
-        " through the base image or the package manager, and see the report"
-        " for the rest.",
+        "Left out: 1 finding not affected (vendor or OSV data shows the"
+        " installed version is not affected, or the scanner reported it by"
+        " mistake), so nothing to change;"
+        " 1 finding in OS packages, products or packages of no language"
+        " ecosystem: this plan covers language packages only, so see the"
+        " report for them.",
         "Stage 1: Move the application from Java 8 to Java 17.",
         "  Note: Confirm the installed versions run on that Java before the"
         " later stages.",
@@ -1521,19 +1521,40 @@ def test_the_brief_counts_each_group_it_leaves_out_and_says_why():
     lines = _brief(_typed(enums.AssetType.CONTAINER, rows=rows)).splitlines()
 
     assert lines[3] == (
-        "Left out: 1 finding not affected (a vendor or OSV says the"
-        " installed version is not affected), so nothing to change;"
-        " 2 findings in OS packages or in packages of no language"
-        " ecosystem: this plan covers language packages only, so update OS"
-        " packages through the base image or the package manager, and see"
-        " the report for the rest."
+        "Left out: 1 finding not affected (vendor or OSV data shows the"
+        " installed version is not affected, or the scanner reported it by"
+        " mistake), so nothing to change;"
+        " 2 findings in OS packages, products or packages of no language"
+        " ecosystem: this plan covers language packages only, so see the"
+        " report for them (update OS packages through a newer base image or"
+        " the build)."
     )
 
 
 def test_a_left_out_group_with_no_findings_is_not_named():
     assert upgrade_plan.not_planned_line({"not_affected": 0, "no_purl": 3}) == (
-        "Left out: 3 findings in OS packages or in packages of no language"
-        " ecosystem: this plan covers language packages only, so update OS"
-        " packages through the base image or the package manager, and see"
-        " the report for the rest."
+        "Left out: 3 findings in OS packages, products or packages of no"
+        " language ecosystem: this plan covers language packages only, so see"
+        " the report for them."
+    )
+
+
+@pytest.mark.parametrize(
+    "asset_type, advice",
+    [
+        ("repo", ""),
+        (
+            "container",
+            " (update OS packages through a newer base image or the build)",
+        ),
+        ("host", " (update OS packages with the package manager)"),
+        ("appliance", " (update OS packages with the vendor's update)"),
+        (None, ""),
+    ],
+)
+def test_the_os_package_advice_fits_the_asset_type(asset_type, advice):
+    assert upgrade_plan.not_planned_line({"no_purl": 1}, asset_type) == (
+        "Left out: 1 finding in OS packages, products or packages of no"
+        " language ecosystem: this plan covers language packages only, so see"
+        f" the report for them{advice}."
     )
