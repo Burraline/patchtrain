@@ -31,14 +31,18 @@ _VENDORED: Final = re.compile(
 `site-packages/pip/_vendor/`."""
 
 _NESTED: Final = re.compile(
-    r"(?:^|/)lib/node_modules/((?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+)"
+    r"(?:^|/)(?:usr/|usr/local/|opt/homebrew/|\.nvm/versions/node/[^/]+/)"
+    r"lib/node_modules/((?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+)"
     r"/node_modules/"
 )
 """An npm package inside the own `node_modules` of a package installed
 globally, such as npm's `cross-spawn` under
-`lib/node_modules/npm/node_modules/`. A package nested in an
-application's `node_modules` is not bundled: npm nests it when versions
-conflict, and the application's lockfile or overrides change it."""
+`usr/local/lib/node_modules/npm/node_modules/`. A global install is one
+under npm's usual prefixes: `usr/`, `usr/local/`, `opt/homebrew/` or an
+nvm version's folder; an application's own `lib` folder is not one. A
+package nested in an application's `node_modules` is not bundled: npm
+nests it when versions conflict, and the application's lockfile or
+overrides change it."""
 
 
 @dataclasses.dataclass(frozen=True, order=True)

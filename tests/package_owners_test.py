@@ -75,10 +75,27 @@ _APP_NESTED = "app/node_modules/make-dir/node_modules/semver/package.json"
         (
             _L(
                 "Node.js",
-                "lib/node_modules/x/node_modules/y/node_modules/z",
+                "usr/lib/node_modules/x/node_modules/y/node_modules/z",
                 "",
             ),
-            _O("bundled", "x", path="lib/node_modules/x"),
+            _O("bundled", "x", path="usr/lib/node_modules/x"),
+        ),
+        (
+            _L(
+                "Node.js",
+                "home/u/.nvm/versions/node/v22.1.0/lib/node_modules/npm"
+                "/node_modules/qs/package.json",
+                "",
+            ),
+            _O(
+                "bundled",
+                "npm",
+                path="home/u/.nvm/versions/node/v22.1.0/lib/node_modules/npm",
+            ),
+        ),
+        (
+            _L("Node.js", "home/u/app/lib/node_modules/q/node_modules/w", ""),
+            None,
         ),
         (_L("Node.js", _APP_NESTED, "node-pkg"), None),
         (_L("Python", "usr/lib/python3/site-packages/requests", ""), None),
@@ -92,6 +109,8 @@ _APP_NESTED = "app/node_modules/make-dir/node_modules/semver/package.json"
         "npm's copy",
         "scoped owner",
         "outermost owner",
+        "nvm global install",
+        "app folder named lib",
         "nested in an app",
         "own package",
         "go module file",
