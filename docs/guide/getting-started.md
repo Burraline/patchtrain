@@ -8,10 +8,10 @@ To run a release without a clone, install its wheel from the [Releases page](htt
 
 [uv](https://docs.astral.sh/uv/) installs Python 3.14 and the locked dependencies.
 
-This clones the latest release, 1.0.1. `main` is usually ahead of it and calls itself a development version.
+This clones the latest release, 1.1.0. `main` is usually ahead of it and calls itself a development version.
 
 ```
-git clone --branch v1.0.1 https://github.com/Burraline/patchtrain.git
+git clone --branch v1.1.0 https://github.com/Burraline/patchtrain.git
 cd patchtrain
 uv sync --all-extras
 uv run patchtrain --help        # every command

@@ -2,6 +2,10 @@
 
 All notable changes to Patchtrain are recorded here. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each entry is written from the change notes merged since the last release (release process: `docs/releasing.md`).
 
+## [1.2.0] - unreleased
+
+The changes merged since 1.1.0 are in `changes.d` until the release, and the "Next release" issue lists them. `main` carries the development version `1.2.0.dev0` (`docs/releasing.md`).
+
 ## [1.1.0] - 2027-01-02
 
 A minor release: plans for container images and hosts. A plan now says where each package was found, plans a package compiled into a program or bundled in another package through its owner, tells an image or host how to change, and marks a finding that is likely not affected, always with the reason. The JSON report gains `locations`, `likely_not_affected` and `fixed_version`. The schemas stay `report/1` and `upgrade-plan/3`, because fields are only added.
